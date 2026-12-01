@@ -25,6 +25,8 @@ struct CinemaTVApp: App {
         // Intents de abertura (OpenMovie/OpenWatchlist) roteiam pelo mesmo
         // funil dos deep links.
         AppDependencyManager.shared.add(dependency: router)
+        AppDefaults.migrateToSharedStore()
+        LibraryChangeObserver.start(container: AppContainer.shared)
     }
 
     var body: some Scene {
@@ -32,20 +34,8 @@ struct CinemaTVApp: App {
             AppShellView()
                 .environment(router)
                 .dsImagePipeline()
-                .defaultAppStorage(Self.appDefaults)
+                .defaultAppStorage(AppDefaults.local)
         }
         .modelContainer(container)
     }
-
-    private static let appDefaults: UserDefaults = {
-#if DEBUG
-        let environment = ProcessInfo.processInfo.environment
-        if let token = environment["CINEMATV_UI_TEST_STORE"],
-           let id = UUID(uuidString: token),
-           let defaults = UserDefaults(suiteName: "CinemaTV.UITests.\(id.uuidString)") {
-            return defaults
-        }
-#endif
-        return .standard
-    }()
 }

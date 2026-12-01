@@ -94,6 +94,9 @@
 		FF88FF352A3D4E86001BE0BC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */; };
 		FF9F137C3031183A004819FD /* EpisodeDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */; };
 		FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA08578303F643800DD9E08 /* IntentSupport.swift */; };
+		855B98B9848D40F9AD4B0935 /* VideoSchemaIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */; };
+		F6ADBF923F124936B4ED35DA /* TVSeasonEpisodeEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */; };
+		A52B1D29E1E740F392854553 /* VideoSchemaSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22D8A44C7344D819A442039 /* VideoSchemaSupport.swift */; };
 		FFA0857B303F645800DD9E08 /* VisualTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA0857A303F645800DD9E08 /* VisualTextExtractor.swift */; };
 		FFA08871303F659700DD9E08 /* SearchIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA08870303F659700DD9E08 /* SearchIntents.swift */; };
 		FFA089ED303F65BD00DD9E08 /* TVShowIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA089EC303F65BD00DD9E08 /* TVShowIntents.swift */; };
@@ -264,6 +267,9 @@
 		FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeDetailScreen.swift; sourceTree = "<group>"; };
 		FFA08578303F643800DD9E08 /* IntentSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentSupport.swift; sourceTree = "<group>"; };
+		DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSchemaIntents.swift; sourceTree = "<group>"; };
+		F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeasonEpisodeEntities.swift; sourceTree = "<group>"; };
+		A22D8A44C7344D819A442039 /* VideoSchemaSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSchemaSupport.swift; sourceTree = "<group>"; };
 		FFA0857A303F645800DD9E08 /* VisualTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualTextExtractor.swift; sourceTree = "<group>"; };
 		FFA08870303F659700DD9E08 /* SearchIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchIntents.swift; sourceTree = "<group>"; };
 		FFA089EC303F65BD00DD9E08 /* TVShowIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVShowIntents.swift; sourceTree = "<group>"; };
@@ -605,6 +611,9 @@
 				FF2E8AF43036EA6B00CD1F16 /* TVShowEntity.swift */,
 				FF2E8AF63036EAA100CD1F16 /* VisualIntelligenceQuery.swift */,
 				FFA08578303F643800DD9E08 /* IntentSupport.swift */,
+				DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */,
+				F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */,
+				A22D8A44C7344D819A442039 /* VideoSchemaSupport.swift */,
 				FFA0857A303F645800DD9E08 /* VisualTextExtractor.swift */,
 				FFA08870303F659700DD9E08 /* SearchIntents.swift */,
 				FFA089EC303F65BD00DD9E08 /* TVShowIntents.swift */,
@@ -1010,6 +1019,9 @@
 				FF21AC803008DB96009764B1 /* Route.swift in Sources */,
 				FFA089ED303F65BD00DD9E08 /* TVShowIntents.swift in Sources */,
 				FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */,
+				855B98B9848D40F9AD4B0935 /* VideoSchemaIntents.swift in Sources */,
+				F6ADBF923F124936B4ED35DA /* TVSeasonEpisodeEntities.swift in Sources */,
+				A52B1D29E1E740F392854553 /* VideoSchemaSupport.swift in Sources */,
 				FFA08B7E3043150C00DD9E08 /* AgentRoutingPolicy.swift in Sources */,
 				FF2CF9033037C6500019AE7F /* SettingsScreen.swift in Sources */,
 				FF2E8AF130367B7100CD1F16 /* TVShowListModel.swift in Sources */,
@@ -1269,7 +1281,7 @@
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1315,7 +1327,7 @@
 				INFOPLIST_KEY_UIRequiresFullScreen = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1345,7 +1357,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SM9KCJGMUP;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1370,7 +1382,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SM9KCJGMUP;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1394,7 +1406,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SM9KCJGMUP;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1418,7 +1430,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SM9KCJGMUP;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1448,7 +1460,7 @@
 				INFOPLIST_FILE = CinemaTVWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CinemaTVWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1481,7 +1493,7 @@
 				INFOPLIST_FILE = CinemaTVWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CinemaTVWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

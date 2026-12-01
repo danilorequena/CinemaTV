@@ -131,6 +131,19 @@ struct AppShellView: View {
                     }
                 }
             }
+        case .trailer(let video, let title):
+            NavigationStack {
+                YouTubePlayerView(video: video)
+                    .navigationTitle(title)
+                    .toolbarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Close", systemImage: "xmark") {
+                                router.presentation = nil
+                            }
+                        }
+                    }
+            }
         }
     }
 

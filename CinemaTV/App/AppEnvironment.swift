@@ -123,6 +123,40 @@ extension EnvironmentValues {
     @Entry var agentEngine: AgentEngine = defaultAgentEngine
     @Entry var appleMusicCatalog: AppleMusicCatalog = defaultAppleMusicCatalog
 }
+/// UserDefaults do processo. Em UI tests (DEBUG) os dois apontam para a mesma
+/// suíte isolada por execução, para não vazar estado entre testes.
+enum AppDefaults {
+    /// Preferências locais do app (`.defaultAppStorage`).
+    // UserDefaults é thread-safe (documentado), só não é marcado Sendable.
+    nonisolated(unsafe) static let local: UserDefaults = {
+#if DEBUG
+        if let suite = uiTestSuite { return suite }
+#endif
+        return .standard
+    }()
+
+    /// Preferências que App Intents e widget também leem (App Group).
+    nonisolated(unsafe) static let shared: UserDefaults = {
+#if DEBUG
+        if let suite = uiTestSuite { return suite }
+#endif
+        return TMDBRegion.store
+    }()
+
+#if DEBUG
+    nonisolated(unsafe) private static let uiTestSuite: UserDefaults? = {
+        guard let token = ProcessInfo.processInfo.environment["CINEMATV_UI_TEST_STORE"],
+              let id = UUID(uuidString: token) else { return nil }
+        return UserDefaults(suiteName: "CinemaTV.UITests.\(id.uuidString)")
+    }()
+#endif
+
+    /// Move valores que versões antigas gravavam só no `.standard`.
+    static func migrateToSharedStore() {
+        StreamingServicePreferences.migrateLegacyValue(from: local, to: shared)
+    }
+}
+
 /// Container único do processo — compartilhado entre o app e os App Intents
 /// (o ModelContainer é caro; criar um por intent duplicaria stores).
 enum AppContainer {

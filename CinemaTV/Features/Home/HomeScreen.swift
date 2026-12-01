@@ -297,7 +297,7 @@ private struct StreamingDiscoverySection: View {
 
     @Environment(\.tmdbClient) private var client
     @AppStorage(TMDBRegion.overrideKey, store: TMDBRegion.store) private var regionOverride = ""
-    @AppStorage(StreamingServicePreferences.storageKey) private var preferencesData = Data()
+    @AppStorage(StreamingServicePreferences.storageKey, store: AppDefaults.shared) private var preferencesData = Data()
     @State private var providers: [WatchProvider] = []
     @State private var otherProviderLimit = 0
     @State private var showsServicePicker = false

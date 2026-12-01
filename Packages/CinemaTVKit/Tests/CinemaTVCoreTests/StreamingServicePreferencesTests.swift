@@ -64,6 +64,51 @@ import Testing
         #expect(services.first?.logoPath == "/tv.jpg")
     }
 
+    @Test func loadsAndSavesThroughUserDefaults() throws {
+        let defaults = try isolatedDefaults()
+        var preferences = StreamingServicePreferences.load(from: defaults)
+        #expect(preferences.providerIDs(for: "BR").isEmpty)
+
+        preferences.setProviderIDs([8], for: "BR")
+        preferences.save(to: defaults)
+        #expect(StreamingServicePreferences.load(from: defaults).providerIDs(for: "BR") == [8])
+    }
+
+    @Test func migratesLegacyValueOnceWithoutOverwritingTheDestination() throws {
+        let legacy = try isolatedDefaults()
+        let shared = try isolatedDefaults()
+        var old = StreamingServicePreferences(data: Data())
+        old.setProviderIDs([8], for: "BR")
+        old.save(to: legacy)
+
+        #expect(StreamingServicePreferences.migrateLegacyValue(from: legacy, to: shared))
+        #expect(StreamingServicePreferences.load(from: shared).providerIDs(for: "BR") == [8])
+        #expect(legacy.data(forKey: StreamingServicePreferences.storageKey) == nil)
+        #expect(!StreamingServicePreferences.migrateLegacyValue(from: legacy, to: shared))
+
+        // Destino já preenchido vence: o valor legado é só descartado.
+        var stale = StreamingServicePreferences(data: Data())
+        stale.setProviderIDs([337], for: "BR")
+        stale.save(to: legacy)
+        #expect(!StreamingServicePreferences.migrateLegacyValue(from: legacy, to: shared))
+        #expect(StreamingServicePreferences.load(from: shared).providerIDs(for: "BR") == [8])
+        #expect(legacy.data(forKey: StreamingServicePreferences.storageKey) == nil)
+    }
+
+    @Test func migrationIsANoOpWhenSourceAndDestinationAreTheSame() throws {
+        let defaults = try isolatedDefaults()
+        var preferences = StreamingServicePreferences(data: Data())
+        preferences.setProviderIDs([8], for: "BR")
+        preferences.save(to: defaults)
+
+        #expect(!StreamingServicePreferences.migrateLegacyValue(from: defaults, to: defaults))
+        #expect(StreamingServicePreferences.load(from: defaults).providerIDs(for: "BR") == [8])
+    }
+
+    private func isolatedDefaults() throws -> UserDefaults {
+        try #require(UserDefaults(suiteName: "StreamingServicePreferencesTests.\(UUID().uuidString)"))
+    }
+
     private func provider(_ id: Int) -> WatchProvider {
         WatchProvider(providerId: id, providerName: "Service \(id)", logoPath: nil)
     }

@@ -12,7 +12,7 @@ struct StreamingServicePicker: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.tmdbClient) private var client
     @AppStorage(TMDBRegion.overrideKey, store: TMDBRegion.store) private var regionOverride = ""
-    @AppStorage(StreamingServicePreferences.storageKey) private var preferencesData = Data()
+    @AppStorage(StreamingServicePreferences.storageKey, store: AppDefaults.shared) private var preferencesData = Data()
     @State private var catalog: CatalogState = .loading
     @State private var selection: Set<Int> = []
     @State private var searchText = ""

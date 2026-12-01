@@ -32,6 +32,8 @@ public struct TVShowDetails: Identifiable, Hashable, Sendable, Decodable {
     public let posterPath: String?
     public let backdropPath: String?
     public let firstAirDate: String?
+    /// Data do último episódio exibido (TMDB `last_air_date`).
+    public let lastAirDate: String?
     public let numberOfSeasons: Int?
     public let numberOfEpisodes: Int?
     public let voteAverage: Double?
@@ -53,6 +55,7 @@ public struct TVShowDetails: Identifiable, Hashable, Sendable, Decodable {
         posterPath: String? = nil,
         backdropPath: String? = nil,
         firstAirDate: String? = nil,
+        lastAirDate: String? = nil,
         numberOfSeasons: Int? = nil,
         numberOfEpisodes: Int? = nil,
         voteAverage: Double? = nil,
@@ -72,6 +75,7 @@ public struct TVShowDetails: Identifiable, Hashable, Sendable, Decodable {
         self.posterPath = posterPath
         self.backdropPath = backdropPath
         self.firstAirDate = firstAirDate
+        self.lastAirDate = lastAirDate
         self.numberOfSeasons = numberOfSeasons
         self.numberOfEpisodes = numberOfEpisodes
         self.voteAverage = voteAverage

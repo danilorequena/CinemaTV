@@ -8,23 +8,36 @@
 
 import Foundation
 import AppIntents
+import CoreTransferable
 import CoreSpotlight
 import CinemaTVCore
 
-struct TVShowEntity: AppEntity, IndexedEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "TV Show"
+@AppEntity(schema: .video.tvShow)
+struct TVShowEntity: IndexedEntity {
     static let defaultQuery = TVShowQuery()
 
     let id: Int
 
-    @Property(title: "Title", indexingKey: \.title)
-    var title: String
+    // MARK: Schema .video.tvShow
 
-    @Property(title: "Overview", indexingKey: \.contentDescription)
-    var overview: String
+    var title: String
+    var description: String?
+    var genres: [String]
+    var premiereDate: Date?
+    var finaleDate: Date?
+    var castAndCrew: [VideoPersonEntity]
+    var images: [VideoImageEntity]
+    var trailers: [URL]
+    var seasonCount: Int?
+    var contentRatingValue: String?
+
+    // MARK: App
 
     let firstAirYear: String?
     let posterPath: String?
+    let backdropPath: String?
+
+    var overview: String { description ?? "" }
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(
@@ -34,12 +47,43 @@ struct TVShowEntity: AppEntity, IndexedEntity {
         )
     }
 
+    var attributeSet: CSSearchableItemAttributeSet {
+        SpotlightAttributes.make(title: title, description: description, genres: genres, kind: "TV Show")
+    }
+
+    /// Versão leve (busca, listas): sem elenco nem trailers.
     init(item: MediaItem) {
+        // Propriedades comuns primeiro: as do schema viram wrappers.
         self.id = item.id
         self.firstAirYear = item.releaseYear
         self.posterPath = item.posterPath
+        self.backdropPath = item.backdropPath
         self.title = item.title
-        self.overview = item.overview
+        self.description = item.overview.isEmpty ? nil : item.overview
+        self.genres = []
+        self.premiereDate = TMDBDate.date(item.releaseDate)
+        self.finaleDate = nil
+        self.castAndCrew = []
+        self.images = VideoImageEntity.artwork(posterPath: item.posterPath, backdropPath: item.backdropPath)
+        self.trailers = []
+        self.seasonCount = nil
+        self.contentRatingValue = nil
+    }
+
+    /// Versão completa: detalhe + créditos + vídeos.
+    init(details: TVShowDetails, credits: CreditsResponse?, videos: VideosResponse?) {
+        self.init(item: details.mediaItem)
+        self.genres = details.genres?.map(\.name) ?? []
+        self.seasonCount = details.numberOfSeasons
+        var people = VideoPersonEntity.castAndCrew(from: credits)
+        for creator in details.createdBy ?? [] where !people.contains(where: { $0.id == creator.id }) {
+            people.append(VideoPersonEntity(id: creator.id, name: creator.name, roles: [.creator], profilePath: nil))
+        }
+        self.castAndCrew = people
+        self.trailers = VideoTrailers.urls(from: videos)
+        if details.status == "Ended" || details.status == "Canceled" {
+            self.finaleDate = TMDBDate.date(details.lastAirDate)
+        }
     }
 
     var mediaItem: MediaItem {
@@ -48,25 +92,25 @@ struct TVShowEntity: AppEntity, IndexedEntity {
             title: title,
             overview: overview,
             posterPath: posterPath,
-            backdropPath: nil,
+            backdropPath: backdropPath,
             voteAverage: 0,
-            releaseDate: firstAirYear,
+            releaseDate: premiereDate.map { $0.formatted(.iso8601.year().month().day()) },
             mediaType: .tvShow
         )
     }
 }
 
 struct TVShowQuery: IndexedEntityQuery, EntityStringQuery {
-    private var client: TMDBClient {
-        TMDBClient(configuration: (try? .fromBundle(.main)) ?? TMDBConfiguration(apiKey: ""))
-    }
+    private var client: TMDBClient { IntentSupport.makeTMDBClient() }
 
     func entities(for identifiers: [Int]) async throws -> [TVShowEntity] {
         try await withThrowingTaskGroup(of: TVShowEntity.self) { group in
             for id in identifiers {
                 group.addTask { [client] in
+                    async let credits: CreditsResponse? = try? client.fetch(.tvShowCredits(id: id))
+                    async let videos: VideosResponse? = try? client.fetch(.tvShowVideos(id: id))
                     let details: TVShowDetails = try await client.fetch(.tvShowDetail(id: id))
-                    return TVShowEntity(item: details.mediaItem)
+                    return await TVShowEntity(details: details, credits: credits, videos: videos)
                 }
             }
             return try await group.reduce(into: []) { $0.append($1) }
@@ -111,4 +155,13 @@ struct TVShowQuery: IndexedEntityQuery, EntityStringQuery {
         // Corpus indexado = séries acompanhadas, não resultados de busca.
         try await CSSearchableIndex.default().indexAppEntities(suggestedEntities())
     }
+}
+
+extension TVShowEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: \.publicURL)
+        ProxyRepresentation(exporting: \.title)
+    }
+
+    var publicURL: URL { URL(string: "https://www.themoviedb.org/tv/\(id)")! }
 }

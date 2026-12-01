@@ -4,14 +4,6 @@ import CinemaTVDesignSystem
 import SwiftData
 import SwiftUI
 
-private enum LifetimeCacheProvider {
-    static let shared: LifetimeMetadataCache = {
-        let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        return LifetimeMetadataCache(fileURL: directory.appending(path: "LifetimeMetadata.json"))
-    }()
-}
-
 private enum LifetimeMetadataRequest: Sendable {
     case movie(Int)
     case show(Int)
@@ -60,102 +52,31 @@ struct LifetimeScreen: View {
 
     private var localeKey: String { Locale.current.identifier }
 
-    private var movieIDs: [Int] {
-        Array(Set(watchedMovies.compactMap { $0.id.flatMap(Int.init(exactly:)) })).sorted()
+    private var builder: LifetimeSummaryBuilder {
+        LifetimeSummaryBuilder(
+            watchedMovies: watchedMovies,
+            watchedEpisodes: watchedEpisodes,
+            followedShows: followedShows,
+            reviews: reviews
+        )
     }
 
-    private var watchedShowIDs: [Int] {
-        Array(Set(watchedEpisodes.compactMap(\.showID))).sorted()
-    }
-
-    private var missingRuntimeSeasons: [LifetimeSeasonKey] {
-        Array(Set(watchedEpisodes.compactMap { episode -> LifetimeSeasonKey? in
-            guard (episode.runtime ?? 0) <= 0,
-                  let showID = episode.showID,
-                  let seasonNumber = episode.seasonNumber,
-                  episode.episodeNumber != nil else { return nil }
-            return LifetimeSeasonKey(showID: showID, seasonNumber: seasonNumber)
-        })).sorted()
-    }
+    private var movieIDs: [Int] { builder.movieIDs }
+    private var watchedShowIDs: [Int] { builder.watchedShowIDs }
+    private var missingRuntimeSeasons: [LifetimeSeasonKey] { builder.missingRuntimeSeasons }
 
     private var metadataTaskID: String {
-        let missingEpisodes = watchedEpisodes.compactMap { episode -> String? in
-            guard (episode.runtime ?? 0) <= 0,
-                  let showID = episode.showID,
-                  let season = episode.seasonNumber,
-                  let number = episode.episodeNumber else { return nil }
-            return "\(showID)-\(season)-\(number)"
-        }.sorted().joined(separator: ",")
-        return "\(localeKey)|m:\(movieIDs.map(String.init).joined(separator: ","))|s:\(watchedShowIDs.map(String.init).joined(separator: ","))|e:\(missingEpisodes)|\(retryGeneration)"
+        let builder = builder
+        let missingEpisodes = builder.missingEpisodeKeys.joined(separator: ",")
+        return "\(localeKey)|m:\(builder.movieIDs.map(String.init).joined(separator: ","))|s:\(builder.watchedShowIDs.map(String.init).joined(separator: ","))|e:\(missingEpisodes)|\(retryGeneration)"
     }
 
     private var birthDate: Date? {
-        guard let iso = profiles.max(by: { ($0.updatedAt ?? .distantPast) < ($1.updatedAt ?? .distantPast) })?.birthDateISO else { return nil }
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = .current
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.date(from: iso)
+        LifetimeSummaryBuilder.birthDate(from: profiles)
     }
 
     private var snapshot: LifetimeSnapshot {
-        let ratings = Dictionary(grouping: reviews.compactMap { review -> (Int, MovieReview)? in
-            guard let id = review.movieID.flatMap(Int.init(exactly:)) else { return nil }
-            return (id, review)
-        }, by: \.0).compactMapValues { entries in
-            entries.max { ($0.1.updatedAt ?? .distantPast) < ($1.1.updatedAt ?? .distantPast) }?.1.rating
-        }
-        let movies: [LifetimeMovieRecord] = watchedMovies.compactMap { movie in
-            guard let id = movie.id.flatMap(Int.init(exactly:)) else { return nil }
-            let metadata = movieMetadata[id]
-            return LifetimeMovieRecord(
-                id: id,
-                title: movie.name ?? "",
-                watchedAt: movie.watchedAt,
-                runtimeMinutes: metadata?.runtimeMinutes,
-                genres: metadata?.genres ?? [],
-                releaseYear: metadata?.releaseYear,
-                personalRating: ratings[id]
-            )
-        }
-        let names = Dictionary(grouping: followedShows.compactMap { show -> (Int, String)? in
-            guard let id = show.id else { return nil }
-            return (id, show.name ?? "")
-        }, by: \.0).compactMapValues { $0.first?.1 }
-        let episodes: [LifetimeEpisodeRecord] = watchedEpisodes.compactMap { episode in
-            guard let showID = episode.showID,
-                  let seasonNumber = episode.seasonNumber,
-                  let episodeNumber = episode.episodeNumber else { return nil }
-            return LifetimeEpisodeRecord(
-                showID: showID,
-                showName: names[showID] ?? episode.season?.tvShow?.name ?? "",
-                seasonNumber: seasonNumber,
-                episodeNumber: episodeNumber,
-                watchedAt: episode.watchedAt,
-                runtimeMinutes: (episode.runtime ?? 0) > 0
-                    ? episode.runtime
-                    : seasonMetadata[LifetimeSeasonKey(showID: showID, seasonNumber: seasonNumber)]?.runtimesByEpisode[episodeNumber]
-            )
-        }
-        let followedByID = Dictionary(grouping: followedShows.compactMap { show -> (Int, TVShowWatchingModel)? in
-            guard let id = show.id else { return nil }
-            return (id, show)
-        }, by: \.0).compactMapValues { $0.first?.1 }
-        let episodeNames = Dictionary(grouping: episodes, by: \.showID).compactMapValues { records in
-            records.first(where: { !$0.showName.isEmpty })?.showName
-        }
-        let shows: [LifetimeShowRecord] = watchedShowIDs.map { id in
-            let show = followedByID[id]
-            return LifetimeShowRecord(
-                id: id,
-                name: show?.name ?? episodeNames[id] ?? "",
-                firstAirYear: showMetadata[id]?.firstAirYear ?? show?.firstAirDate.flatMap { Int($0.prefix(4)) },
-                genres: showMetadata[id]?.genres ?? [],
-                status: show?.status
-            )
-        }
-        return LifetimeStatistics.calculate(movies: movies, episodes: episodes, shows: shows)
+        builder.snapshot(movieMetadata: movieMetadata, showMetadata: showMetadata, seasonMetadata: seasonMetadata)
     }
 
     var body: some View {
@@ -506,7 +427,7 @@ struct LifetimeScreen: View {
         let showIDs = self.watchedShowIDs
         let seasonKeys = self.missingRuntimeSeasons
         let locale = localeKey
-        let cache = LifetimeCacheProvider.shared
+        let cache = LifetimeMetadataCache.shared
         let cachedMovies = await cache.cachedMovies(ids: movieIDs, locale: locale)
         let cachedShows = await cache.cachedShows(ids: showIDs, locale: locale)
         let cachedSeasons = await cache.cachedSeasons(keys: seasonKeys, locale: locale)

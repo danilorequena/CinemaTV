@@ -28,6 +28,7 @@ struct AppPresentation: Identifiable {
         case onboardingStreaming
         case libraryImport(LibraryImportRequest)
         case externalMedia(ExternalMediaRoute)
+        case trailer(Video, title: String)
     }
 
     let id = UUID()
@@ -63,6 +64,13 @@ final class AppRouter {
         )
     }
 
+    /// Toca um trailer por cima da navegação atual (Siri: "toca o trailer de…").
+    func presentTrailer(_ video: Video, title: String) {
+        receivedExternalOpen = true
+        externalMediaPath = NavigationPath()
+        presentation = AppPresentation(content: .trailer(video, title: title))
+    }
+
     /// Empilha uma rota na tab ativa (navegação programática de telas que
     /// não usam NavigationLink, ex.: rail de temporadas do design system).
     func push(_ route: Route) {
@@ -91,9 +99,18 @@ final class AppRouter {
             presentation = AppPresentation(content: .externalMedia(.movie(id: id)))
         case .tvShow(let id):
             presentation = AppPresentation(content: .externalMedia(.tvShow(id: id)))
+        case .tvSeason(let showID, let seasonNumber):
+            presentation = AppPresentation(content: .externalMedia(.tvShow(id: showID)))
+            externalMediaPath.append(Route.season(tvShowID: showID, seasonNumber: seasonNumber, sourceID: nil))
         case .watchlist:
             selectedTab = .tracking
             trackingPath = NavigationPath()
+        case .lifetime:
+            selectedTab = .lifetime
+            lifetimePath = NavigationPath()
+        case .discover:
+            selectedTab = .discover
+            discoverPath = NavigationPath()
         case .search(let query):
             selectedTab = .search
             searchPath = NavigationPath()

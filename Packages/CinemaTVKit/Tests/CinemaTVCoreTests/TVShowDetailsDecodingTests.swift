@@ -23,6 +23,7 @@ import Testing
             "poster_path": "/got.jpg",
             "backdrop_path": "/got-back.jpg",
             "first_air_date": "2011-04-17",
+            "last_air_date": "2019-05-19",
             "number_of_seasons": 8,
             "number_of_episodes": 73,
             "vote_average": 8.4,
@@ -55,6 +56,7 @@ import Testing
         #expect(show.numberOfSeasons == 8)
         #expect(show.numberOfEpisodes == 73)
         #expect(show.status == "Ended")
+        #expect(show.lastAirDate == "2019-05-19")
         #expect(show.genres?.first?.name == "Sci-Fi & Fantasy")
         #expect(show.seasons?.count == 2)
         #expect(show.seasons?.first?.episodeCount == 10)

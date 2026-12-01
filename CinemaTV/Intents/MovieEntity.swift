@@ -8,23 +8,39 @@
 
 import Foundation
 import AppIntents
+import CoreTransferable
 import CoreSpotlight
 import CinemaTVCore
 
-struct MovieEntity: AppEntity, IndexedEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Movie"
+@AppEntity(schema: .video.movie)
+struct MovieEntity: IndexedEntity {
     static let defaultQuery = MovieQuery()
 
     let id: Int
 
-    @Property(title: "Title", indexingKey: \.title)
-    var title: String
+    // MARK: Schema .video.movie
 
-    @Property(title: "Overview", indexingKey: \.contentDescription)
-    var overview: String
+    var title: String
+    var description: String?
+    var genres: [String]
+    var castAndCrew: [VideoPersonEntity]
+    var images: [VideoImageEntity]
+    var trailers: [URL]
+    var contentRatingValue: String?
+    var releaseDate: Date?
+    var duration: Duration?
+
+    // MARK: App
 
     let releaseYear: String?
     let posterPath: String?
+    let backdropPath: String?
+
+    var overview: String { description ?? "" }
+
+    var attributeSet: CSSearchableItemAttributeSet {
+        SpotlightAttributes.make(title: title, description: description, genres: genres, kind: "Movie")
+    }
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(
@@ -34,13 +50,46 @@ struct MovieEntity: AppEntity, IndexedEntity {
         )
     }
 
+    /// Versão leve (busca, listas): sem elenco nem trailers.
     init(item: MediaItem) {
+        // Propriedades comuns primeiro: as do schema viram wrappers (@Property)
+        // cujo setter passa por self.
         self.id = item.id
         self.releaseYear = item.releaseYear
         self.posterPath = item.posterPath
-        // As @Property por último: o setter do wrapper passa por self.
+        self.backdropPath = item.backdropPath
         self.title = item.title
-        self.overview = item.overview
+        self.description = item.overview.isEmpty ? nil : item.overview
+        self.genres = []
+        self.castAndCrew = []
+        self.images = VideoImageEntity.artwork(posterPath: item.posterPath, backdropPath: item.backdropPath)
+        self.trailers = []
+        self.contentRatingValue = nil
+        self.releaseDate = TMDBDate.date(item.releaseDate)
+        self.duration = nil
+    }
+
+    /// Versão completa: detalhe + créditos + vídeos.
+    init(details: MovieDetails, credits: CreditsResponse?, videos: VideosResponse?) {
+        self.init(item: details.mediaItem)
+        self.genres = details.genres?.map(\.name) ?? []
+        self.castAndCrew = VideoPersonEntity.castAndCrew(from: credits)
+        self.trailers = VideoTrailers.urls(from: videos)
+        self.duration = details.runtime.flatMap { $0 > 0 ? .seconds($0 * 60) : nil }
+    }
+
+    /// A partir dos modelos SwiftData da biblioteca (watchlist/assistidos).
+    init(libraryID: Int64?, name: String?, overview: String?, posterPath: String?) {
+        self.init(item: MediaItem(
+            id: Int(libraryID ?? 0),
+            title: name ?? "",
+            overview: overview ?? "",
+            posterPath: posterPath,
+            backdropPath: nil,
+            voteAverage: 0,
+            releaseDate: nil,
+            mediaType: .movie
+        ))
     }
 
     var mediaItem: MediaItem {
@@ -49,12 +98,23 @@ struct MovieEntity: AppEntity, IndexedEntity {
             title: title,
             overview: overview,
             posterPath: posterPath,
-            backdropPath: nil,
+            backdropPath: backdropPath,
             voteAverage: 0,
-            releaseDate: releaseYear,
+            releaseDate: releaseDate.map { $0.formatted(.iso8601.year().month().day()) },
             mediaType: .movie
         )
     }
+}
+
+// Exigido para multi-turn da Siri e para passar o filme a outros apps:
+// link público do TMDB (o cinematv:// só abre aqui) + título como texto.
+extension MovieEntity: Transferable {
+    static var transferRepresentation: some TransferRepresentation {
+        ProxyRepresentation(exporting: \.publicURL)
+        ProxyRepresentation(exporting: \.title)
+    }
+
+    var publicURL: URL { URL(string: "https://www.themoviedb.org/movie/\(id)")! }
 }
 
 struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
@@ -64,8 +124,10 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
         try await withThrowingTaskGroup(of: MovieEntity.self) { group in
             for id in identifiers {
                 group.addTask { [client] in
+                    async let credits: CreditsResponse? = try? client.fetch(.movieCredits(id: id))
+                    async let videos: VideosResponse? = try? client.fetch(.movieVideos(id: id))
                     let details: MovieDetails = try await client.fetch(.movieDetail(id: id))
-                    return MovieEntity(item: details.mediaItem)
+                    return await MovieEntity(details: details, credits: credits, videos: videos)
                 }
             }
             return try await group.reduce(into: []) { $0.append($1) }
@@ -81,20 +143,23 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
     @MainActor
     func suggestedEntities() async throws -> [MovieEntity] {
         let store = WatchlistStore(container: AppContainer.shared)
-        return try store.moviesToWatch().map { movie in
-            MovieEntity(
-                item: MediaItem(
-                    id: Int(movie.id ?? 0),
-                    title: movie.name ?? "",
-                    overview: movie.overview ?? "",
-                    posterPath: movie.profilePath,
-                    backdropPath: nil,
-                    voteAverage: movie.counter ?? 0,
-                    releaseDate: nil,
-                    mediaType: .movie
-                )
-            )
+        return try store.moviesToWatch().map {
+            MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath)
         }
+    }
+
+    /// Corpus do Spotlight: watchlist + assistidos ("o filme que eu vi ontem").
+    @MainActor
+    func libraryEntities() throws -> [MovieEntity] {
+        let store = WatchlistStore(container: AppContainer.shared)
+        let toWatch = try store.moviesToWatch().map {
+            MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath)
+        }
+        let watched = try store.moviesWatched().map {
+            MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath)
+        }
+        var seen = Set<Int>()
+        return (toWatch + watched).filter { $0.id != 0 && seen.insert($0.id).inserted }
     }
 
     // MARK: IndexedEntityQuery — reindex dirigido pelo sistema
@@ -107,7 +172,7 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
     }
 
     func reindexAllEntities(indexDescription: CSSearchableIndexDescription) async throws {
-        // Corpus indexado = watchlist, não resultados de busca.
-        try await CSSearchableIndex.default().indexAppEntities(suggestedEntities())
+        // Corpus indexado = biblioteca do usuário, não resultados de busca.
+        try await CSSearchableIndex.default().indexAppEntities(libraryEntities())
     }
 }

@@ -44,6 +44,18 @@ struct DeepLinkTests {
         #expect(DeepLink(url: url) == .search(query: nil))
     }
 
+    @Test("cinematv://tvshow/1399/season/2 parses to .tvSeason")
+    func parsesTVSeasonLink() throws {
+        let url = try #require(URL(string: "cinematv://tvshow/1399/season/2"))
+        #expect(DeepLink(url: url) == .tvSeason(showID: 1399, seasonNumber: 2))
+    }
+
+    @Test("Unrecognized TV show sub-paths still open the show")
+    func tvShowSubPathFallsBackToShow() throws {
+        let url = try #require(URL(string: "cinematv://tvshow/1399/season/notanumber"))
+        #expect(DeepLink(url: url) == .tvShow(id: 1399))
+    }
+
     @Test(
         "Invalid URLs return nil",
         arguments: [
@@ -65,7 +77,10 @@ struct DeepLinkTests {
         arguments: [
             DeepLink.movie(id: 603),
             DeepLink.tvShow(id: 1399),
+            DeepLink.tvSeason(showID: 1399, seasonNumber: 2),
             DeepLink.watchlist,
+            DeepLink.lifetime,
+            DeepLink.discover,
             DeepLink.search(query: "matrix"),
             DeepLink.search(query: nil)
         ]
@@ -113,6 +128,37 @@ struct AppRouterTests {
         }
         #expect(request.text == "The Matrix")
         #expect(request.destination == .watchlist)
+    }
+
+    @Test("lifetime and discover links select their tab and reset its path")
+    func lifetimeAndDiscoverSelectTheirTabs() {
+        let router = AppRouter()
+        router.lifetimePath.append(Route.movieDetail(id: 603))
+        router.discoverPath.append(Route.discoverDeck)
+
+        router.open(.lifetime)
+        #expect(router.selectedTab == .lifetime)
+        #expect(router.lifetimePath.isEmpty)
+
+        router.open(.discover)
+        #expect(router.selectedTab == .discover)
+        #expect(router.discoverPath.isEmpty)
+    }
+
+    @Test("a season link presents the show with the season pushed")
+    func seasonLinkPresentsShowAndSeason() {
+        let router = AppRouter()
+        router.selectedTab = .search
+
+        router.open(.tvSeason(showID: 1399, seasonNumber: 2))
+
+        guard case .externalMedia(.tvShow(let id))? = router.presentation?.content else {
+            Issue.record("The show was not presented")
+            return
+        }
+        #expect(id == 1399)
+        #expect(router.externalMediaPath.count == 1)
+        #expect(router.selectedTab == .search)
     }
 
     @Test("opening a movie externally preserves the current tab and Discover path")
@@ -336,5 +382,109 @@ struct BoxesNavigationTests {
         let router = AppRouter()
         router.open(.boxes)
         #expect(router.trackingPath.count == 1)
+    }
+}
+
+// MARK: - Siri AI: domínio .video
+
+@Suite("TV search text parsing")
+struct TVSearchRequestTests {
+    @Test(
+        "Extracts show, season and episode in English and Portuguese",
+        arguments: [
+            ("Severance S2E3", "severance", 2, 3),
+            ("severance season 2 episode 3", "severance", 2, 3),
+            ("temporada 2 episódio 3 de Severance", "severance", 2, 3),
+            ("The Bear 3x07", "the bear", 3, 7),
+            ("Severance season 2", "severance", 2, nil),
+            ("Severance", "severance", nil, nil)
+        ] as [(String, String, Int?, Int?)]
+    )
+    func parses(input: String, show: String, season: Int?, episode: Int?) {
+        let request = TVSearchRequest(input)
+        #expect(request.showQuery == show)
+        #expect(request.seasonNumber == season)
+        #expect(request.episodeNumber == episode)
+    }
+}
+
+@Suite("Video schema helpers")
+struct VideoSchemaHelperTests {
+    @Test func tmdbDatesUseNoonUTCAndRoundTripThroughMediaItem() throws {
+        let date = try #require(TMDBDate.date("2024-03-01"))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        #expect(calendar.dateComponents([.year, .month, .day, .hour], from: date) == DateComponents(year: 2024, month: 3, day: 1, hour: 12))
+        #expect(TMDBDate.date("") == nil)
+        #expect(TMDBDate.date(nil) == nil)
+
+        let movie = MovieEntity(item: MediaItem(
+            id: 693134, title: "Dune: Part Two", overview: "", posterPath: "/p.jpg",
+            backdropPath: "/b.jpg", voteAverage: 8, releaseDate: "2024-03-01", mediaType: .movie
+        ))
+        #expect(movie.mediaItem.releaseDate == "2024-03-01")
+        #expect(movie.description == nil)
+        #expect(movie.images.map(\.type) == [.standardPoster, .widePoster])
+    }
+
+    @Test func imageQueryRebuildsEntitiesFromTheirIDs() async throws {
+        let poster = try #require(VideoImageEntity(path: "/p.jpg", type: .standardPoster))
+        let rebuilt = try await VideoImageQuery().entities(for: [poster.id, "garbage"])
+        #expect(rebuilt.map(\.id) == [poster.id])
+        #expect(rebuilt.first?.url == poster.url)
+    }
+
+    @Test func castAndCrewMergesRolesForTheSamePerson() {
+        let people = VideoPersonEntity.castAndCrew(
+            cast: [
+                CastMember(id: 2, name: "Second", character: "B", profilePath: nil, order: 1),
+                CastMember(id: 1, name: "Lead", character: "A", profilePath: nil, order: 0)
+            ],
+            crew: [
+                CrewMember(id: 1, name: "Lead", job: "Director", department: "Directing", profilePath: nil),
+                CrewMember(id: 3, name: "Grip", job: "Key Grip", department: "Crew", profilePath: nil)
+            ]
+        )
+        #expect(people.map(\.id) == [1, 2])
+        #expect(people.first?.roles == [.actor, .director])
+        #expect(people.first?.characterNames == ["A"])
+    }
+
+    @Test func trailerPickerPrefersOfficialYouTubeTrailers() throws {
+        let videos = try JSONDecoder().decode(VideosResponse.self, from: Data("""
+            {"id":1,"results":[
+              {"id":"a","key":"teaser","name":"Teaser","site":"YouTube","type":"Teaser","official":true},
+              {"id":"b","key":"fan","name":"Fan","site":"YouTube","type":"Trailer","official":false},
+              {"id":"c","key":"vimeo","name":"Vimeo","site":"Vimeo","type":"Trailer","official":true},
+              {"id":"d","key":"official","name":"Official","site":"YouTube","type":"Trailer","official":true}
+            ]}
+            """.utf8))
+        #expect(TrailerPicker.best(from: videos)?.key == "official")
+        #expect(TrailerPicker.best(from: nil) == nil)
+    }
+
+    @Test func compositeIdentifiersRoundTrip() {
+        let seasonID = TVSeasonEntity.identifier(showID: 95396, seasonNumber: 2)
+        #expect(TVSeasonEntity.parse(seasonID)! == (95396, 2))
+        let episodeID = TVEpisodeEntity.identifier(showID: 95396, seasonNumber: 2, episodeNumber: 3)
+        #expect(TVEpisodeEntity.parse(episodeID)! == (95396, 2, 3))
+        #expect(TVSeasonEntity.parse(episodeID) == nil)
+        #expect(TVEpisodeEntity.parse("x-1-2") == nil)
+    }
+
+    @MainActor
+    @Test func presentingATrailerReplacesThePresentation() {
+        let router = AppRouter()
+        router.open(.tvSeason(showID: 1399, seasonNumber: 1))
+
+        router.presentTrailer(Video(id: "v", key: "abc", name: "Trailer", site: "YouTube", type: "Trailer", official: true), title: "GoT")
+
+        guard case .trailer(let video, let title)? = router.presentation?.content else {
+            Issue.record("The trailer was not presented")
+            return
+        }
+        #expect(video.key == "abc")
+        #expect(title == "GoT")
+        #expect(router.externalMediaPath.isEmpty)
     }
 }

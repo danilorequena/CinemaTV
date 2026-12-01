@@ -14,7 +14,10 @@ enum DeepLink: Equatable {
     case box(editionID: UUID)
     case movie(id: Int)
     case tvShow(id: Int)
+    case tvSeason(showID: Int, seasonNumber: Int)
     case watchlist
+    case lifetime
+    case discover
     case search(query: String?)
 
     init?(url: URL) {
@@ -33,11 +36,22 @@ enum DeepLink: Equatable {
             guard let idComponent, let id = Int(idComponent) else { return nil }
             self = .movie(id: id)
         case "tvshow":
-            let idComponent = url.pathComponents.dropFirst().first
-            guard let idComponent, let id = Int(idComponent) else { return nil }
-            self = .tvShow(id: id)
+            // cinematv://tvshow/{id} ou cinematv://tvshow/{id}/season/{n}
+            let components = Array(url.pathComponents.dropFirst())
+            guard let idComponent = components.first, let id = Int(idComponent) else { return nil }
+            // Segmentos extras não reconhecidos continuam abrindo a série.
+            if components.count == 3, components[1] == "season",
+               let seasonNumber = Int(components[2]), seasonNumber >= 0 {
+                self = .tvSeason(showID: id, seasonNumber: seasonNumber)
+            } else {
+                self = .tvShow(id: id)
+            }
         case "watchlist":
             self = .watchlist
+        case "lifetime":
+            self = .lifetime
+        case "discover":
+            self = .discover
         case "search":
             let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
             let query = components?.queryItems?.first(where: { $0.name == "q" })?.value
@@ -58,8 +72,14 @@ enum DeepLink: Equatable {
             return URL(string: "cinematv://movie/\(id)")!
         case .tvShow(let id):
             return URL(string: "cinematv://tvshow/\(id)")!
+        case .tvSeason(let showID, let seasonNumber):
+            return URL(string: "cinematv://tvshow/\(showID)/season/\(seasonNumber)")!
         case .watchlist:
             return URL(string: "cinematv://watchlist")!
+        case .lifetime:
+            return URL(string: "cinematv://lifetime")!
+        case .discover:
+            return URL(string: "cinematv://discover")!
         case .search(let query):
             var components = URLComponents(string: "cinematv://search")!
             if let query {
