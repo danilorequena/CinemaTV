@@ -1,732 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "day" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dia"
-          }
-        }
-      }
-    },
-    "days" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "dias"
-          }
-        }
-      }
-    },
-    "week" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "semana"
-          }
-        }
-      }
-    },
-    "weeks" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "semanas"
-          }
-        }
-      }
-    },
-    "month" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "mês"
-          }
-        }
-      }
-    },
-    "months" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "meses"
-          }
-        }
-      }
-    },
-    "One month means four weeks here." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aqui, um mês equivale a quatro semanas."
-          }
-        }
-      }
-    },
-    "Of your lifetime in the known duration of titles you've marked as watched." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da sua vida na duração conhecida dos títulos que você marcou como assistidos."
-          }
-        }
-      }
-    },
-    "The comparison will appear when runtime data is available." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A comparação aparecerá quando houver dados de duração."
-          }
-        }
-      }
-    },
-    "No duration data yet" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda não há dados de duração"
-          }
-        }
-      }
-    },
-    "Every story counts." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada história conta."
-          }
-        }
-      }
-    },
-    "Lifetime" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua História"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre histoire"
-          }
-        }
-      }
-    },
-    "YOUR LIFETIME" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SUA JORNADA"
-          }
-        }
-      }
-    },
-    "Your Story" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua história"
-          }
-        }
-      }
-    },
-    "The stories you've marked as watched, all in one place." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As histórias que você marcou como assistidas, em um só lugar."
-          }
-        }
-      }
-    },
-    "Your Story Is Just Beginning" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua história está só começando"
-          }
-        }
-      }
-    },
-    "Track a movie or episode to start your story." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marque um filme ou episódio como assistido para começar sua história."
-          }
-        }
-      }
-    },
-    "Duration of titles marked as watched" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duração dos títulos marcados como assistidos"
-          }
-        }
-      }
-    },
-    "%lld full days of stories" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld dias inteiros de histórias"
-          }
-        }
-      }
-    },
-    "Based on catalogue runtimes, not measured playback or rewatches." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baseado na duração do catálogo, não na reprodução medida ou em reassistidas."
-          }
-        }
-      }
-    },
-    "Duration available for %lld of %lld titles" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duração disponível para %lld de %lld títulos"
-          }
-        }
-      }
-    },
-    "Loading catalogue details %lld of %lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregando detalhes do catálogo: %lld de %lld"
-          }
-        }
-      }
-    },
-    "Retry missing details" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tentar carregar detalhes novamente"
-          }
-        }
-      }
-    },
-    "Your timeline" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua linha do tempo"
-          }
-        }
-      }
-    },
-    "When titles were marked as watched" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando os títulos foram marcados como assistidos"
-          }
-        }
-      }
-    },
-    "Timeline" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linha do tempo"
-          }
-        }
-      }
-    },
-    "Monthly" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensal"
-          }
-        }
-      }
-    },
-    "Yearly" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anual"
-          }
-        }
-      }
-    },
-    "Year" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ano"
-          }
-        }
-      }
-    },
-    "No dated watch records yet." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda não há registros com data."
-          }
-        }
-      }
-    },
-    "%lld titles without a watch date are included in totals, but not this chart." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld títulos sem data entram nos totais, mas não neste gráfico."
-          }
-        }
-      }
-    },
-    "Monthly watch records for %lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registros mensais de %lld"
-          }
-        }
-      }
-    },
-    "Yearly watch records" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registros anuais de títulos assistidos"
-          }
-        }
-      }
-    },
-    "%lld titles" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld títulos"
-          }
-        }
-      }
-    },
-    "%lld titles across %lld years" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld títulos em %lld anos"
-          }
-        }
-      }
-    },
-    "Your genres" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seus gêneros"
-          }
-        }
-      }
-    },
-    "Counted once per watched movie or show" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada filme ou série assistido conta uma vez"
-          }
-        }
-      }
-    },
-    "Your decades" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas décadas"
-          }
-        }
-      }
-    },
-    "Based on original release year" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com base no ano de estreia original"
-          }
-        }
-      }
-    },
-    "Shows that stayed with you" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Séries que mais acompanharam você"
-          }
-        }
-      }
-    },
-    "Most episodes marked as watched" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mais episódios marcados como assistidos"
-          }
-        }
-      }
-    },
-    "Your favorites" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seus favoritos"
-          }
-        }
-      }
-    },
-    "Your own movie ratings" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas avaliações de filmes"
-          }
-        }
-      }
-    },
-    "Milestones" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marcos"
-          }
-        }
-      }
-    },
-    "Built from your tracked history" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com base no seu histórico"
-          }
-        }
-      }
-    },
-    "First movie" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primeiro filme"
-          }
-        }
-      }
-    },
-    "10 movies" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 filmes"
-          }
-        }
-      }
-    },
-    "100 movies" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "100 filmes"
-          }
-        }
-      }
-    },
-    "First episode" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primeiro episódio"
-          }
-        }
-      }
-    },
-    "100 episodes" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "100 episódios"
-          }
-        }
-      }
-    },
-    "1,000 episodes" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1.000 episódios"
-          }
-        }
-      }
-    },
-    "100 hours of stories" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "100 horas de histórias"
-          }
-        }
-      }
-    },
-    "30 days of stories" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "30 dias de histórias"
-          }
-        }
-      }
-    },
-    "A piece of your life" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma parte da sua vida"
-          }
-        }
-      }
-    },
-    "Optional and private" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional e privado"
-          }
-        }
-      }
-    },
-    "Of your lifetime in the duration of titles you've marked as watched." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da sua vida na duração dos títulos que você marcou como assistidos."
-          }
-        }
-      }
-    },
-    "Add your birth date to see this optional comparison." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione sua data de nascimento para ver esta comparação opcional."
-          }
-        }
-      }
-    },
-    "Add Birth Date" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar data de nascimento"
-          }
-        }
-      }
-    },
-    "Edit Birth Date" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Editar data de nascimento"
-          }
-        }
-      }
-    },
-    "Birth Date" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data de nascimento"
-          }
-        }
-      }
-    },
-    "This date syncs privately with iCloud. It never appears on your shared card." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essa data é sincronizada de forma privada pelo iCloud. Ela nunca aparece no cartão compartilhado."
-          }
-        }
-      }
-    },
-    "Remove Birth Date" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remover data de nascimento"
-          }
-        }
-      }
-    },
-    "Could Not Save Birth Date" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível salvar a data de nascimento"
-          }
-        }
-      }
-    },
-    "Share Your Story" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhar sua história"
-          }
-        }
-      }
-    },
-    "Preview of your Lifetime card" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prévia do seu cartão Sua História"
-          }
-        }
-      }
-    },
-    "Share Card" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhar cartão"
-          }
-        }
-      }
-    },
-    "Preparing your card" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preparando seu cartão"
-          }
-        }
-      }
-    },
-    "CINEMATV / LIFETIME" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CINEMATV / SUA HISTÓRIA"
-          }
-        }
-      }
-    },
-    "MOVIES" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FILMES"
-          }
-        }
-      }
-    },
-    "EPISODES" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EPISÓDIOS"
-          }
-        }
-      }
-    },
-    "TOP GENRE" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GÊNERO FAVORITO"
-          }
-        }
-      }
-    },
-    "Runtime known for %lld of %lld titles" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duração conhecida de %lld de %lld títulos"
-          }
-        }
-      }
-    },
     "%@" : {
       "comment" : "The year part of a release date.",
       "isCommentAutoGenerated" : true,
@@ -739,9 +13,41 @@
         }
       }
     },
+    "%@ · S%lld E%lld" : {
+      "comment" : "The subtitle for a TV episode. The first argument is the TV show title. The second argument is the season number. The third argument is the episode number.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · S%2$lld E%3$lld"
+          }
+        }
+      }
+    },
     "%@ hasn't been released yet, so it can't be marked as watched." : {
       "comment" : "Text displayed in a notification when a movie can't be marked as watched because it hasn't been released yet.",
       "isCommentAutoGenerated" : true
+    },
+    "%@ is already in your watchlist." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ já está na sua lista."
+          }
+        }
+      }
+    },
+    "%@ isn't in your watchlist." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não está na sua lista."
+          }
+        }
+      }
     },
     "%@ out of 5 stars" : {
       "localizations" : {
@@ -767,6 +73,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ votos"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "comment" : "A caption that displays a title and a description of a problem with a library import. The first argument is the title of the item that failed or was skipped. The second argument is a description of the problem.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
           }
         }
       }
@@ -861,6 +179,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld full days of stories" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dias inteiros de histórias"
           }
         }
       }
@@ -1025,16 +354,16 @@
             "value" : "%1$lld of %2$lld"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld de %2$lld"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld sur %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld"
           }
         }
       }
@@ -1175,6 +504,36 @@
         }
       }
     },
+    "%lld titles" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld títulos"
+          }
+        }
+      }
+    },
+    "%lld titles across %lld years" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld títulos em %lld anos"
+          }
+        }
+      }
+    },
+    "%lld titles without a watch date are included in totals, but not this chart." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld títulos sem data entram nos totais, mas não neste gráfico."
+          }
+        }
+      }
+    },
     "%lld years old" : {
       "comment" : "Text describing a person's age. The argument is the age.",
       "isCommentAutoGenerated" : true,
@@ -1205,6 +564,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "✝ %@"
+          }
+        }
+      }
+    },
+    "1,000 episodes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1.000 episódios"
+          }
+        }
+      }
+    },
+    "10 movies" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 filmes"
+          }
+        }
+      }
+    },
+    "30 days of stories" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 dias de histórias"
+          }
+        }
+      }
+    },
+    "100 episodes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 episódios"
+          }
+        }
+      }
+    },
+    "100 hours of stories" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 horas de histórias"
+          }
+        }
+      }
+    },
+    "100 movies" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100 filmes"
           }
         }
       }
@@ -1241,6 +660,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Um nome para as suas edições. Não precisa de conta."
+          }
+        }
+      }
+    },
+    "A piece of your life" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma parte da sua vida"
           }
         }
       }
@@ -1335,6 +764,9 @@
       "comment" : "A label for the user's account information.",
       "isCommentAutoGenerated" : true
     },
+    "Account error: %@" : {
+
+    },
     "Action" : {
       "comment" : "The name of the action genre.",
       "isCommentAutoGenerated" : true,
@@ -1343,6 +775,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ação"
+          }
+        }
+      }
+    },
+    "Actor" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenco"
           }
         }
       }
@@ -1364,6 +806,7 @@
       }
     },
     "Add %lld titles as %@?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -1441,6 +884,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar como %@"
+          }
+        }
+      }
+    },
+    "Add Birth Date" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar data de nascimento"
           }
         }
       }
@@ -1615,6 +1068,22 @@
         }
       }
     },
+    "Add movies, shows, episodes, trailers, music, and notes to a Box." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez des films, des séries, des épisodes, des bandes-annonces, de la musique et des notes à une Box."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione filmes, séries, episódios, trailers, músicas e notas a uma Box."
+          }
+        }
+      }
+    },
     "Add Music Link" : {
       "localizations" : {
         "pt-BR" : {
@@ -1684,6 +1153,48 @@
     "Add valid Trakt credentials to Trakt.plist to enable this integration." : {
       "comment" : "A description of the Trakt section of the settings.",
       "isCommentAutoGenerated" : true
+    },
+    "Add widgets" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des widgets"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione widgets"
+          }
+        }
+      }
+    },
+    "Add your birth date for an optional, private comparison of watch time with your age." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez votre date de naissance pour comparer votre temps de visionnage à votre âge. La comparaison est facultative et privée."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione sua data de nascimento para comparar seu tempo assistido com sua idade. A comparação é opcional e privada."
+          }
+        }
+      }
+    },
+    "Add your birth date to see this optional comparison." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione sua data de nascimento para ver esta comparação opcional."
+          }
+        }
+      }
     },
     "Added %@" : {
       "comment" : "Text describing a movie's release date. The argument is a relative date.",
@@ -1847,6 +1358,9 @@
         }
       }
     },
+    "An available account does not mean your library has finished syncing. Both iPhones need the same Apple Account. Xcode builds and TestFlight/App Store builds use separate iCloud databases." : {
+
+    },
     "An edition by %@" : {
       "localizations" : {
         "pt-BR" : {
@@ -2002,6 +1516,33 @@
         }
       }
     },
+    "Availability data provided by JustWatch" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de disponibilité fournies par JustWatch"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de disponibilidade fornecidos pela JustWatch"
+          }
+        }
+      }
+    },
+    "Availability in %@ (%@)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponibilidade em %@ (%@)"
+          }
+        }
+      }
+    },
     "Available" : {
       "comment" : "A label for a model that is available on the device.",
       "isCommentAutoGenerated" : true
@@ -2034,12 +1575,48 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        }
+      }
+    },
     "Back to cover" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voltar à capa"
+          }
+        }
+      }
+    },
+    "Based on catalogue runtimes, not measured playback or rewatches." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseado na duração do catálogo, não na reprodução medida ou em reassistidas."
+          }
+        }
+      }
+    },
+    "Based on original release year" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com base no ano de estreia original"
           }
         }
       }
@@ -2067,6 +1644,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biografia"
+          }
+        }
+      }
+    },
+    "Birth Date" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data de nascimento"
           }
         }
       }
@@ -2135,8 +1722,71 @@
         }
       }
     },
+    "Boxes" : {
+      "comment" : "A button that opens the Boxes screen.",
+      "isCommentAutoGenerated" : true
+    },
+    "Bring your lists with you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récupérer vos listes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traga suas listas"
+          }
+        }
+      }
+    },
+    "Browse Discover" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parcourir l’onglet Découvrir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore a aba Descubra"
+          }
+        }
+      }
+    },
+    "Build your Library" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez votre bibliothèque"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monte sua Biblioteca"
+          }
+        }
+      }
+    },
+    "Built from your tracked history" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com base no seu histórico"
+          }
+        }
+      }
+    },
     "Buy" : {
       "comment" : "Section title for movie providers that offer physical media purchases.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "pt-BR" : {
@@ -2151,6 +1801,12 @@
       "comment" : "The label of a button that dismisses a review composer sheet.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2161,12 +1817,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annuler"
           }
         }
       }
@@ -2206,6 +1856,45 @@
         }
       }
     },
+    "Changes are being saved only on this iPhone. See Settings > iCloud Sync for details." : {
+      "comment" : "A message displayed when the user's library is being saved only on their iPhone.",
+      "isCommentAutoGenerated" : true
+    },
+    "Check Apple Intelligence" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier Apple Intelligence"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira a Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Check availability in your region. Your selected services appear first in Discover." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez la disponibilité dans votre région. Vos services sélectionnés apparaissent en premier dans l’onglet Découvrir."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira a disponibilidade na sua região. Os serviços que você escolher aparecem primeiro em Descubra."
+          }
+        }
+      }
+    },
+    "Check iCloud Account Again" : {
+
+    },
     "Check your connection, or send it by email instead." : {
       "comment" : "Text for the body of an alert that appears when",
       "isCommentAutoGenerated" : true,
@@ -2234,7 +1923,24 @@
         }
       }
     },
+    "Choose a content region, manage premiere notifications, and check iCloud sync in Settings." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les réglages, choisissez la région du contenu, gérez les notifications de sortie et vérifiez la synchronisation iCloud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a região de conteúdo, gerencie as notificações de estreia e verifique a sincronização com o iCloud nos Ajustes."
+          }
+        }
+      }
+    },
     "Choose a Cover" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2246,6 +1952,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolher capa"
+          }
+        }
+      }
+    },
+    "Choose a cover and share" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une couverture et la partager"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma capa e compartilhe"
           }
         }
       }
@@ -2284,6 +2006,22 @@
         }
       }
     },
+    "Choose Streaming Services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir les services"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher serviços"
+          }
+        }
+      }
+    },
     "Choose the correct result or skip this title." : {
       "localizations" : {
         "pt-BR" : {
@@ -2312,6 +2050,32 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha quais filmes mostrar."
+          }
+        }
+      }
+    },
+    "CINEMATV / LIFETIME" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CINEMATV / SUA HISTÓRIA"
+          }
+        }
+      }
+    },
+    "CinemaTV at a glance" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CinemaTV en un coup d’œil"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CinemaTV em um relance"
           }
         }
       }
@@ -2351,6 +2115,12 @@
     },
     "Close" : {
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2361,12 +2131,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fechar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fermer"
           }
         }
       }
@@ -2391,6 +2155,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recolhida"
+          }
+        }
+      }
+    },
+    "Collect what belongs together" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rassembler vos favoris"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organize suas coleções"
           }
         }
       }
@@ -2420,6 +2200,7 @@
       }
     },
     "Comfort" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2493,6 +2274,22 @@
         }
       }
     },
+    "Compare with your age" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer avec votre âge"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare com sua idade"
+          }
+        }
+      }
+    },
     "Connect Again" : {
       "comment" : "A button that connects to Trakt again.",
       "isCommentAutoGenerated" : true
@@ -2500,6 +2297,22 @@
     "Connect to Trakt" : {
       "comment" : "The label of a button that connects a user's Trakt account to CinemaTV.",
       "isCommentAutoGenerated" : true
+    },
+    "Connect Trakt" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecter Trakt"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte o Trakt"
+          }
+        }
+      }
     },
     "Connecting to Apple Music…" : {
       "localizations" : {
@@ -2548,6 +2361,22 @@
         }
       }
     },
+    "Continue" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
     "Continue Watching" : {
       "comment" : "A button that lets the user continue watching a show.",
       "isCommentAutoGenerated" : true,
@@ -2577,6 +2406,7 @@
       }
     },
     "Cosmic" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -2588,6 +2418,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cósmico"
+          }
+        }
+      }
+    },
+    "Could Not Save Birth Date" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar a data de nascimento"
           }
         }
       }
@@ -2624,6 +2464,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível carregar mais filmes."
+          }
+        }
+      }
+    },
+    "Couldn’t load more titles." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger plus de titres."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar mais títulos."
           }
         }
       }
@@ -2758,6 +2614,16 @@
         }
       }
     },
+    "Counted once per watched movie or show" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada filme ou série assistido conta uma vez"
+          }
+        }
+      }
+    },
     "Cover" : {
       "localizations" : {
         "pt-BR" : {
@@ -2818,6 +2684,16 @@
         }
       }
     },
+    "Creator" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criação"
+          }
+        }
+      }
+    },
     "creditsName" : {
       "comment" : "MARK: - Credits",
       "extractionState" : "manual",
@@ -2872,6 +2748,28 @@
     "Daily usage" : {
       "comment" : "A label displayed under the quota usage section.",
       "isCommentAutoGenerated" : true
+    },
+    "day" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dia"
+          }
+        }
+      }
+    },
+    "days" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dias"
+          }
+        }
+      }
     },
     "Delete" : {
       "extractionState" : "stale",
@@ -2956,6 +2854,16 @@
         }
       }
     },
+    "Director" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direção"
+          }
+        }
+      }
+    },
     "Discard Changes" : {
       "localizations" : {
         "pt-BR" : {
@@ -3013,16 +2921,16 @@
       "comment" : "Title of the \"Discover\" carousel in the Home screen.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descubra"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Découvrir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descubra"
           }
         }
       }
@@ -3043,6 +2951,12 @@
       "comment" : "The label of a button that dismisses a screen.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -3053,12 +2967,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluir"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terminé"
           }
         }
       }
@@ -3087,6 +2995,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drama"
+          }
+        }
+      }
+    },
+    "Duration available for %lld of %lld titles" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração disponível para %lld de %lld títulos"
+          }
+        }
+      }
+    },
+    "Duration of titles marked as watched" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração dos títulos marcados como assistidos"
+          }
+        }
+      }
+    },
+    "Edit Birth Date" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar data de nascimento"
           }
         }
       }
@@ -3131,6 +3069,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar Resenha"
+          }
+        }
+      }
+    },
+    "Edit Streaming Services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les services"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar serviços"
           }
         }
       }
@@ -3254,6 +3208,16 @@
         }
       }
     },
+    "EPISODES" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EPISÓDIOS"
+          }
+        }
+      }
+    },
     "Error saving the movie." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3277,6 +3241,26 @@
         }
       }
     },
+    "Every story counts." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada história conta."
+          }
+        }
+      }
+    },
+    "Executive Producer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produção executiva"
+          }
+        }
+      }
+    },
     "Expanded" : {
       "comment" : "A description of the accessibility value of the",
       "isCommentAutoGenerated" : true,
@@ -3285,6 +3269,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expandida"
+          }
+        }
+      }
+    },
+    "Explore the details" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorer les détails"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explore os detalhes"
           }
         }
       }
@@ -3407,6 +3407,54 @@
         }
       }
     },
+    "Find movies, TV shows, and people by name, or browse genres." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherchez des films, des séries et des personnes par nom, ou explorez le catalogue par genre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre filmes, séries e pessoas por nome ou explore por gênero."
+          }
+        }
+      }
+    },
+    "Find soundtracks for movies and shows and open them in Apple Music when available." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouvez les bandes originales de films et de séries et ouvrez-les dans Apple Music si elles sont disponibles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre trilhas sonoras de filmes e séries e abra-as no Apple Music quando estiverem disponíveis."
+          }
+        }
+      }
+    },
+    "Find titles through Spotlight and use Visual Intelligence on supported devices." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvez des titres avec Spotlight et utilisez l’intelligence visuelle sur les appareils compatibles."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre títulos pelo Spotlight e use a Inteligência Visual em aparelhos compatíveis."
+          }
+        }
+      }
+    },
     "Find Your Next Addition" : {
       "localizations" : {
         "pt-BR" : {
@@ -3419,6 +3467,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encontre o seu próximo conteúdo"
+          }
+        }
+      }
+    },
+    "Find your next watch" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvez quoi regarder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontre o que assistir"
           }
         }
       }
@@ -3439,6 +3503,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando títulos no catálogo…"
+          }
+        }
+      }
+    },
+    "First episode" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro episódio"
+          }
+        }
+      }
+    },
+    "First movie" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeiro filme"
           }
         }
       }
@@ -3495,6 +3579,22 @@
       "comment" : "Intent to follow a TV show.",
       "isCommentAutoGenerated" : true
     },
+    "Follow your watch time, timeline, rankings, and milestones as your Library grows." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez votre temps de visionnage, votre chronologie, vos classements et vos étapes marquantes au fil de l’enrichissement de votre bibliothèque."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe seu tempo assistido, a linha do tempo, os rankings e os marcos à medida que sua Biblioteca cresce."
+          }
+        }
+      }
+    },
     "Following" : {
       "comment" : "The text of the button that follows a TV show.",
       "isCommentAutoGenerated" : true,
@@ -3521,7 +3621,19 @@
         }
       }
     },
+    "Free" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grátis"
+          }
+        }
+      }
+    },
     "From your box" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -3591,6 +3703,22 @@
         }
       }
     },
+    "Go beyond the credits" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au-delà du générique"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vá além dos créditos"
+          }
+        }
+      }
+    },
     "Guest Stars" : {
       "comment" : "A heading for the guest stars of an episode.",
       "isCommentAutoGenerated" : true,
@@ -3613,9 +3741,29 @@
         }
       }
     },
+    "Headshot" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        }
+      }
+    },
     "Here's what I found for %@." : {
       "comment" : "Alternative response when the search query returns no results.",
       "isCommentAutoGenerated" : true
+    },
+    "Hero Image" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imagem de destaque"
+          }
+        }
+      }
     },
     "Horror" : {
       "comment" : "A genre of films.",
@@ -3629,6 +3777,16 @@
         }
       }
     },
+    "I couldn't find a trailer for %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontrei um trailer de %@."
+          }
+        }
+      }
+    },
     "I couldn't find any movies for %@." : {
       "comment" : "A dialog message when no movies are found for a search query. The argument is the search query.",
       "isCommentAutoGenerated" : true
@@ -3637,18 +3795,47 @@
       "comment" : "Text to be spoken or displayed in a dialog when the search query yields no results. The argument is the search term.",
       "isCommentAutoGenerated" : true
     },
+    "iCloud account" : {
+
+    },
+    "iCloud did not start. Changes saved on this iPhone are currently local." : {
+
+    },
+    "iCloud Sync" : {
+
+    },
+    "iCloud Sync Needs Attention" : {
+      "comment" : "A title for a warning about iCloud sync.",
+      "isCommentAutoGenerated" : true
+    },
     "Import" : {
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importar"
           }
-        },
+        }
+      }
+    },
+    "Import My List" : {
+      "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importer"
+            "value" : "Importer ma liste"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar minha lista"
           }
         }
       }
@@ -3669,6 +3856,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importar prints"
+          }
+        }
+      }
+    },
+    "Import your watchlist and watched progress from Trakt." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importez votre liste à regarder et votre progression depuis Trakt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe do Trakt sua lista e o progresso do que você assistiu."
           }
         }
       }
@@ -3863,6 +4066,38 @@
         }
       }
     },
+    "Keep up with CinemaTV" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre l’actualité de CinemaTV"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe as novidades do CinemaTV"
+          }
+        }
+      }
+    },
+    "Keep up with shows" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre vos séries"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe suas séries"
+          }
+        }
+      }
+    },
     "Keep up with upcoming, now playing, or popular movies." : {
       "comment" : "Description of the Movies widget.",
       "isCommentAutoGenerated" : true,
@@ -3886,6 +4121,15 @@
           }
         }
       }
+    },
+    "Last iCloud setup" : {
+
+    },
+    "Last observed download" : {
+
+    },
+    "Last observed upload" : {
+
     },
     "Last sync" : {
       "comment" : "A label that displays the last time the user's Trakt data was synchronized.",
@@ -3917,16 +4161,16 @@
       "comment" : "The name of the library tab.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biblioteca"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bibliothèque"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biblioteca"
           }
         }
       }
@@ -3947,6 +4191,25 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Destino na biblioteca"
+          }
+        }
+      }
+    },
+    "Library storage" : {
+
+    },
+    "Lifetime" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre histoire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua História"
           }
         }
       }
@@ -4010,6 +4273,22 @@
         }
       }
     },
+    "Listen to soundtracks" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écouter les bandes originales"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouça trilhas sonoras"
+          }
+        }
+      }
+    },
     "Load More" : {
       "localizations" : {
         "pt-BR" : {
@@ -4044,6 +4323,16 @@
         }
       }
     },
+    "Loading catalogue details %lld of %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando detalhes do catálogo: %lld de %lld"
+          }
+        }
+      }
+    },
     "Loading more movies" : {
       "localizations" : {
         "pt-BR" : {
@@ -4054,12 +4343,118 @@
         }
       }
     },
+    "Loading streaming services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des services de streaming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando serviços de streaming"
+          }
+        }
+      }
+    },
+    "Loading titles" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des titres"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando títulos"
+          }
+        }
+      }
+    },
     "Loading trailer…" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carregando trailer…"
+          }
+        }
+      }
+    },
+    "Logo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logo"
+          }
+        }
+      }
+    },
+    "Make a Box" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez une Box"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie uma Box"
+          }
+        }
+      }
+    },
+    "Make a movie queue" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une liste de films"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monte sua lista de filmes"
+          }
+        }
+      }
+    },
+    "Make it yours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisez CinemaTV"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixe o app do seu jeito"
+          }
+        }
+      }
+    },
+    "Manage your preferences" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer vos préférences"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerencie suas preferências"
           }
         }
       }
@@ -4203,7 +4598,18 @@
         }
       }
     },
+    "Milestones" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcos"
+          }
+        }
+      }
+    },
     "Minimal" : {
+      "extractionState" : "stale",
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
@@ -4223,6 +4629,52 @@
       "comment" : "A description of the model not being ready.",
       "isCommentAutoGenerated" : true
     },
+    "month" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mês"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "comment" : "The x-axis label for the lifetime chart.",
+      "isCommentAutoGenerated" : true
+    },
+    "Monthly" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensal"
+          }
+        }
+      }
+    },
+    "Monthly watch records for %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros mensais de %lld"
+          }
+        }
+      }
+    },
+    "months" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "meses"
+          }
+        }
+      }
+    },
     "Morreu em %@." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -4230,6 +4682,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Morreu em %@"
+          }
+        }
+      }
+    },
+    "Most episodes marked as watched" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais episódios marcados como assistidos"
           }
         }
       }
@@ -4293,6 +4755,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filmes"
+          }
+        }
+      }
+    },
+    "MOVIES" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FILMES"
           }
         }
       }
@@ -4458,6 +4930,22 @@
         }
       }
     },
+    "My Streaming Services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes services de streaming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus streamings"
+          }
+        }
+      }
+    },
     "Mystery" : {
       "comment" : "A genre of films.",
       "isCommentAutoGenerated" : true,
@@ -4489,6 +4977,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nasceu em %1$@, em %2$@."
+          }
+        }
+      }
+    },
+    "Newest titles to stream" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorties récentes en streaming"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Títulos mais recentes no streaming"
           }
         }
       }
@@ -4585,6 +5089,26 @@
         }
       }
     },
+    "No dated watch records yet." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há registros com data."
+          }
+        }
+      }
+    },
+    "No duration data yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há dados de duração"
+          }
+        }
+      }
+    },
     "No episodes are available yet." : {
       "localizations" : {
         "pt-BR" : {
@@ -4597,6 +5121,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não há episódios disponíveis."
+          }
+        }
+      }
+    },
+    "No matching streaming services." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun service correspondant."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum serviço encontrado."
           }
         }
       }
@@ -4667,6 +5207,22 @@
         }
       }
     },
+    "No streaming services found for this region." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun service de streaming trouvé pour cette région."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum serviço de streaming encontrado nesta região."
+          }
+        }
+      }
+    },
     "No titles were found in screenshot %lld." : {
       "localizations" : {
         "pt-BR" : {
@@ -4725,6 +5281,17 @@
         }
       }
     },
+    "No watch options found for this region." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma opção para assistir encontrada nesta região."
+          }
+        }
+      }
+    },
     "Not Added" : {
       "localizations" : {
         "pt-BR" : {
@@ -4751,16 +5318,16 @@
       "comment" : "The label of a button that dismisses a confirmation dialog.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agora Não"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas maintenant"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora Não"
           }
         }
       }
@@ -4873,6 +5440,16 @@
       "comment" : "A confirmation message when a TV show is followed. The argument is the TV show title.",
       "isCommentAutoGenerated" : true
     },
+    "Now following %@. New episodes will show up in your Up Next." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora você acompanha %@. Os novos episódios vão aparecer na seção Em Seguida."
+          }
+        }
+      }
+    },
     "Now Playing" : {
       "comment" : "Description of the \"Now Playing\" movie category.",
       "isCommentAutoGenerated" : true,
@@ -4898,6 +5475,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agora nos cinemas"
+          }
+        }
+      }
+    },
+    "Of your lifetime in the duration of titles you've marked as watched." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da sua vida na duração dos títulos que você marcou como assistidos."
+          }
+        }
+      }
+    },
+    "Of your lifetime in the known duration of titles you've marked as watched." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da sua vida na duração conhecida dos títulos que você marcou como assistidos."
           }
         }
       }
@@ -4945,6 +5543,16 @@
     "On-device model" : {
       "comment" : "A label for the on-device model section in the Apple Intelligence section.",
       "isCommentAutoGenerated" : true
+    },
+    "One month means four weeks here." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqui, um mês equivale a quatro semanas."
+          }
+        }
+      }
     },
     "Only you decide when and with whom to share." : {
       "localizations" : {
@@ -5036,6 +5644,22 @@
         }
       }
     },
+    "Open Library" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir la bibliothèque"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Biblioteca"
+          }
+        }
+      }
+    },
     "Open Movie" : {
       "comment" : "Intent description for opening a movie's detail page in CinemaTV.",
       "isCommentAutoGenerated" : true,
@@ -5064,6 +5688,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Minha Lista"
+          }
+        }
+      }
+    },
+    "Open your watchlist, search, or log a movie with a shortcut." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez votre liste, lancez une recherche ou marquez un film comme vu avec un raccourci."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra sua lista, faça uma busca ou marque um filme como assistido com um atalho."
           }
         }
       }
@@ -5116,6 +5756,17 @@
         }
       }
     },
+    "Opens TMDB's page with links to the services" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a página do TMDB com links para os serviços"
+          }
+        }
+      }
+    },
     "Opens your CinemaTV watchlist." : {
       "comment" : "Intent description for opening the watchlist.",
       "isCommentAutoGenerated" : true,
@@ -5124,6 +5775,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre a sua lista do CinemaTV."
+          }
+        }
+      }
+    },
+    "Optional and private" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional e privado"
           }
         }
       }
@@ -5164,9 +5825,73 @@
         }
       }
     },
-    "Overview" : {
-      "comment" : "Field name for the overview of a movie.",
-      "isCommentAutoGenerated" : true
+    "Other" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld sur %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Paste titles or choose screenshots and review matches before adding them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez des titres ou sélectionnez des captures d’écran, puis vérifiez les correspondances avant de les ajouter."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cole títulos ou escolha capturas de tela e confira as correspondências antes de adicioná-las."
+          }
+        }
+      }
+    },
+    "Pick what goes on the cover and share it as an image." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce qui apparaît sur la couverture et partagez-la sous forme d’image."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o conteúdo da capa e compartilhe-a como imagem."
+          }
+        }
+      }
+    },
+    "Playing the trailer for %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocando o trailer de %@."
+          }
+        }
+      }
     },
     "Please try again." : {
       "comment" : "A message that appears when the user can't send the feature request.",
@@ -5226,6 +5951,16 @@
         }
       }
     },
+    "Poster" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pôster"
+          }
+        }
+      }
+    },
     "Poster Path" : {
       "comment" : "Parameter name for the poster path of the movie.",
       "isCommentAutoGenerated" : true
@@ -5242,6 +5977,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificações de estreia"
+          }
+        }
+      }
+    },
+    "Preparing your card" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando seu cartão"
           }
         }
       }
@@ -5265,6 +6010,16 @@
     "Preview" : {
       "comment" : "A label for a preview track.",
       "isCommentAutoGenerated" : true
+    },
+    "Preview of your Lifetime card" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévia do seu cartão Sua História"
+          }
+        }
+      }
     },
     "Preview of your shared cover" : {
       "localizations" : {
@@ -5298,12 +6053,54 @@
       "comment" : "A label for the Private Cloud Compute section.",
       "isCommentAutoGenerated" : true
     },
+    "Producer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produção"
+          }
+        }
+      }
+    },
+    "Publish a snapshot of a Box that anyone with the link can open." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publiez une édition de votre Box que toute personne disposant du lien pourra ouvrir."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publique uma edição da Box que qualquer pessoa com o link possa abrir."
+          }
+        }
+      }
+    },
     "Put each title on a new line or separate titles with semicolons, then try again." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coloque cada título em uma linha ou separe os títulos com ponto e vírgula e tente novamente."
+          }
+        }
+      }
+    },
+    "Put Movies, Library, or Quick Action on your Home Screen." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez les widgets Films, Bibliothèque ou Action rapide à votre écran d’accueil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coloque os widgets Filmes, Biblioteca ou Ação Rápida na tela de início."
           }
         }
       }
@@ -5323,6 +6120,22 @@
     "Quick Action" : {
       "comment" : "The title of the Quick Action widget.",
       "isCommentAutoGenerated" : true
+    },
+    "Rate and review movies" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter les films et écrire des critiques"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avalie filmes e escreva resenhas"
+          }
+        }
+      }
     },
     "rated" : {
       "extractionState" : "manual",
@@ -5428,16 +6241,16 @@
       "comment" : "A section in the settings screen that lets the user change the region.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Região"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Région"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Região"
           }
         }
       }
@@ -5505,6 +6318,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover ${movie} da minha lista"
+          }
+        }
+      }
+    },
+    "Remove Birth Date" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover data de nascimento"
           }
         }
       }
@@ -5591,6 +6414,7 @@
     },
     "Rent" : {
       "comment" : "Section header title for the list of available rent options for a movie.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "pt-BR" : {
@@ -5620,6 +6444,16 @@
     "Results for “%@”" : {
       "comment" : "A heading in the search results snippet view, showing the search query and the number of results found. The first argument is the search query. The second argument is the number of search results.",
       "isCommentAutoGenerated" : true
+    },
+    "Retry missing details" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar carregar detalhes novamente"
+          }
+        }
+      }
     },
     "Review Box" : {
       "localizations" : {
@@ -5719,6 +6553,22 @@
         }
       }
     },
+    "Revisit Onboarding" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir la visite guidée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rever onboarding"
+          }
+        }
+      }
+    },
     "Romance" : {
       "comment" : "A genre of films.",
       "isCommentAutoGenerated" : true,
@@ -5734,6 +6584,16 @@
     "Run a shortcut or open an app." : {
       "comment" : "Description of the launcher widget configuration intent.",
       "isCommentAutoGenerated" : true
+    },
+    "Runtime known for %lld of %lld titles" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração conhecida de %lld de %lld títulos"
+          }
+        }
+      }
     },
     "S%lld E%lld airs today" : {
       "comment" : "Text displayed in a notification when a TV show episode airs. The first argument is the season number. The second argument is the episode number.",
@@ -5755,6 +6615,12 @@
     },
     "Save" : {
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5766,12 +6632,6 @@
             "state" : "translated",
             "value" : "Guardar"
           }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer"
-          }
         }
       }
     },
@@ -5781,6 +6641,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar %lld título(s)"
+          }
+        }
+      }
+    },
+    "Save a rating and share your review as a card." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez une note et partagez votre critique sous forme de carte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve uma nota e compartilhe sua resenha em um card."
           }
         }
       }
@@ -5797,6 +6673,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar box"
+          }
+        }
+      }
+    },
+    "Save movies to Want to Watch and mark them watched when you finish." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez des films à votre liste À regarder, puis marquez-les comme vus."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve filmes em Quero assistir e marque-os como assistidos quando terminar."
           }
         }
       }
@@ -5917,16 +6809,16 @@
     },
     "Search" : {
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesquisa"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisa"
           }
         }
       }
@@ -5973,6 +6865,10 @@
         }
       }
     },
+    "Search Failures" : {
+      "comment" : "A section header for search failures in the library import review.",
+      "isCommentAutoGenerated" : true
+    },
     "Search for a movie or show, then choose the work, a season, an episode or a trailer." : {
       "localizations" : {
         "pt-BR" : {
@@ -5989,6 +6885,22 @@
         }
       }
     },
+    "Search for a Title" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un titre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar um título"
+          }
+        }
+      }
+    },
     "Search for an album, soundtrack or artist." : {
       "localizations" : {
         "pt-BR" : {
@@ -6001,6 +6913,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquise um álbum, banda sonora ou artista."
+          }
+        }
+      }
+    },
+    "Search from anywhere" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher depuis n’importe où"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquise de qualquer lugar"
           }
         }
       }
@@ -6030,6 +6958,38 @@
     "Search Results Snippet" : {
       "comment" : "Title of the Search Results Snippet intent.",
       "isCommentAutoGenerated" : true
+    },
+    "Search Streaming Services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des services"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar serviços"
+          }
+        }
+      }
+    },
+    "Search the catalog" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans le catalogue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquise no catálogo"
+          }
+        }
+      }
     },
     "Searches TMDB for movies and returns the results." : {
       "comment" : "Description of the intent that searches TMDB for movies and returns the results.",
@@ -6157,6 +7117,81 @@
       "comment" : "A button that opens the app.",
       "isCommentAutoGenerated" : true
     },
+    "See More" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir plus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver mais"
+          }
+        }
+      }
+    },
+    "See more from %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir plus de titres sur %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver mais de %@"
+          }
+        }
+      }
+    },
+    "See Other Services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les autres services"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver outros serviços"
+          }
+        }
+      }
+    },
+    "See upcoming movies and shows, or swipe through the Discover deck for ideas." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repérez les prochains films et séries ou faites défiler les cartes de l’onglet Découvrir pour trouver des idées."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja os próximos filmes e séries ou deslize pelos cards em Descubra para encontrar ideias."
+          }
+        }
+      }
+    },
+    "See watch options on TMDB" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver opções para assistir no TMDB"
+          }
+        }
+      }
+    },
     "See what shipped recently and what's next." : {
       "comment" : "A description of the \"Updates\" section.",
       "isCommentAutoGenerated" : true,
@@ -6165,6 +7200,86 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Veja o que saiu recentemente e o que vem em breve."
+          }
+        }
+      }
+    },
+    "See what you’ve watched" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouver ce que vous avez vu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja o que você assistiu"
+          }
+        }
+      }
+    },
+    "See what’s new, check what’s coming, and send feedback." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Découvrez les nouveautés, consultez les changements à venir et envoyez vos commentaires."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja as novidades, confira o que vem por aí e envie sugestões."
+          }
+        }
+      }
+    },
+    "See where to watch" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Savoir où regarder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja onde assistir"
+          }
+        }
+      }
+    },
+    "See which Apple Intelligence models are available on your device." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez quels modèles Apple Intelligence sont disponibles sur votre appareil."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja quais modelos da Apple Intelligence estão disponíveis no seu aparelho."
+          }
+        }
+      }
+    },
+    "See your Lifetime" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revivez votre histoire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reviva Sua História"
           }
         }
       }
@@ -6285,16 +7400,32 @@
       "comment" : "A section header for settings options.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
           }
-        },
+        }
+      }
+    },
+    "Share an edition by link" : {
+      "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réglages"
+            "value" : "Partager une édition par lien"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhe uma edição por link"
           }
         }
       }
@@ -6311,6 +7442,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partilhar box"
+          }
+        }
+      }
+    },
+    "Share Card" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar cartão"
           }
         }
       }
@@ -6391,6 +7532,32 @@
         }
       }
     },
+    "Share your story" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager votre histoire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhe sua história"
+          }
+        }
+      }
+    },
+    "Share Your Story" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar sua história"
+          }
+        }
+      }
+    },
     "Shared Box" : {
       "localizations" : {
         "pt-BR" : {
@@ -6407,6 +7574,22 @@
         }
       }
     },
+    "Show more services" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher plus de services"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar mais serviços"
+          }
+        }
+      }
+    },
     "Shows" : {
       "comment" : "The name of the section for shows in the watchlist.",
       "extractionState" : "stale",
@@ -6416,6 +7599,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séries"
+          }
+        }
+      }
+    },
+    "Shows that stayed with you" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séries que mais acompanharam você"
           }
         }
       }
@@ -6457,16 +7650,16 @@
       "comment" : "Skip",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Pular"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pular"
           }
         }
       }
@@ -6603,6 +7796,29 @@
         }
       }
     },
+    "Stop following %@? This also deletes your progress (%lld episodes watched)." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixar de acompanhar %1$@? Isso também apaga seu progresso (%2$lld episódios assistidos)."
+          }
+        }
+      }
+    },
+    "Stopped following %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você deixou de acompanhar %@."
+          }
+        }
+      }
+    },
+    "Storage error: %@" : {
+
+    },
     "Stories worth keeping." : {
       "localizations" : {
         "pt-BR" : {
@@ -6637,6 +7853,7 @@
     },
     "Stream" : {
       "comment" : "Title for a row of streaming providers.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "pt-BR" : {
@@ -6656,6 +7873,17 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Estilo"
+          }
+        }
+      }
+    },
+    "Subscription" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura"
           }
         }
       }
@@ -6709,6 +7937,16 @@
         }
       }
     },
+    "Sync error%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sync error%1$@: %2$@"
+          }
+        }
+      }
+    },
     "Sync Now" : {
       "comment" : "A button that triggers a sync of the user's Trakt watchlist and watched shows.",
       "isCommentAutoGenerated" : true
@@ -6749,6 +7987,16 @@
         }
       }
     },
+    "The comparison will appear when runtime data is available." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A comparação aparecerá quando houver dados de duração."
+          }
+        }
+      }
+    },
     "The cover could not be prepared. Please try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -6764,6 +8012,13 @@
           }
         }
       }
+    },
+    "The library could not be opened. Changes may disappear when the app closes." : {
+
+    },
+    "The library could not be opened. New changes may disappear when the app closes. See Settings > iCloud Sync for details." : {
+      "comment" : "A warning that the library could not be opened, and",
+      "isCommentAutoGenerated" : true
     },
     "The list is too long. Keep it under 12,000 characters." : {
       "localizations" : {
@@ -6798,6 +8053,16 @@
     "The request is too long for the model." : {
       "comment" : "Text displayed when the model can't process the request because it's too long.",
       "isCommentAutoGenerated" : true
+    },
+    "The stories you've marked as watched, all in one place." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As histórias que você marcou como assistidas, em um só lugar."
+          }
+        }
+      }
     },
     "There was an error saving the movie, try again..." : {
       "extractionState" : "stale",
@@ -6852,6 +8117,16 @@
         }
       }
     },
+    "This date syncs privately with iCloud. It never appears on your shared card." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essa data é sincronizada de forma privada pelo iCloud. Ela nunca aparece no cartão compartilhado."
+          }
+        }
+      }
+    },
     "This episode is no longer available in the catalog." : {
       "localizations" : {
         "pt-BR" : {
@@ -6894,6 +8169,16 @@
         }
       }
     },
+    "Timeline" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha do tempo"
+          }
+        }
+      }
+    },
     "Title" : {
       "comment" : "Title of the movie.",
       "isCommentAutoGenerated" : true,
@@ -6932,6 +8217,22 @@
         }
       }
     },
+    "Titles sorted by release date and available by subscription in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titres disponibles sur abonnement (%@), classés par date de sortie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Títulos ordenados pela data de estreia e disponíveis por assinatura em %@"
+          }
+        }
+      }
+    },
     "Today" : {
       "comment" : "Text displayed in a countdown line for a date. The argument is the number of days until the date.",
       "isCommentAutoGenerated" : true,
@@ -6954,6 +8255,16 @@
         }
       }
     },
+    "TOP GENRE" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GÊNERO FAVORITO"
+          }
+        }
+      }
+    },
     "Top Rated" : {
       "comment" : "Title of a media carousel showing the top rated movies.",
       "isCommentAutoGenerated" : true,
@@ -6962,6 +8273,32 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais Votados"
+          }
+        }
+      }
+    },
+    "Track a movie or episode to start your story." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marque um filme ou episódio como assistido para começar sua história."
+          }
+        }
+      }
+    },
+    "Track episodes, browse upcoming premieres, and turn on release-day alerts in Settings." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez les épisodes, consultez les prochaines sorties et activez les alertes de sortie dans les réglages."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acompanhe os episódios, veja as próximas estreias e ative os avisos de estreia nos Ajustes."
           }
         }
       }
@@ -7065,6 +8402,12 @@
       "comment" : "The text on a button that triggers a retry action.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "machine_translated",
@@ -7076,11 +8419,21 @@
             "state" : "translated",
             "value" : "Tentar novamente"
           }
-        },
+        }
+      }
+    },
+    "Turn your Lifetime highlights into an image to share." : {
+      "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réessayer"
+            "value" : "Créez une image à partager avec les temps forts de votre rétrospective."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transforme os destaques de Sua História em uma imagem para compartilhar."
           }
         }
       }
@@ -7340,6 +8693,22 @@
         }
       }
     },
+    "Use Siri and Shortcuts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser Siri et Raccourcis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a Siri e o app Atalhos"
+          }
+        }
+      }
+    },
     "Version %@" : {
       "comment" : "A heading that shows the version number of a changelog release.",
       "isCommentAutoGenerated" : true,
@@ -7365,6 +8734,9 @@
         }
       }
     },
+    "Waiting for iCloud activity." : {
+
+    },
     "Waiting for new episodes" : {
       "comment" : "A label describing a show that is not yet finished.",
       "isCommentAutoGenerated" : true,
@@ -7379,16 +8751,16 @@
     },
     "Want to Watch" : {
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quero assistir"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "À regarder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quero assistir"
           }
         }
       }
@@ -7400,6 +8772,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quero Assistir"
+          }
+        }
+      }
+    },
+    "Watch trailers, meet the cast, explore their filmographies, and find related titles." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regardez les bandes-annonces, découvrez la distribution et ses filmographies, puis explorez les titres similaires."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assista a trailers, conheça o elenco, explore filmografias e descubra títulos relacionados."
           }
         }
       }
@@ -7423,16 +8811,16 @@
     },
     "Watched" : {
       "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Assistido"
-          }
-        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déjà vus"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistido"
           }
         }
       }
@@ -7511,6 +8899,44 @@
       "comment" : "Display name for the watchlist scope.",
       "isCommentAutoGenerated" : true
     },
+    "We couldn’t load streaming services." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les services de streaming."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar os serviços de streaming."
+          }
+        }
+      }
+    },
+    "week" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "semana"
+          }
+        }
+      }
+    },
+    "weeks" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "semanas"
+          }
+        }
+      }
+    },
     "What connects these stories?" : {
       "localizations" : {
         "pt-BR" : {
@@ -7583,8 +9009,19 @@
         }
       }
     },
+    "When titles were marked as watched" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando os títulos foram marcados como assistidos"
+          }
+        }
+      }
+    },
     "Where to Watch" : {
       "comment" : "Section header title for the \"Where to Watch\" section.",
+      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "pt-BR" : {
@@ -7611,6 +9048,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qual resultado corresponde a %@?"
+          }
+        }
+      }
+    },
+    "Wide Poster" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pôster horizontal"
+          }
+        }
+      }
+    },
+    "With ads" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com anúncios"
           }
         }
       }
@@ -7655,6 +9113,16 @@
         }
       }
     },
+    "Writer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roteiro"
+          }
+        }
+      }
+    },
     "Written by %@" : {
       "comment" : "A label describing the writers of an episode. The argument is the list of writers' names.",
       "isCommentAutoGenerated" : true,
@@ -7663,6 +9131,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Roteiro de %@"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano"
+          }
+        }
+      }
+    },
+    "Yearly" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anual"
+          }
+        }
+      }
+    },
+    "Yearly watch records" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros anuais de títulos assistidos"
           }
         }
       }
@@ -7699,6 +9197,36 @@
         }
       }
     },
+    "You're already following %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você já está acompanhando %@."
+          }
+        }
+      }
+    },
+    "You're not following %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não está acompanhando %@."
+          }
+        }
+      }
+    },
+    "You've already watched %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você já assistiu %@."
+          }
+        }
+      }
+    },
     "Your contents form the cover. The first item stays in front; reorder them in Contents to change it." : {
       "localizations" : {
         "en" : {
@@ -7721,6 +9249,16 @@
         }
       }
     },
+    "Your decades" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas décadas"
+          }
+        }
+      }
+    },
     "Your episode progress will be removed." : {
       "comment" : "Text que aparece na caixa de diálogo de confirmação",
       "isCommentAutoGenerated" : true,
@@ -7729,6 +9267,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu progresso de episódios será removido."
+          }
+        }
+      }
+    },
+    "Your favorites" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus favoritos"
           }
         }
       }
@@ -7745,6 +9293,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O seu primeiro box começa aqui"
+          }
+        }
+      }
+    },
+    "Your genres" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus gêneros"
           }
         }
       }
@@ -7777,6 +9335,20 @@
         }
       }
     },
+    "Your library is saved on this iPhone, but iCloud could not sync it. See Settings > iCloud Sync for details." : {
+      "comment" : "A message displayed when the user's library is saved locally but iCloud syncing fails.",
+      "isCommentAutoGenerated" : true
+    },
+    "YOUR LIFETIME" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUA JORNADA"
+          }
+        }
+      }
+    },
     "Your name or @handle (optional)" : {
       "comment" : "A placeholder for the user's name or @handle in the feature request form.",
       "isCommentAutoGenerated" : true,
@@ -7801,6 +9373,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As suas edições das histórias de que gosta"
+          }
+        }
+      }
+    },
+    "Your own movie ratings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas avaliações de filmes"
           }
         }
       }
@@ -7855,6 +9437,36 @@
         }
       }
     },
+    "Your Story" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua história"
+          }
+        }
+      }
+    },
+    "Your Story Is Just Beginning" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua história está só começando"
+          }
+        }
+      }
+    },
+    "Your timeline" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua linha do tempo"
+          }
+        }
+      }
+    },
     "Your Watchlist Is Empty" : {
       "comment" : "Title of the empty state view when the watchlist is empty.",
       "extractionState" : "stale",
@@ -7872,1492 +9484,32 @@
       "comment" : "A description displayed when the user's watchlist is empty.",
       "isCommentAutoGenerated" : true
     },
-    "Availability in %@ (%@)" : {
+    "Play Trailer" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disponibilidade em %@ (%@)"
+            "value" : "Tocar Trailer"
           }
         }
       }
     },
-    "Subscription" : {
+    "Plays the official trailer of a movie, TV show or TV season inside CinemaTV. Use it when the person asks to watch, see or play a trailer or preview." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Assinatura"
+            "value" : "Toca o trailer oficial de um filme, série ou temporada dentro do CinemaTV. Use quando a pessoa pedir para assistir, ver ou tocar um trailer ou prévia."
           }
         }
       }
     },
-    "Free" : {
+    "The movie, TV show or TV season whose trailer should play. For a season, the trailer of the show is used." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grátis"
-          }
-        }
-      }
-    },
-    "With ads" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Com anúncios"
-          }
-        }
-      }
-    },
-    "No watch options found for this region." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma opção para assistir encontrada nesta região."
-          }
-        }
-      }
-    },
-    "See watch options on TMDB" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver opções para assistir no TMDB"
-          }
-        }
-      }
-    },
-    "Opens TMDB's page with links to the services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre a página do TMDB com links para os serviços"
-          }
-        }
-      }
-    },
-    "Availability data provided by JustWatch" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados de disponibilidade fornecidos pela JustWatch"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données de disponibilité fournies par JustWatch"
-          }
-        }
-      }
-    },
-    "Newest titles to stream" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Títulos mais recentes no streaming"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sorties récentes en streaming"
-          }
-        }
-      }
-    },
-    "Titles sorted by release date and available by subscription in %@" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Títulos ordenados pela data de estreia e disponíveis por assinatura em %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titres disponibles sur abonnement (%@), classés par date de sortie"
-          }
-        }
-      }
-    },
-    "Loading streaming services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregando serviços de streaming"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement des services de streaming"
-          }
-        }
-      }
-    },
-    "No streaming services found for this region." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum serviço de streaming encontrado nesta região."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun service de streaming trouvé pour cette région."
-          }
-        }
-      }
-    },
-    "Loading titles" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregando títulos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement des titres"
-          }
-        }
-      }
-    },
-    "Show more services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar mais serviços"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher plus de services"
-          }
-        }
-      }
-    },
-    "Revisit Onboarding" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rever onboarding"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revoir la visite guidée"
-          }
-        }
-      }
-    },
-    "My Streaming Services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meus streamings"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mes services de streaming"
-          }
-        }
-      }
-    },
-    "Choose Streaming Services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolher serviços"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisir les services"
-          }
-        }
-      }
-    },
-    "Edit Streaming Services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Editar serviços"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modifier les services"
-          }
-        }
-      }
-    },
-    "See Other Services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver outros serviços"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir les autres services"
-          }
-        }
-      }
-    },
-    "Search Streaming Services" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar serviços"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher des services"
-          }
-        }
-      }
-    },
-    "We couldn’t load streaming services." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível carregar os serviços de streaming."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossible de charger les services de streaming."
-          }
-        }
-      }
-    },
-    "No matching streaming services." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum serviço encontrado."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun service correspondant."
-          }
-        }
-      }
-    },
-    "Back" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retour"
-          }
-        }
-      }
-    },
-    "Page %lld of %lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página %1$lld de %2$lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page %1$lld sur %2$lld"
-          }
-        }
-      }
-    },
-    "Continue" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuer"
-          }
-        }
-      }
-    },
-    "Open Library" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir Biblioteca"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir la bibliothèque"
-          }
-        }
-      }
-    },
-    "Find your next watch" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontre o que assistir"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trouvez quoi regarder"
-          }
-        }
-      }
-    },
-    "Build your Library" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monte sua Biblioteca"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créez votre bibliothèque"
-          }
-        }
-      }
-    },
-    "Go beyond the credits" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vá além dos créditos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Au-delà du générique"
-          }
-        }
-      }
-    },
-    "See your Lifetime" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reviva Sua História"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revivez votre histoire"
-          }
-        }
-      }
-    },
-    "Make a Box" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crie uma Box"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créez une Box"
-          }
-        }
-      }
-    },
-    "CinemaTV at a glance" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CinemaTV em um relance"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CinemaTV en un coup d’œil"
-          }
-        }
-      }
-    },
-    "Make it yours" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deixe o app do seu jeito"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personnalisez CinemaTV"
-          }
-        }
-      }
-    },
-    "Browse Discover" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explore a aba Descubra"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parcourir l’onglet Découvrir"
-          }
-        }
-      }
-    },
-    "See upcoming movies and shows, or swipe through the Discover deck for ideas." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja os próximos filmes e séries ou deslize pelos cards em Descubra para encontrar ideias."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repérez les prochains films et séries ou faites défiler les cartes de l’onglet Découvrir pour trouver des idées."
-          }
-        }
-      }
-    },
-    "Search the catalog" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesquise no catálogo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher dans le catalogue"
-          }
-        }
-      }
-    },
-    "Find movies, TV shows, and people by name, or browse genres." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontre filmes, séries e pessoas por nome ou explore por gênero."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherchez des films, des séries et des personnes par nom, ou explorez le catalogue par genre."
-          }
-        }
-      }
-    },
-    "See where to watch" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja onde assistir"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Savoir où regarder"
-          }
-        }
-      }
-    },
-    "Make a movie queue" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monte sua lista de filmes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créer une liste de films"
-          }
-        }
-      }
-    },
-    "Save movies to Want to Watch and mark them watched when you finish." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve filmes em Quero assistir e marque-os como assistidos quando terminar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez des films à votre liste À regarder, puis marquez-les comme vus."
-          }
-        }
-      }
-    },
-    "Keep up with shows" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acompanhe suas séries"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivre vos séries"
-          }
-        }
-      }
-    },
-    "Track episodes, browse upcoming premieres, and turn on release-day alerts in Settings." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acompanhe os episódios, veja as próximas estreias e ative os avisos de estreia nos Ajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivez les épisodes, consultez les prochaines sorties et activez les alertes de sortie dans les réglages."
-          }
-        }
-      }
-    },
-    "Bring your lists with you" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Traga suas listas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Récupérer vos listes"
-          }
-        }
-      }
-    },
-    "Paste titles or choose screenshots and review matches before adding them." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cole títulos ou escolha capturas de tela e confira as correspondências antes de adicioná-las."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collez des titres ou sélectionnez des captures d’écran, puis vérifiez les correspondances avant de les ajouter."
-          }
-        }
-      }
-    },
-    "Explore the details" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explore os detalhes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Explorer les détails"
-          }
-        }
-      }
-    },
-    "Watch trailers, meet the cast, explore their filmographies, and find related titles." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Assista a trailers, conheça o elenco, explore filmografias e descubra títulos relacionados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regardez les bandes-annonces, découvrez la distribution et ses filmographies, puis explorez les titres similaires."
-          }
-        }
-      }
-    },
-    "Rate and review movies" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avalie filmes e escreva resenhas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noter les films et écrire des critiques"
-          }
-        }
-      }
-    },
-    "Save a rating and share your review as a card." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve uma nota e compartilhe sua resenha em um card."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez une note et partagez votre critique sous forme de carte."
-          }
-        }
-      }
-    },
-    "Listen to soundtracks" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouça trilhas sonoras"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Écouter les bandes originales"
-          }
-        }
-      }
-    },
-    "See what you’ve watched" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja o que você assistiu"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retrouver ce que vous avez vu"
-          }
-        }
-      }
-    },
-    "Follow your watch time, timeline, rankings, and milestones as your Library grows." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acompanhe seu tempo assistido, a linha do tempo, os rankings e os marcos à medida que sua Biblioteca cresce."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivez votre temps de visionnage, votre chronologie, vos classements et vos étapes marquantes au fil de l’enrichissement de votre bibliothèque."
-          }
-        }
-      }
-    },
-    "Share your story" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhe sua história"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partager votre histoire"
-          }
-        }
-      }
-    },
-    "Turn your Lifetime highlights into an image to share." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transforme os destaques de Sua História em uma imagem para compartilhar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créez une image à partager avec les temps forts de votre rétrospective."
-          }
-        }
-      }
-    },
-    "Compare with your age" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare com sua idade"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparer avec votre âge"
-          }
-        }
-      }
-    },
-    "Add your birth date for an optional, private comparison of watch time with your age." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione sua data de nascimento para comparar seu tempo assistido com sua idade. A comparação é opcional e privada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez votre date de naissance pour comparer votre temps de visionnage à votre âge. La comparaison est facultative et privée."
-          }
-        }
-      }
-    },
-    "Collect what belongs together" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Organize suas coleções"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rassembler vos favoris"
-          }
-        }
-      }
-    },
-    "Add movies, shows, episodes, trailers, music, and notes to a Box." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione filmes, séries, episódios, trailers, músicas e notas a uma Box."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez des films, des séries, des épisodes, des bandes-annonces, de la musique et des notes à une Box."
-          }
-        }
-      }
-    },
-    "Choose a cover and share" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha uma capa e compartilhe"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créer une couverture et la partager"
-          }
-        }
-      }
-    },
-    "Pick what goes on the cover and share it as an image." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha o conteúdo da capa e compartilhe-a como imagem."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez ce qui apparaît sur la couverture et partagez-la sous forme d’image."
-          }
-        }
-      }
-    },
-    "Share an edition by link" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhe uma edição por link"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partager une édition par lien"
-          }
-        }
-      }
-    },
-    "Publish a snapshot of a Box that anyone with the link can open." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Publique uma edição da Box que qualquer pessoa com o link possa abrir."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Publiez une édition de votre Box que toute personne disposant du lien pourra ouvrir."
-          }
-        }
-      }
-    },
-    "Add widgets" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione widgets"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter des widgets"
-          }
-        }
-      }
-    },
-    "Put Movies, Library, or Quick Action on your Home Screen." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coloque os widgets Filmes, Biblioteca ou Ação Rápida na tela de início."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez les widgets Films, Bibliothèque ou Action rapide à votre écran d’accueil."
-          }
-        }
-      }
-    },
-    "Use Siri and Shortcuts" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use a Siri e o app Atalhos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser Siri et Raccourcis"
-          }
-        }
-      }
-    },
-    "Open your watchlist, search, or log a movie with a shortcut." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abra sua lista, faça uma busca ou marque um filme como assistido com um atalho."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrez votre liste, lancez une recherche ou marquez un film comme vu avec un raccourci."
-          }
-        }
-      }
-    },
-    "Search from anywhere" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesquise de qualquer lugar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher depuis n’importe où"
-          }
-        }
-      }
-    },
-    "Find titles through Spotlight and use Visual Intelligence on supported devices." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontre títulos pelo Spotlight e use a Inteligência Visual em aparelhos compatíveis."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trouvez des titres avec Spotlight et utilisez l’intelligence visuelle sur les appareils compatibles."
-          }
-        }
-      }
-    },
-    "Manage your preferences" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerencie suas preferências"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gérer vos préférences"
-          }
-        }
-      }
-    },
-    "Choose a content region, manage premiere notifications, and check iCloud sync in Settings." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha a região de conteúdo, gerencie as notificações de estreia e verifique a sincronização com o iCloud nos Ajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans les réglages, choisissez la région du contenu, gérez les notifications de sortie et vérifiez la synchronisation iCloud."
-          }
-        }
-      }
-    },
-    "Check Apple Intelligence" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confira a Apple Intelligence"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifier Apple Intelligence"
-          }
-        }
-      }
-    },
-    "See which Apple Intelligence models are available on your device." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja quais modelos da Apple Intelligence estão disponíveis no seu aparelho."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifiez quels modèles Apple Intelligence sont disponibles sur votre appareil."
-          }
-        }
-      }
-    },
-    "Connect Trakt" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conecte o Trakt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecter Trakt"
-          }
-        }
-      }
-    },
-    "Import your watchlist and watched progress from Trakt." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importe do Trakt sua lista e o progresso do que você assistiu."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importez votre liste à regarder et votre progression depuis Trakt."
-          }
-        }
-      }
-    },
-    "Keep up with CinemaTV" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acompanhe as novidades do CinemaTV"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivre l’actualité de CinemaTV"
-          }
-        }
-      }
-    },
-    "See what’s new, check what’s coming, and send feedback." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja as novidades, confira o que vem por aí e envie sugestões."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Découvrez les nouveautés, consultez les changements à venir et envoyez vos commentaires."
-          }
-        }
-      }
-    },
-    "Search for a Title" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar um título"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher un titre"
-          }
-        }
-      }
-    },
-    "Import My List" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importar minha lista"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importer ma liste"
-          }
-        }
-      }
-    },
-    "Check availability in your region. Your selected services appear first in Discover." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confira a disponibilidade na sua região. Os serviços que você escolher aparecem primeiro em Descubra."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifiez la disponibilité dans votre région. Vos services sélectionnés apparaissent en premier dans l’onglet Découvrir."
-          }
-        }
-      }
-    },
-    "Find soundtracks for movies and shows and open them in Apple Music when available." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encontre trilhas sonoras de filmes e séries e abra-as no Apple Music quando estiverem disponíveis."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retrouvez les bandes originales de films et de séries et ouvrez-les dans Apple Music si elles sont disponibles."
-          }
-        }
-      }
-    },
-    "See More" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver mais"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir plus"
-          }
-        }
-      }
-    },
-    "See more from %@" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver mais de %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir plus de titres sur %@"
-          }
-        }
-      }
-    },
-    "Couldn’t load more titles." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível carregar mais títulos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossible de charger plus de titres."
-          }
-        }
-      }
-    },
-    "You've already watched %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você já assistiu %@."
-          }
-        }
-      }
-    },
-    "%@ is already in your watchlist." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ já está na sua lista."
-          }
-        }
-      }
-    },
-    "You're already following %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você já está acompanhando %@."
-          }
-        }
-      }
-    },
-    "Now following %@. New episodes will show up in your Up Next." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agora você acompanha %@. Os novos episódios vão aparecer na seção Em Seguida."
-          }
-        }
-      }
-    },
-    "%@ isn't in your watchlist." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ não está na sua lista."
-          }
-        }
-      }
-    },
-    "You're not following %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você não está acompanhando %@."
-          }
-        }
-      }
-    },
-    "Stop following %@? This also deletes your progress (%lld episodes watched)." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deixar de acompanhar %1$@? Isso também apaga seu progresso (%2$lld episódios assistidos)."
-          }
-        }
-      }
-    },
-    "Stopped following %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você deixou de acompanhar %@."
-          }
-        }
-      }
-    },
-    "I couldn't find a trailer for %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não encontrei um trailer de %@."
-          }
-        }
-      }
-    },
-    "Playing the trailer for %@." : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tocando o trailer de %@."
-          }
-        }
-      }
-    },
-    "Poster" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pôster"
-          }
-        }
-      }
-    },
-    "Wide Poster" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pôster horizontal"
-          }
-        }
-      }
-    },
-    "Hero Image" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imagem de destaque"
-          }
-        }
-      }
-    },
-    "Headshot" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto"
-          }
-        }
-      }
-    },
-    "Logo" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Logo"
-          }
-        }
-      }
-    },
-    "Actor" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elenco"
-          }
-        }
-      }
-    },
-    "Director" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direção"
-          }
-        }
-      }
-    },
-    "Producer" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Produção"
-          }
-        }
-      }
-    },
-    "Writer" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roteiro"
-          }
-        }
-      }
-    },
-    "Creator" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Criação"
-          }
-        }
-      }
-    },
-    "Executive Producer" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Produção executiva"
-          }
-        }
-      }
-    },
-    "Other" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outro"
+            "value" : "O filme, a série ou a temporada cujo trailer deve tocar. Para uma temporada, é usado o trailer da série."
           }
         }
       }

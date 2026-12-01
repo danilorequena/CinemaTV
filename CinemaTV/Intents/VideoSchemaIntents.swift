@@ -3,10 +3,11 @@
 //  CinemaTV
 //
 //  Intents do domínio .video (iOS 27.3): a Siri já entende essas ações, sem
-//  `.tool` (que daria erro de build em schema suportado pela Siri).
+//  `.tool` (que daria erro de build em schema suportado pela Siri). O
+//  trailer é a exceção: é um tool próprio.
 //
 //  - addToWatchList / removeFromWatchList: filme → watchlist; série → seguir.
-//  - playTrailer: toca o trailer no player do app.
+//  - PlayTrailerVideoIntent: tool da Siri AI (ver comentário abaixo).
 //
 //  Os intents antigos (AddMovieToWatchlistIntent etc.) continuam: são o
 //  contrato de atalhos salvos e dos botões dos snippets.
@@ -103,8 +104,21 @@ struct RemoveFromWatchlistVideoIntent {
 
 // MARK: - Trailer
 
-@AppIntent(schema: .video.playTrailer)
+// Tool da Siri AI, e não o schema .video.playTrailer: a Siri só roteia
+// pedidos de "tocar" do domínio de vídeo para apps de reprodução (grupo
+// playContent + IntentValueQuery), e o CinemaTV não é um player. Como tool,
+// "toca o trailer de X no CinemaTV" chega aqui.
+@AppIntent(.tool)
 struct PlayTrailerVideoIntent {
+    static let title: LocalizedStringResource = "Play Trailer"
+    static let description = IntentDescription(
+        "Plays the official trailer of a movie, TV show or TV season inside CinemaTV. Use it when the person asks to watch, see or play a trailer or preview."
+    )
+
+    @Parameter(
+        title: "Title",
+        description: "The movie, TV show or TV season whose trailer should play. For a season, the trailer of the show is used."
+    )
     var content: TrailerContentValue
 
     // Busca o trailer em background; só traz o app para frente se houver
@@ -113,6 +127,11 @@ struct PlayTrailerVideoIntent {
 
     @Dependency
     private var router: AppRouter
+
+    init() {}
+    init(content: TrailerContentValue) {
+        self.content = content
+    }
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
