@@ -37,6 +37,7 @@
 		7D422463273810E2006236F8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D422462273810E2006236F8 /* Preview Assets.xcassets */; };
 		7D422472273810E2006236F8 /* CinemaTVTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D422471273810E2006236F8 /* CinemaTVTests.swift */; };
 		7D42247C273810E2006236F8 /* CinemaTVUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D42247B273810E2006236F8 /* CinemaTVUITests.swift */; };
+		0471B074969743309817E42D /* SiriEvaluationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9B5BB26AECD4D9588A9E6ED /* SiriEvaluationTests.swift */; };
 		A62611220000000000000001 /* OnboardingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62611220000000000000003 /* OnboardingScreen.swift */; };
 		A62611220000000000000002 /* StreamingServicePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62611220000000000000004 /* StreamingServicePicker.swift */; };
 		A62611230000000000000001 /* StreamingCatalogScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62611230000000000000004 /* StreamingCatalogScreen.swift */; };
@@ -215,6 +216,7 @@
 		7D422471273810E2006236F8 /* CinemaTVTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CinemaTVTests.swift; sourceTree = "<group>"; };
 		7D422477273810E2006236F8 /* CinemaTVUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CinemaTVUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7D42247B273810E2006236F8 /* CinemaTVUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CinemaTVUITests.swift; sourceTree = "<group>"; };
+		E9B5BB26AECD4D9588A9E6ED /* SiriEvaluationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriEvaluationTests.swift; sourceTree = "<group>"; };
 		A62611220000000000000003 /* OnboardingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen.swift; sourceTree = "<group>"; };
 		A62611220000000000000004 /* StreamingServicePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingServicePicker.swift; sourceTree = "<group>"; };
 		A62611230000000000000004 /* StreamingCatalogScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingCatalogScreen.swift; sourceTree = "<group>"; };
@@ -467,6 +469,7 @@
 			isa = PBXGroup;
 			children = (
 				7D42247B273810E2006236F8 /* CinemaTVUITests.swift */,
+				E9B5BB26AECD4D9588A9E6ED /* SiriEvaluationTests.swift */,
 				7D42247D273810E2006236F8 /* CinemaTVUITestsLaunchTests.swift */,
 			);
 			path = CinemaTVUITests;
@@ -1118,6 +1121,7 @@
 			files = (
 				7D42247E273810E2006236F8 /* CinemaTVUITestsLaunchTests.swift in Sources */,
 				7D42247C273810E2006236F8 /* CinemaTVUITests.swift in Sources */,
+				0471B074969743309817E42D /* SiriEvaluationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
