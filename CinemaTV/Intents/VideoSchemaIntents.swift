@@ -3,11 +3,16 @@
 //  CinemaTV
 //
 //  Intents do domínio .video (iOS 27.3): a Siri já entende essas ações, sem
-//  `.tool` (que daria erro de build em schema suportado pela Siri). O
-//  trailer é a exceção: é um tool próprio.
+//  `.tool` (que daria erro de build em schema suportado pela Siri).
+//
+//  A Siri só roteia pedidos de vídeo ("toca", "trailer", "watchlist") para
+//  apps de reprodução — quem adota o grupo playContent + IntentValueQuery.
+//  O CinemaTV adota o grupo: "assistir X no CinemaTV" abre o título no app,
+//  na tela com onde assistir (o TMDB não dá deep link para os streamings).
 //
 //  - addToWatchList / removeFromWatchList: filme → watchlist; série → seguir.
-//  - PlayTrailerVideoIntent: tool da Siri AI (ver comentário abaixo).
+//  - playContent (+ VideoPlaybackQuery): abre o título com onde assistir.
+//  - playTrailer: toca o trailer no player do app.
 //
 //  Os intents antigos (AddMovieToWatchlistIntent etc.) continuam: são o
 //  contrato de atalhos salvos e dos botões dos snippets.
@@ -15,6 +20,7 @@
 
 import Foundation
 import AppIntents
+import MediaIntents
 import CinemaTVCore
 
 // MARK: - Conteúdo aceito
@@ -23,6 +29,14 @@ import CinemaTVCore
 enum WatchListContentValue {
     case movie(MovieEntity)
     case tvShow(TVShowEntity)
+}
+
+@UnionValue
+enum VideoContentValue {
+    case movie(MovieEntity)
+    case tvShow(TVShowEntity)
+    case tvSeason(TVSeasonEntity)
+    case tvEpisode(TVEpisodeEntity)
 }
 
 @UnionValue
@@ -102,23 +116,132 @@ struct RemoveFromWatchlistVideoIntent {
     }
 }
 
+// MARK: - Reprodução
+
+@AppIntent(schema: .video.playContent)
+struct PlayContentVideoIntent {
+    var content: VideoContentValue
+
+    static var supportedModes: IntentModes { .foreground }
+
+    @Dependency
+    private var router: AppRouter
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        // O CinemaTV não reproduz: abre o título na tela que mostra em quais
+        // streamings ele está disponível na região do usuário.
+        let title: String
+        switch content {
+        case .movie(let movie):
+            title = movie.title
+            router.open(.movie(id: movie.id))
+        case .tvShow(let show):
+            title = show.title
+            router.open(.tvShow(id: show.id))
+        case .tvSeason(let season):
+            title = season.tvShow.title
+            router.open(.tvSeason(showID: season.showID, seasonNumber: season.seasonIndex))
+        case .tvEpisode(let episode):
+            title = episode.tvShow.title
+            router.open(.tvSeason(showID: episode.showID, seasonNumber: episode.seasonIndex))
+        }
+        return .result(dialog: "Here's where to watch \(title).")
+    }
+}
+
+/// Metade "busca" do grupo de reprodução: a Siri entrega o que a pessoa quer
+/// ver e devolvemos o conteúdo correspondente do TMDB.
+struct VideoPlaybackQuery {
+    func values(for input: VideoSearch) async throws -> [VideoContentValue] {
+        switch input.criteria {
+        case .searchQuery(let text):
+            return await Self.content(matching: text)
+        case .urls(let urls):
+            return await Self.content(from: urls)
+        case .unspecified:
+            return try await Self.suggestions()
+        @unknown default:
+            return []
+        }
+    }
+
+    /// Texto livre. Com temporada/episódio ("Severance S2E3"), resolve o
+    /// episódio ou a temporada; senão, filmes e séries da busca do TMDB.
+    static func content(matching text: String) async -> [VideoContentValue] {
+        let request = TVSearchRequest(text)
+        if request.seasonNumber != nil {
+            if request.episodeNumber != nil,
+               let episodes = try? await TVEpisodeQuery().entities(matching: text), !episodes.isEmpty {
+                return episodes.prefix(5).map { .tvEpisode($0) }
+            }
+            if let seasons = try? await TVSeasonQuery().entities(matching: text), !seasons.isEmpty {
+                return seasons.prefix(5).map { .tvSeason($0) }
+            }
+        }
+        let client = IntentSupport.makeTMDBClient()
+        guard let page: PagedResponse<MediaItem> = try? await client.fetch(.multiSearch, query: text) else { return [] }
+        return VisualMediaResult.results(from: page.results).map { result in
+            switch result {
+            case .movie(let movie): .movie(movie)
+            case .tvShow(let show): .tvShow(show)
+            }
+        }
+    }
+
+    /// Links do TMDB (themoviedb.org/movie/{id}, /tv/{id}[/season/{n}[/episode/{e}]])
+    /// ou do próprio app (cinematv://).
+    static func content(from urls: [URL]) async -> [VideoContentValue] {
+        var results: [VideoContentValue] = []
+        for url in urls {
+            if let link = DeepLink(url: url) ?? tmdbLink(url) {
+                switch link {
+                case .movie(let id):
+                    if let movie = try? await MovieQuery().entities(for: [id]).first { results.append(.movie(movie)) }
+                case .tvShow(let id):
+                    if let show = try? await TVShowQuery().entities(for: [id]).first { results.append(.tvShow(show)) }
+                case .tvSeason(let showID, let seasonNumber):
+                    let id = TVSeasonEntity.identifier(showID: showID, seasonNumber: seasonNumber)
+                    if let season = try? await TVSeasonQuery().entities(for: [id]).first { results.append(.tvSeason(season)) }
+                default:
+                    continue
+                }
+            }
+        }
+        return results
+    }
+
+    static func tmdbLink(_ url: URL) -> DeepLink? {
+        guard let host = url.host?.lowercased(), host == "themoviedb.org" || host.hasSuffix(".themoviedb.org") else { return nil }
+        let parts = url.pathComponents.filter { $0 != "/" }
+        // Slugs do TMDB: "603-the-matrix" → 603.
+        func id(_ index: Int) -> Int? {
+            guard parts.indices.contains(index) else { return nil }
+            return Int(parts[index].prefix { $0.isNumber })
+        }
+        switch parts.first {
+        case "movie": return id(1).map { .movie(id: $0) }
+        case "tv":
+            guard let showID = id(1) else { return nil }
+            if parts.count >= 4, parts[2] == "season", let season = id(3) { return .tvSeason(showID: showID, seasonNumber: season) }
+            return .tvShow(id: showID)
+        default: return nil
+        }
+    }
+
+    /// Sem critério: o próximo episódio das séries acompanhadas e a watchlist.
+    @MainActor
+    static func suggestions() async throws -> [VideoContentValue] {
+        let episodes = try await TVEpisodeQuery().suggestedEntities().prefix(5).map { VideoContentValue.tvEpisode($0) }
+        let movies = try await MovieQuery().suggestedEntities().prefix(5).map { VideoContentValue.movie($0) }
+        return Array(episodes) + Array(movies)
+    }
+}
+
 // MARK: - Trailer
 
-// Tool da Siri AI, e não o schema .video.playTrailer: a Siri só roteia
-// pedidos de "tocar" do domínio de vídeo para apps de reprodução (grupo
-// playContent + IntentValueQuery), e o CinemaTV não é um player. Como tool,
-// "toca o trailer de X no CinemaTV" chega aqui.
-@AppIntent(.tool)
+@AppIntent(schema: .video.playTrailer)
 struct PlayTrailerVideoIntent {
-    static let title: LocalizedStringResource = "Play Trailer"
-    static let description = IntentDescription(
-        "Plays the official trailer of a movie, TV show or TV season inside CinemaTV. Use it when the person asks to watch, see or play a trailer or preview."
-    )
-
-    @Parameter(
-        title: "Title",
-        description: "The movie, TV show or TV season whose trailer should play. For a season, the trailer of the show is used."
-    )
     var content: TrailerContentValue
 
     // Busca o trailer em background; só traz o app para frente se houver
@@ -127,11 +250,6 @@ struct PlayTrailerVideoIntent {
 
     @Dependency
     private var router: AppRouter
-
-    init() {}
-    init(content: TrailerContentValue) {
-        self.content = content
-    }
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {

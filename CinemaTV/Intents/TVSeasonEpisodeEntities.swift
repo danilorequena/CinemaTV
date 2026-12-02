@@ -87,25 +87,17 @@ struct TVSeasonQuery: EntityStringQuery {
         }
     }
 
-    /// "Severance season 2", "temporada 2 de Severance" ou só "Severance"
-    /// (todas as temporadas da série mais relevante).
+    /// "Severance season 2" ou "temporada 2 de Severance". Sem número de
+    /// temporada não devolve nada: a Siri consulta todos os tipos de uma
+    /// união em paralelo e espera o mais lento — listar todas as temporadas
+    /// de uma série atrasava a resposta e fazia a Siri desistir.
     func entities(matching string: String) async throws -> [TVSeasonEntity] {
         let request = TVSearchRequest(string)
+        guard let seasonNumber = request.seasonNumber else { return [] }
         let loader = TVCatalogLoader()
-        guard let show = await loader.searchShow(request.showQuery) else { return [] }
-        let numbers: [Int]
-        if let season = request.seasonNumber {
-            numbers = [season]
-        } else {
-            numbers = (show.seasonCount ?? 0) > 0 ? Array(1...min(show.seasonCount ?? 0, 10)) : []
-        }
-        var seasons: [TVSeasonEntity] = []
-        for number in numbers {
-            if let season = await loader.season(showID: show.id, seasonNumber: number) {
-                seasons.append(TVSeasonEntity(season: season, show: show))
-            }
-        }
-        return seasons
+        guard let show = await loader.searchShow(request.showQuery),
+              let season = await loader.season(showID: show.id, seasonNumber: seasonNumber) else { return [] }
+        return [TVSeasonEntity(season: season, show: show)]
     }
 }
 
@@ -269,12 +261,13 @@ struct TVCatalogLoader: Sendable {
         return TVShowEntity(details: details, credits: nil, videos: nil)
     }
 
-    /// Série mais relevante para o texto (busca do TMDB), já com detalhe.
+    /// Série mais relevante para o texto (busca do TMDB). Versão leve, sem
+    /// o detalhe: buscas da Siri precisam responder rápido.
     func searchShow(_ query: String) async -> TVShowEntity? {
         guard !query.isEmpty,
               let page: PagedResponse<MediaItem> = try? await client.fetch(.searchTVShows, query: query),
               let first = page.results.first else { return nil }
-        return await show(id: first.id)
+        return TVShowEntity(item: first)
     }
 
     func season(showID: Int, seasonNumber: Int) async -> SeasonDetails? {
