@@ -488,3 +488,36 @@ struct VideoSchemaHelperTests {
         #expect(router.externalMediaPath.isEmpty)
     }
 }
+
+@Suite("Where to watch summary")
+struct WhereToWatchSummaryTests {
+    private func providers(_ json: String) throws -> RegionProviders {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        return try decoder.decode(RegionProviders.self, from: Data(json.utf8))
+    }
+
+    @Test func splitsSubscribedStreamingAndRentalsWithoutDuplicates() throws {
+        let region = try providers("""
+            {"link":"https://www.themoviedb.org/tv/95396/watch?locale=BR",
+             "flatrate":[{"provider_id":350,"provider_name":"Apple TV+"},{"provider_id":8,"provider_name":"Netflix"}],
+             "free":[{"provider_id":8,"provider_name":"Netflix"}],
+             "rent":[{"provider_id":2,"provider_name":"Apple TV"},{"provider_id":350,"provider_name":"Apple TV+"}],
+             "buy":[{"provider_id":2,"provider_name":"Apple TV"}]}
+            """)
+
+        let summary = WhereToWatchSummary(providers: region, preferredIDs: [350])
+
+        #expect(summary.subscribed.map(\.id) == [350])
+        #expect(summary.otherStreaming.map(\.id) == [8])
+        #expect(summary.rentOrBuy.map(\.id) == [2])
+        #expect(summary.watchPageURL?.host() == "www.themoviedb.org")
+        #expect(!summary.isEmpty)
+    }
+
+    @Test func missingRegionIsEmpty() {
+        let summary = WhereToWatchSummary(providers: nil, preferredIDs: [8])
+        #expect(summary.isEmpty)
+        #expect(summary.watchPageURL == nil)
+    }
+}

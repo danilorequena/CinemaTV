@@ -53,30 +53,30 @@ struct AddToWatchlistVideoIntent {
     var content: WatchListContentValue
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
         switch content {
         case .movie(let movie):
             let store = WatchlistStore(container: AppContainer.shared)
             if store.isWatched(movieID: movie.id) {
-                return .result(dialog: "You've already watched \(movie.title).")
+                return .result(dialog: "You've already watched \(movie.title).", snippetIntent: MovieCardSnippetIntent(movie: movie))
             }
             if store.isInWatchlist(movieID: movie.id) {
-                return .result(dialog: "\(movie.title) is already in your watchlist.")
+                return .result(dialog: "\(movie.title) is already in your watchlist.", snippetIntent: MovieCardSnippetIntent(movie: movie))
             }
             try store.addToWatchlist(movie.mediaItem)
             SpotlightIndexer.index(movie)
-            return .result(dialog: "Added \(movie.title) to your watchlist.")
+            return .result(dialog: "Added \(movie.title) to your watchlist.", snippetIntent: MovieCardSnippetIntent(movie: movie))
 
         case .tvShow(let show):
             let store = TVShowTrackingStore(container: AppContainer.shared)
             if store.isFollowing(showID: show.id) {
-                return .result(dialog: "You're already following \(show.title).")
+                return .result(dialog: "You're already following \(show.title).", snippetIntent: TVShowCardSnippetIntent(show: show))
             }
             // Seguir grava o skeleton de temporadas: precisa do detalhe completo.
             let details: TVShowDetails = try await IntentSupport.makeTMDBClient().fetch(.tvShowDetail(id: show.id))
             try store.follow(details)
             SpotlightIndexer.index(show)
-            return .result(dialog: "Now following \(show.title). New episodes will show up in your Up Next.")
+            return .result(dialog: "Now following \(show.title). New episodes will show up in your Up Next.", snippetIntent: TVShowCardSnippetIntent(show: show))
         }
     }
 }
@@ -86,21 +86,21 @@ struct RemoveFromWatchlistVideoIntent {
     var content: WatchListContentValue
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
         switch content {
         case .movie(let movie):
             let store = WatchlistStore(container: AppContainer.shared)
             guard store.isInWatchlist(movieID: movie.id) else {
-                return .result(dialog: "\(movie.title) isn't in your watchlist.")
+                return .result(dialog: "\(movie.title) isn't in your watchlist.", snippetIntent: MovieCardSnippetIntent(movie: movie))
             }
             try store.removeFromWatchlist(movieID: movie.id)
             SpotlightIndexer.deindex(movieID: movie.id)
-            return .result(dialog: "Removed \(movie.title) from your watchlist.")
+            return .result(dialog: "Removed \(movie.title) from your watchlist.", snippetIntent: MovieCardSnippetIntent(movie: movie))
 
         case .tvShow(let show):
             let store = TVShowTrackingStore(container: AppContainer.shared)
             guard store.isFollowing(showID: show.id) else {
-                return .result(dialog: "You're not following \(show.title).")
+                return .result(dialog: "You're not following \(show.title).", snippetIntent: TVShowCardSnippetIntent(show: show))
             }
             // Deixar de seguir apaga o progresso: confirma se houver episódios vistos.
             let progress = store.showProgress(showID: show.id)
@@ -111,7 +111,7 @@ struct RemoveFromWatchlistVideoIntent {
             }
             try store.unfollow(showID: show.id)
             SpotlightIndexer.deindex(tvShowID: show.id)
-            return .result(dialog: "Stopped following \(show.title).")
+            return .result(dialog: "Stopped following \(show.title).", snippetIntent: TVShowCardSnippetIntent(show: show))
         }
     }
 }
@@ -122,31 +122,39 @@ struct RemoveFromWatchlistVideoIntent {
 struct PlayContentVideoIntent {
     var content: VideoContentValue
 
-    static var supportedModes: IntentModes { .foreground }
+    // Responde dentro da Siri (fala + card de onde assistir); o app só abre
+    // se a pessoa tocar em "Abrir". .foreground(.dynamic): o schema exige
+    // modo foreground, mas perform() nunca chama continueInForeground.
+    static var supportedModes: IntentModes { .foreground(.dynamic) }
 
-    @Dependency
-    private var router: AppRouter
-
-    @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        // O CinemaTV não reproduz: abre o título na tela que mostra em quais
-        // streamings ele está disponível na região do usuário.
+    func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
+        let kind: WhereToWatchKind
+        let id: Int
         let title: String
+        let posterPath: String?
+        var seasonNumber: Int?
         switch content {
         case .movie(let movie):
-            title = movie.title
-            router.open(.movie(id: movie.id))
+            (kind, id, title, posterPath) = (.movie, movie.id, movie.title, movie.posterPath)
         case .tvShow(let show):
-            title = show.title
-            router.open(.tvShow(id: show.id))
+            (kind, id, title, posterPath) = (.tvShow, show.id, show.title, show.posterPath)
         case .tvSeason(let season):
-            title = season.tvShow.title
-            router.open(.tvSeason(showID: season.showID, seasonNumber: season.seasonIndex))
+            (kind, id, posterPath) = (.tvShow, season.showID, season.posterPath ?? season.tvShow.posterPath)
+            title = "\(season.tvShow.title) · \(season.title)"
+            seasonNumber = season.seasonIndex
         case .tvEpisode(let episode):
-            title = episode.tvShow.title
-            router.open(.tvSeason(showID: episode.showID, seasonNumber: episode.seasonIndex))
+            (kind, id, posterPath) = (.tvShow, episode.showID, episode.tvShow.posterPath)
+            title = "\(episode.tvShow.title) · S\(episode.seasonIndex)E\(episode.episodeIndex)"
+            seasonNumber = episode.seasonIndex
         }
-        return .result(dialog: "Here's where to watch \(title).")
+        // TMDB não tem disponibilidade por temporada/episódio: vale a da série.
+        let summary = await WhereToWatchLoader.summary(kind: kind, id: id)
+        return .result(
+            dialog: summary.dialog(for: title),
+            snippetIntent: WhereToWatchSnippetIntent(
+                kind: kind, id: id, title: title, posterPath: posterPath, seasonNumber: seasonNumber
+            )
+        )
     }
 }
 
