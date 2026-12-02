@@ -62,7 +62,8 @@ struct MovieEntity: IndexedEntity {
         self.description = item.overview.isEmpty ? nil : item.overview
         self.genres = []
         self.castAndCrew = []
-        self.images = VideoImageEntity.artwork(posterPath: item.posterPath, backdropPath: item.backdropPath)
+        // Só o pôster na versão leve: cada imagem custa tempo na resolução da Siri.
+        self.images = VideoImageEntity.artwork(posterPath: item.posterPath, backdropPath: nil)
         self.trailers = []
         self.contentRatingValue = nil
         self.releaseDate = TMDBDate.date(item.releaseDate)
@@ -72,6 +73,7 @@ struct MovieEntity: IndexedEntity {
     /// Versão completa: detalhe + créditos + vídeos.
     init(details: MovieDetails, credits: CreditsResponse?, videos: VideosResponse?) {
         self.init(item: details.mediaItem)
+        self.images = VideoImageEntity.artwork(posterPath: details.posterPath, backdropPath: details.backdropPath)
         self.genres = details.genres?.map(\.name) ?? []
         self.castAndCrew = VideoPersonEntity.castAndCrew(from: credits)
         self.trailers = VideoTrailers.urls(from: videos)
@@ -118,6 +120,8 @@ extension MovieEntity: Transferable {
 }
 
 struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
+    static let searchLimit = 4
+
     private var client: TMDBClient { IntentSupport.makeTMDBClient() }
 
     func entities(for identifiers: [Int]) async throws -> [MovieEntity] {
@@ -136,7 +140,9 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
 
     func entities(matching string: String) async throws -> [MovieEntity] {
         let page: PagedResponse<MediaItem> = try await client.fetch(.searchMovies, query: string)
-        return page.results.prefix(10).map(MovieEntity.init)
+        // Poucos resultados de propósito: a Siri processa cada entity (e suas
+        // imagens) dentro de um limite de tempo; com 10+ ela desistia.
+        return page.results.prefix(Self.searchLimit).map(MovieEntity.init)
     }
 
     /// Sugestões: os filmes da watchlist do usuário.

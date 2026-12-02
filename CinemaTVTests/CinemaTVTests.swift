@@ -424,7 +424,7 @@ struct VideoSchemaHelperTests {
         ))
         #expect(movie.mediaItem.releaseDate == "2024-03-01")
         #expect(movie.description == nil)
-        #expect(movie.images.map(\.type) == [.standardPoster, .widePoster])
+        #expect(movie.images.map(\.type) == [.standardPoster])
     }
 
     @Test func imageQueryRebuildsEntitiesFromTheirIDs() async throws {
