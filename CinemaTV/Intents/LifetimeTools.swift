@@ -165,7 +165,7 @@ struct LifetimeSnippetView: View {
 struct OpenLifetimeIntent {
     static let title: LocalizedStringResource = "Open Lifetime"
     static let description = IntentDescription(
-        "Opens the Lifetime screen in CinemaTV, with charts of everything the person has watched over time."
+        "Opens the Lifetime screen in CinemaTV. Use it only when the person explicitly asks to open or show that screen. For questions about how much or how many hours they have watched, use Get Watch Time Stats instead, which answers directly."
     )
     static var supportedModes: IntentModes { .foreground }
 
