@@ -140,7 +140,9 @@ struct TVEpisodeEntity {
         )
     }
 
-    init(episode: EpisodeSummary, seasonNumber: Int, season: TVSeasonEntity?, show: TVShowEntity) {
+    /// `includeCredits: false` nas buscas: elenco convidado com fotos deixa a
+    /// resposta pesada demais para a Siri processar a tempo.
+    init(episode: EpisodeSummary, seasonNumber: Int, season: TVSeasonEntity?, show: TVShowEntity, includeCredits: Bool = true) {
         self.id = TVEpisodeEntity.identifier(showID: show.id, seasonNumber: seasonNumber, episodeNumber: episode.episodeNumber)
         self.showID = show.id
         self.seasonIndex = seasonNumber
@@ -150,11 +152,9 @@ struct TVEpisodeEntity {
         self.title = episode.name
         self.description = episode.overview.flatMap { $0.isEmpty ? nil : $0 }
         self.premiereDate = TMDBDate.date(episode.airDate)
-        self.castAndCrew = VideoPersonEntity.castAndCrew(
-            cast: episode.guestStars ?? [],
-            crew: episode.crew ?? [],
-            castLimit: 6
-        )
+        self.castAndCrew = includeCredits
+            ? VideoPersonEntity.castAndCrew(cast: episode.guestStars ?? [], crew: episode.crew ?? [], castLimit: 6)
+            : []
         self.images = [VideoImageEntity(path: episode.stillPath, type: .widePoster)].compactMap(\.self)
             + VideoImageEntity.artwork(posterPath: show.posterPath, backdropPath: nil)
         self.trailers = []
@@ -196,17 +196,24 @@ struct TVEpisodeQuery: EntityStringQuery {
     }
 
     /// "Severance S2E3", "Severance season 2 episode 3" ou
-    /// "temporada 2 episódio 3 de Severance". Sem episódio: a temporada toda.
+    /// "temporada 2 episódio 3 de Severance". Exige temporada E episódio:
+    /// devolver a temporada inteira (dezenas de entities aninhadas com
+    /// imagens) fazia a Siri estourar o tempo e cancelar o pedido.
     func entities(matching string: String) async throws -> [TVEpisodeEntity] {
         let request = TVSearchRequest(string)
+        guard let seasonNumber = request.seasonNumber,
+              let episodeNumber = request.episodeNumber else { return [] }
         let loader = TVCatalogLoader()
         guard let show = await loader.searchShow(request.showQuery),
-              let seasonNumber = request.seasonNumber,
-              let season = await loader.season(showID: show.id, seasonNumber: seasonNumber) else { return [] }
-        let seasonEntity = TVSeasonEntity(season: season, show: show)
-        return season.episodes
-            .filter { request.episodeNumber == nil || $0.episodeNumber == request.episodeNumber }
-            .map { TVEpisodeEntity(episode: $0, seasonNumber: seasonNumber, season: seasonEntity, show: show) }
+              let season = await loader.season(showID: show.id, seasonNumber: seasonNumber),
+              let episode = season.episodes.first(where: { $0.episodeNumber == episodeNumber }) else { return [] }
+        return [TVEpisodeEntity(
+            episode: episode,
+            seasonNumber: seasonNumber,
+            season: TVSeasonEntity(season: season, show: show),
+            show: show,
+            includeCredits: false
+        )]
     }
 
     /// Sugestões: o próximo episódio de cada série acompanhada.
