@@ -11,11 +11,14 @@ import Foundation
 import AppIntents
 import CinemaTVCore
 
+@AppIntent(.tool)
 struct FollowShowIntent: AppIntent {
     static let title: LocalizedStringResource = "Follow TV Show"
-    static let description = IntentDescription("Follows a TV show in CinemaTV to track episodes.")
+    static let description = IntentDescription(
+        "Starts following a TV show in CinemaTV so the person can track watched episodes and see the next episode to watch."
+    )
 
-    @Parameter(title: "TV Show")
+    @Parameter(title: "TV Show", description: "The TV show to follow, by name.")
     var show: TVShowEntity
 
     init() {}

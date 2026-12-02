@@ -165,7 +165,9 @@ struct VideoPersonEntity {
         var order: [Int] = []
         for member in cast.sorted(by: { ($0.order ?? .max) < ($1.order ?? .max) }).prefix(castLimit) {
             if people[member.id] == nil { order.append(member.id) }
-            var person = people[member.id] ?? VideoPersonEntity(id: member.id, name: member.name, roles: [], profilePath: member.profilePath)
+            // `let`: as propriedades de schema têm setter nonmutating
+            // (armazenamento por referência), então append altera a entity.
+            let person = people[member.id] ?? VideoPersonEntity(id: member.id, name: member.name, roles: [], profilePath: member.profilePath)
             if !person.roles.contains(.actor) { person.roles.append(.actor) }
             if let character = member.character, !character.isEmpty { person.characterNames.append(character) }
             people[member.id] = person
@@ -174,7 +176,9 @@ struct VideoPersonEntity {
             let role = VideoPersonRoleEnum(tmdbJob: member.job)
             guard role != .other else { continue }
             if people[member.id] == nil { order.append(member.id) }
-            var person = people[member.id] ?? VideoPersonEntity(id: member.id, name: member.name, roles: [], profilePath: member.profilePath)
+            // `let`: as propriedades de schema têm setter nonmutating
+            // (armazenamento por referência), então append altera a entity.
+            let person = people[member.id] ?? VideoPersonEntity(id: member.id, name: member.name, roles: [], profilePath: member.profilePath)
             if !person.roles.contains(role) { person.roles.append(role) }
             people[member.id] = person
         }

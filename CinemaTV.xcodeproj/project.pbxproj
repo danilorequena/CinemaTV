@@ -94,6 +94,8 @@
 		FF88FF352A3D4E86001BE0BC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */; };
 		FF9F137C3031183A004819FD /* EpisodeDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */; };
 		FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA08578303F643800DD9E08 /* IntentSupport.swift */; };
+		CB9C88188CC5480F84EFD16D /* LifetimeTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */; };
+		EA291B90071E43A5AA2AB1E7 /* TrackingTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D442007983485AB4F98974 /* TrackingTools.swift */; };
 		994A176974C64FA08796B9BC /* WhereToWatchSnippet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C3F194C1AE24C10944BBEBB /* WhereToWatchSnippet.swift */; };
 		855B98B9848D40F9AD4B0935 /* VideoSchemaIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */; };
 		F6ADBF923F124936B4ED35DA /* TVSeasonEpisodeEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */; };
@@ -268,6 +270,8 @@
 		FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeDetailScreen.swift; sourceTree = "<group>"; };
 		FFA08578303F643800DD9E08 /* IntentSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentSupport.swift; sourceTree = "<group>"; };
+		0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifetimeTools.swift; sourceTree = "<group>"; };
+		22D442007983485AB4F98974 /* TrackingTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingTools.swift; sourceTree = "<group>"; };
 		7C3F194C1AE24C10944BBEBB /* WhereToWatchSnippet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhereToWatchSnippet.swift; sourceTree = "<group>"; };
 		DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSchemaIntents.swift; sourceTree = "<group>"; };
 		F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVSeasonEpisodeEntities.swift; sourceTree = "<group>"; };
@@ -613,6 +617,8 @@
 				FF2E8AF43036EA6B00CD1F16 /* TVShowEntity.swift */,
 				FF2E8AF63036EAA100CD1F16 /* VisualIntelligenceQuery.swift */,
 				FFA08578303F643800DD9E08 /* IntentSupport.swift */,
+				0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */,
+				22D442007983485AB4F98974 /* TrackingTools.swift */,
 				7C3F194C1AE24C10944BBEBB /* WhereToWatchSnippet.swift */,
 				DA5FDBD105604E2FB1053CC8 /* VideoSchemaIntents.swift */,
 				F0DD6A0ECD914047BF5E6B6E /* TVSeasonEpisodeEntities.swift */,
@@ -1022,6 +1028,8 @@
 				FF21AC803008DB96009764B1 /* Route.swift in Sources */,
 				FFA089ED303F65BD00DD9E08 /* TVShowIntents.swift in Sources */,
 				FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */,
+				CB9C88188CC5480F84EFD16D /* LifetimeTools.swift in Sources */,
+				EA291B90071E43A5AA2AB1E7 /* TrackingTools.swift in Sources */,
 				994A176974C64FA08796B9BC /* WhereToWatchSnippet.swift in Sources */,
 				855B98B9848D40F9AD4B0935 /* VideoSchemaIntents.swift in Sources */,
 				F6ADBF923F124936B4ED35DA /* TVSeasonEpisodeEntities.swift in Sources */,

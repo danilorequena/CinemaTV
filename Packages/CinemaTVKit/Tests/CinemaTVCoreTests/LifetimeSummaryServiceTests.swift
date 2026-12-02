@@ -34,6 +34,28 @@ import Testing
         #expect(summary.lifePercentage != nil)
     }
 
+    @Test func scopeRestrictsTheSummaryToOneMediaType() async throws {
+        let container = try ModelContainerFactory.makeInMemory()
+        let context = container.mainContext
+        context.insert(MoviesWatched(id: 603, name: "The Matrix", watchedAt: nil))
+        context.insert(EpisodeSD(episodeNumber: 1, name: "Pilot", runtime: 45, seasonNumber: 1, showID: 100, watchedAt: nil, season: nil))
+        try context.save()
+        let (cache, url) = makeCache()
+        defer { try? FileManager.default.removeItem(at: url) }
+        await cache.putMovie(.init(runtimeMinutes: 136, genres: [], releaseYear: 1999), id: 603, locale: "en_US")
+        let service = LifetimeSummaryService(context: context, cache: cache)
+
+        let movies = try await service.summary(scope: .movies, locale: "en_US")
+        #expect(movies.snapshot.movieCount == 1)
+        #expect(movies.snapshot.episodeCount == 0)
+        #expect(movies.snapshot.totalKnownMinutes == 136)
+
+        let shows = try await service.summary(scope: .tvShows, locale: "en_US")
+        #expect(shows.snapshot.movieCount == 0)
+        #expect(shows.snapshot.episodeCount == 1)
+        #expect(shows.snapshot.totalKnownMinutes == 45)
+    }
+
     @Test func emptyStoreProducesAnEmptySummary() async throws {
         let container = try ModelContainerFactory.makeInMemory()
         let (cache, url) = makeCache()

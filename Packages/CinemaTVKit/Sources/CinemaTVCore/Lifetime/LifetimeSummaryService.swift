@@ -140,6 +140,25 @@ public struct LifetimeSummaryBuilder {
     }
 }
 
+/// Recorte do Lifetime pedido pela Siri ("quantas horas de filme?").
+public enum LifetimeScope: String, Sendable, CaseIterable {
+    case all, movies, tvShows
+}
+
+extension LifetimeSummaryBuilder {
+    /// Mesmo builder, só com o tipo pedido.
+    public func filtered(to scope: LifetimeScope) -> LifetimeSummaryBuilder {
+        switch scope {
+        case .all:
+            self
+        case .movies:
+            LifetimeSummaryBuilder(watchedMovies: watchedMovies, watchedEpisodes: [], followedShows: [], reviews: reviews)
+        case .tvShows:
+            LifetimeSummaryBuilder(watchedMovies: [], watchedEpisodes: watchedEpisodes, followedShows: followedShows, reviews: [])
+        }
+    }
+}
+
 /// Resultado consumido por App Intents (Siri) e outros pontos fora da tela.
 public struct LifetimeSummary: Sendable, Equatable {
     public let snapshot: LifetimeSnapshot
@@ -176,11 +195,12 @@ public struct LifetimeSummaryService {
     /// `networkBudget` itens faltantes (intents têm pouco tempo de execução;
     /// a tela continua fazendo o enriquecimento completo e progressivo).
     public func summary(
+        scope: LifetimeScope = .all,
         locale: String = Locale.current.identifier,
         client: TMDBClient? = nil,
         networkBudget: Int = 0
     ) async throws -> LifetimeSummary {
-        let builder = try makeBuilder()
+        let builder = try makeBuilder().filtered(to: scope)
         let birthDate = LifetimeSummaryBuilder.birthDate(from: try context.fetch(FetchDescriptor<LifetimeProfile>()))
         let movieIDs = builder.movieIDs
         let showIDs = builder.watchedShowIDs

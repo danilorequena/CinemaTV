@@ -190,6 +190,88 @@
           }
         }
       }
+    },
+    "What's next in ${applicationName}" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "What's next in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "O que vem agora no ${applicationName}",
+              "Próximo episódio no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show my next episodes in ${applicationName}" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Show my next episodes in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mostrar meus próximos episódios no ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show my ${applicationName} stats" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Show my ${applicationName} stats"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mostrar minhas estatísticas do ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "How much have I watched in ${applicationName}" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "How much have I watched in ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Quanto eu já assisti no ${applicationName}",
+              "Quantas horas eu já vi no ${applicationName}"
+            ]
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

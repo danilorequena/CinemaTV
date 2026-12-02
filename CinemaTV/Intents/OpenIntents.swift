@@ -69,9 +69,12 @@ struct OpenTVShowIntent: OpenIntent {
     }
 }
 
+@AppIntent(.tool)
 struct OpenWatchlistIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Watchlist"
-    static let description = IntentDescription("Opens your CinemaTV watchlist.")
+    static let description = IntentDescription(
+        "Opens the person's library in CinemaTV: the movies they want to watch and the TV shows they follow."
+    )
     static var supportedModes: IntentModes { .foreground }
 
     @Dependency

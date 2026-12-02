@@ -70,6 +70,24 @@ struct CinemaTVShortcuts: AppShortcutsProvider {
             systemImageName: "tv"
         )
         AppShortcut(
+            intent: GetUpNextIntent(),
+            phrases: [
+                "What's next in \(.applicationName)",
+                "Show my next episodes in \(.applicationName)"
+            ],
+            shortTitle: "Up Next",
+            systemImageName: "play.square.stack"
+        )
+        AppShortcut(
+            intent: GetLifetimeStatsIntent(),
+            phrases: [
+                "Show my \(.applicationName) stats",
+                "How much have I watched in \(.applicationName)"
+            ],
+            shortTitle: "Watch Time",
+            systemImageName: "chart.bar.xaxis"
+        )
+        AppShortcut(
             intent: ShowSearchResultsIntent(),
             phrases: [
                 "Search \(.applicationName)"
