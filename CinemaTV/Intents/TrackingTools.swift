@@ -21,37 +21,15 @@ import CinemaTVCore
 struct GetUpNextIntent {
     static let title: LocalizedStringResource = "Get Next Episodes"
     static let description = IntentDescription(
-        "Finds the next unwatched episode of the TV shows the person follows in CinemaTV, or of one specific show. Always use it instead of answering from memory or earlier messages, because the person's progress changes often. Use it for requests like \"what's next on my shows\", \"what should I keep watching\", \"what's the next episode of Silo\", \"qual o próximo episódio de Silo\", \"onde eu parei nas minhas séries\", \"o que eu continuo assistindo\"."
+        "Lists the next unwatched episode of every TV show the person follows in CinemaTV. Use it when the person asks about their shows in general, not one show by name (for one show, use Get Next Episode of Show). Always use it instead of answering from memory or earlier messages, because progress changes often. Examples: \"what's next on my shows\", \"what should I keep watching\", \"onde eu parei nas minhas séries\", \"o que eu continuo assistindo\"."
     )
-
-    @Parameter(
-        title: "TV Show",
-        description: "Optional. A TV show the person follows. When empty, the next episode of every followed show is listed."
-    )
-    var show: TVShowEntity?
 
     init() {}
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<[TVEpisodeEntity]> & ProvidesDialog & ShowsSnippetIntent {
         let store = TVShowTrackingStore(container: AppContainer.shared)
-        let snippet = UpNextSnippetIntent(showID: show?.id)
-
-        if let show {
-            guard store.isFollowing(showID: show.id) else {
-                return .result(value: [], dialog: "You're not following \(show.title) in CinemaTV.", snippetIntent: snippet)
-            }
-            guard let next = store.upNext(showID: show.id) else {
-                return .result(value: [], dialog: "You're all caught up on \(show.title).", snippetIntent: snippet)
-            }
-            let episodes = await UpNextLoader.entities(for: [next])
-            return .result(
-                value: episodes,
-                dialog: "Next up in \(show.title): season \(next.seasonNumber), episode \(next.episodeNumber)\(UpNextLoader.nameSuffix(next)).",
-                snippetIntent: snippet
-            )
-        }
-
+        let snippet = UpNextSnippetIntent(showID: nil)
         let upNext = try UpNextLoader.allUpNext(store: store)
         guard let first = upNext.first else {
             return .result(value: [], dialog: "You're all caught up. No shows have unwatched episodes.", snippetIntent: snippet)
@@ -61,6 +39,39 @@ struct GetUpNextIntent {
         return .result(
             value: episodes,
             dialog: "You have \(upNext.count) shows to keep watching. Next up: \(firstShow), season \(first.seasonNumber), episode \(first.episodeNumber).",
+            snippetIntent: snippet
+        )
+    }
+}
+
+/// Uma série só, com o parâmetro obrigatório: com ele opcional (no
+/// GetUpNextIntent) a Siri chamava o tool sem preencher a série.
+@AppIntent(.tool)
+struct GetNextEpisodeIntent {
+    static let title: LocalizedStringResource = "Get Next Episode of Show"
+    static let description = IntentDescription(
+        "Finds the next episode the person should watch in one TV show they follow in CinemaTV. Use it whenever a show is named. Always use it instead of answering from memory or earlier messages, because progress changes often. Examples: \"what's the next episode of Silo\", \"which Silo episode is next\", \"qual o próximo episódio de Silo\", \"qual episódio de Silo eu vejo agora\"."
+    )
+
+    @Parameter(title: "TV Show", description: "The TV show the person names, by title (for example Silo).")
+    var show: TVShowEntity
+
+    init() {}
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<[TVEpisodeEntity]> & ProvidesDialog & ShowsSnippetIntent {
+        let store = TVShowTrackingStore(container: AppContainer.shared)
+        let snippet = UpNextSnippetIntent(showID: show.id)
+        guard store.isFollowing(showID: show.id) else {
+            return .result(value: [], dialog: "You're not following \(show.title) in CinemaTV.", snippetIntent: snippet)
+        }
+        guard let next = store.upNext(showID: show.id) else {
+            return .result(value: [], dialog: "You're all caught up on \(show.title).", snippetIntent: snippet)
+        }
+        let episodes = await UpNextLoader.entities(for: [next])
+        return .result(
+            value: episodes,
+            dialog: "Next up in \(show.title): season \(next.seasonNumber), episode \(next.episodeNumber)\(UpNextLoader.nameSuffix(next)).",
             snippetIntent: snippet
         )
     }
@@ -173,7 +184,9 @@ struct MarkSeasonWatchedIntent {
 
 @AppIntent(.tool)
 struct GetShowProgressIntent {
-    static let title: LocalizedStringResource = "Get TV Show Progress"
+    // Título centrado na pessoa: com "TV Show Progress" a Siri respondia
+    // "quantos episódios faltam" com dados da série na web.
+    static let title: LocalizedStringResource = "Get My Progress in TV Show"
     static let description = IntentDescription(
         "Tells the person's own progress in a TV show they follow in CinemaTV: how many episodes they have watched, how many they still have left to watch and which episode is next. Use it, not general knowledge about the show, for requests like \"how far am I in Silo\", \"how many episodes of Silo are left\", \"how many episodes of Silo have I watched\", \"quanto falta para eu terminar Silo\", \"em que ponto eu estou de Silo\", \"quantos episódios de Silo eu já vi\"."
     )

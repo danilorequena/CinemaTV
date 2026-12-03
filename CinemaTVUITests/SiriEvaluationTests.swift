@@ -32,6 +32,12 @@ private enum TMDB {
     static let silo = "125988"
 }
 
+/// Expectativa de parâmetro AppEnum: compara o rawValue do caso escolhido.
+/// (`.equals`/`.contains` comparam o texto "Tipo.caso" e não casam.)
+private func enumCase(_ rawValue: String) -> PredicateExpectation {
+    .matches(#Predicate<AnyAppEnum> { $0.rawValue == rawValue })
+}
+
 /// Meta de precisão por fluxo. Abaixo disso o teste falha; o placar mostra
 /// em quais frases.
 private let precisionTarget = 0.8
@@ -153,7 +159,7 @@ struct SiriEvaluationTests {
             "Which Silo episode is next in CinemaTV?",
         ]) {
             Calls {
-                cinemaTV.intents["GetUpNextIntent"].expect(
+                cinemaTV.intents["GetNextEpisodeIntent"].expect(
                     show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.silo)
                 )
             }
@@ -196,7 +202,7 @@ struct SiriEvaluationTests {
             "How many hours of movies have I watched in CinemaTV?",
             "How many movies have I watched in CinemaTV?",
         ]) {
-            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .contains("movies")) }
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: enumCase("movies")) }
         }
     )))
     func lifetimeMovies() {
@@ -211,7 +217,7 @@ struct SiriEvaluationTests {
             "How much time have I spent watching TV shows in CinemaTV?",
             "How many episodes have I watched in CinemaTV?",
         ]) {
-            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .contains("tvShows")) }
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: enumCase("tvShows")) }
         }
     )))
     func lifetimeShows() {
@@ -258,6 +264,7 @@ struct SiriEvaluationTests {
         ]) {
             Calls(.disallowed) {
                 cinemaTV.intents["GetUpNextIntent"]
+                cinemaTV.intents["GetNextEpisodeIntent"]
                 cinemaTV.intents["GetShowProgressIntent"]
                 cinemaTV.intents["GetLifetimeStatsIntent"]
                 cinemaTV.intents["OpenLifetimeIntent"]
