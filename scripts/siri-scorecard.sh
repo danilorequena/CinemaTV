@@ -37,12 +37,16 @@ xcodebuild build-for-testing \
 # lá que a Siri procura séries e filmes primeiro.
 xcrun devicectl device install app --device "$UDID" \
     "$DERIVED/Build/Products/Debug-iphoneos/CinemaTV.app" >/dev/null
-xcrun devicectl device process launch --device "$UDID" com.danilorequena.CinemaTV >/dev/null
+if ! xcrun devicectl device process launch --device "$UDID" com.danilorequena.CinemaTV >/dev/null 2>&1; then
+    echo "Não consegui abrir o CinemaTV no iPhone. Ele está desbloqueado?" >&2
+    echo "Desbloqueie e deixe a tela ligada (Ajustes › Tela › Bloqueio Automático: Nunca, durante o placar)." >&2
+    exit 1
+fi
 sleep 5
 
 i=1
 while [ "$i" -le "$ROUNDS" ]; do
-    echo "Rodada $i/$ROUNDS…"
+    echo "Rodada ${i}/${ROUNDS}..."
     RESULT="$OUT/round-$i.xcresult"
     xcodebuild test-without-building \
         -project CinemaTV.xcodeproj -scheme CinemaTV \
