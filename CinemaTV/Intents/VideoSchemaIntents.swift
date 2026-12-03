@@ -280,7 +280,10 @@ struct PlayTrailerVideoIntent {
         guard let trailer = TrailerPicker.best(from: videos) else {
             return .result(dialog: "I couldn't find a trailer for \(title).")
         }
-        try await continueInForeground(alwaysConfirm: false)
+        // A fala vai no próprio continueInForeground: depois que o app vem
+        // para frente, o dialog do resultado não chega a ser dito (a Siri só
+        // respondia "Done.").
+        try await continueInForeground("Playing the trailer for \(title).", alwaysConfirm: false)
         router.presentTrailer(trailer, title: title)
         return .result(dialog: "Playing the trailer for \(title).")
     }

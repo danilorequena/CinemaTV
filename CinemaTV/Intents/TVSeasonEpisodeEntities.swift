@@ -271,6 +271,7 @@ struct TVCatalogLoader: Sendable {
     /// Série mais relevante para o texto (busca do TMDB). Versão leve, sem
     /// o detalhe: buscas da Siri precisam responder rápido.
     func searchShow(_ query: String) async -> TVShowEntity? {
+        if let followed = await LibraryTitleMatch.matches(for: query).shows.first { return followed }
         guard !query.isEmpty,
               let page: PagedResponse<MediaItem> = try? await client.fetch(.searchTVShows, query: query),
               let first = page.results.first else { return nil }

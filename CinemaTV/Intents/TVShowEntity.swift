@@ -126,6 +126,9 @@ struct TVShowQuery: IndexedEntityQuery, EntityStringQuery {
     }
 
     func entities(matching string: String) async throws -> [TVShowEntity] {
+        let library = await LibraryTitleMatch.matches(for: string)
+        if !library.shows.isEmpty { return library.shows }
+        if !library.movies.isEmpty { return [] }
         let page: PagedResponse<MediaItem> = try await client.fetch(.searchTVShows, query: string)
         // Poucos resultados de propósito: a Siri processa cada entity (e suas
         // imagens) dentro de um limite de tempo; com 10+ ela desistia.

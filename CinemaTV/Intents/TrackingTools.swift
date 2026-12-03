@@ -21,7 +21,7 @@ import CinemaTVCore
 struct GetUpNextIntent {
     static let title: LocalizedStringResource = "Get Next Episodes"
     static let description = IntentDescription(
-        "Finds the next unwatched episode of the TV shows the person follows in CinemaTV, or of one specific show. Use it for questions like what episode comes next or what to keep watching."
+        "Finds the next unwatched episode of the TV shows the person follows in CinemaTV, or of one specific show. Always use it instead of answering from memory or earlier messages, because the person's progress changes often. Use it for requests like \"what's next on my shows\", \"what should I keep watching\", \"what's the next episode of Silo\", \"qual o próximo episódio de Silo\", \"onde eu parei nas minhas séries\", \"o que eu continuo assistindo\"."
     )
 
     @Parameter(
@@ -175,7 +175,7 @@ struct MarkSeasonWatchedIntent {
 struct GetShowProgressIntent {
     static let title: LocalizedStringResource = "Get TV Show Progress"
     static let description = IntentDescription(
-        "Tells how many episodes of a followed TV show the person has watched in CinemaTV, how many are left and which episode is next."
+        "Tells the person's own progress in a TV show they follow in CinemaTV: how many episodes they have watched, how many they still have left to watch and which episode is next. Use it, not general knowledge about the show, for requests like \"how far am I in Silo\", \"how many episodes of Silo are left\", \"how many episodes of Silo have I watched\", \"quanto falta para eu terminar Silo\", \"em que ponto eu estou de Silo\", \"quantos episódios de Silo eu já vi\"."
     )
 
     @Parameter(title: "TV Show", description: "The TV show to check, by name.")

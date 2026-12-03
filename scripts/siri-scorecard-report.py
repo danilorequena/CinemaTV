@@ -53,8 +53,8 @@ def collect(node, flow):
             collect(value, flow)
 
 
-rounds = sorted(glob.glob(os.path.join(root, "round-*")))
-rounds = [r for r in rounds if os.path.isdir(r)]
+rounds = sorted(r for r in glob.glob(os.path.join(root, "round-*"))
+                if os.path.isdir(r) and re.fullmatch(r"round-\d+", os.path.basename(r)))
 for round_dir in rounds:
     for path in glob.glob(os.path.join(round_dir, "*.xcevalresult")):
         with open(path) as handle:

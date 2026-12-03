@@ -10258,6 +10258,46 @@
           }
         }
       }
+    },
+    "Finds the next unwatched episode of the TV shows the person follows in CinemaTV, or of one specific show. Always use it instead of answering from memory or earlier messages, because the person's progress changes often. Use it for requests like \"what's next on my shows\", \"what should I keep watching\", \"what's the next episode of Silo\", \"qual o próximo episódio de Silo\", \"onde eu parei nas minhas séries\", \"o que eu continuo assistindo\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra o próximo episódio não assistido das séries que a pessoa acompanha no CinemaTV, ou de uma série específica. Sempre use em vez de responder de memória ou com mensagens anteriores, porque o progresso muda com frequência. Use para pedidos como \"qual o próximo episódio de Silo\", \"onde eu parei nas minhas séries\", \"o que eu continuo assistindo\", \"what's next on my shows\"."
+          }
+        }
+      }
+    },
+    "Tells the person's own progress in a TV show they follow in CinemaTV: how many episodes they have watched, how many they still have left to watch and which episode is next. Use it, not general knowledge about the show, for requests like \"how far am I in Silo\", \"how many episodes of Silo are left\", \"how many episodes of Silo have I watched\", \"quanto falta para eu terminar Silo\", \"em que ponto eu estou de Silo\", \"quantos episódios de Silo eu já vi\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diz o progresso da própria pessoa numa série que ela acompanha no CinemaTV: quantos episódios já viu, quantos ainda faltam e qual é o próximo. Use isto, e não conhecimento geral sobre a série, para pedidos como \"quanto falta para eu terminar Silo\", \"em que ponto eu estou de Silo\", \"quantos episódios de Silo eu já vi\", \"how far am I in Silo\"."
+          }
+        }
+      }
+    },
+    "Tells how much time the person has spent watching movies and TV episodes tracked in CinemaTV: total hours, number of movies and episodes, and favorite genre. Use it for requests like \"how many hours of movies have I watched\", \"how many episodes have I watched\", \"show my watch time stats\", \"quantas horas de filme eu já vi\", \"quantos episódios eu já assisti\", \"quanto tempo eu passei vendo séries\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diz quanto tempo a pessoa passou assistindo filmes e episódios registrados no CinemaTV: total de horas, número de filmes e episódios e gênero favorito. Use para pedidos como \"quantas horas de filme eu já vi\", \"quantos episódios eu já assisti\", \"quanto tempo eu passei vendo séries\", \"how many hours of movies have I watched\"."
+          }
+        }
+      }
+    },
+    "Which part of the history to count. Movies only when the person asks about movies or films (filmes). TV shows only when they ask about TV shows, series or episodes (séries, episódios). Movies and TV shows together when they ask about everything or don't say." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qual parte do histórico contar. Só filmes quando a pessoa pergunta sobre filmes. Só séries quando pergunta sobre séries ou episódios. Filmes e séries juntos quando pergunta sobre tudo ou não especifica."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

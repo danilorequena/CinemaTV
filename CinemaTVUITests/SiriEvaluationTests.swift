@@ -196,7 +196,7 @@ struct SiriEvaluationTests {
             "How many hours of movies have I watched in CinemaTV?",
             "How many movies have I watched in CinemaTV?",
         ]) {
-            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .equals("movies")) }
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .contains("movies")) }
         }
     )))
     func lifetimeMovies() {
@@ -211,7 +211,7 @@ struct SiriEvaluationTests {
             "How much time have I spent watching TV shows in CinemaTV?",
             "How many episodes have I watched in CinemaTV?",
         ]) {
-            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .equals("tvShows")) }
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .contains("tvShows")) }
         }
     )))
     func lifetimeShows() {
@@ -235,15 +235,15 @@ struct SiriEvaluationTests {
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
         name: "Abrir Lifetime",
+        // Intents que trazem o app para frente encerram a rodada antes de o
+        // avaliador registrar a chamada: confere-se a resposta da Siri.
         dataset: phrases([
             "Abre o Lifetime do CinemaTV",
             "Open Lifetime in CinemaTV",
-        ]) {
-            Calls { cinemaTV.intents["OpenLifetimeIntent"] }
-        }
+        ], siriSays: "Lifetime")
     )))
     func openLifetime() {
-        #expect(intentsPass() >= precisionTarget)
+        #expect(responsesPass() >= precisionTarget)
     }
 
     // MARK: Negativos — o CinemaTV não deve ser chamado

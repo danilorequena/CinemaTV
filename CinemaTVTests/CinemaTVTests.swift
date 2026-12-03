@@ -521,3 +521,24 @@ struct WhereToWatchSummaryTests {
         #expect(summary.watchPageURL == nil)
     }
 }
+
+@Suite("Library title matching")
+struct LibraryTitleMatchTests {
+    @Test(
+        "Normalizes case, accents and punctuation",
+        arguments: [
+            ("Dune: Part Two", "dune part two"),
+            ("  Silo ", "silo"),
+            ("Ruptura", "ruptura"),
+            ("Amélie", "amelie"),
+            ("Spider-Man: No Way Home", "spider man no way home"),
+        ]
+    )
+    func normalizes(input: String, expected: String) {
+        #expect(LibraryTitleMatch.normalized(input) == expected)
+    }
+
+    @Test func emptyTextHasNoKey() {
+        #expect(LibraryTitleMatch.normalized("  :  ").isEmpty)
+    }
+}

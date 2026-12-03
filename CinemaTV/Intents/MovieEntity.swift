@@ -145,6 +145,11 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
     }
 
     func entities(matching string: String) async throws -> [MovieEntity] {
+        let library = await LibraryTitleMatch.matches(for: string)
+        if !library.movies.isEmpty { return library.movies }
+        // O nome é de uma série que a pessoa acompanha: não oferecer filmes
+        // homônimos (a Siri consulta filmes e séries juntos).
+        if !library.shows.isEmpty { return [] }
         let page: PagedResponse<MediaItem> = try await client.fetch(.searchMovies, query: string)
         // Poucos resultados de propósito: a Siri processa cada entity (e suas
         // imagens) dentro de um limite de tempo; com 10+ ela desistia.

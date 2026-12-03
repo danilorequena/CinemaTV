@@ -37,14 +37,14 @@ enum LifetimeScopeValue: String, AppEnum {
 struct GetLifetimeStatsIntent {
     static let title: LocalizedStringResource = "Get Watch Time Stats"
     static let description = IntentDescription(
-        "Tells how much time the person has spent watching movies and TV episodes tracked in CinemaTV: total hours, number of movies and episodes, and favorite genre. Use it for questions like how many hours of movies have I watched."
+        "Tells how much time the person has spent watching movies and TV episodes tracked in CinemaTV: total hours, number of movies and episodes, and favorite genre. Use it for requests like \"how many hours of movies have I watched\", \"how many episodes have I watched\", \"show my watch time stats\", \"quantas horas de filme eu já vi\", \"quantos episódios eu já assisti\", \"quanto tempo eu passei vendo séries\"."
     )
     // Histórico de visualização é dado pessoal.
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(
         title: "Scope",
-        description: "Which part of the history to count: movies and TV shows together (default), movies only, or TV shows only.",
+        description: "Which part of the history to count. Movies only when the person asks about movies or films (filmes). TV shows only when they ask about TV shows, series or episodes (séries, episódios). Movies and TV shows together when they ask about everything or don't say.",
         default: .all
     )
     var scope: LifetimeScopeValue

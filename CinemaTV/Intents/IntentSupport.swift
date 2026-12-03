@@ -15,3 +15,33 @@ enum IntentSupport {
         TMDBClient(configuration: (try? .fromBundle(.main)) ?? TMDBConfiguration(apiKey: ""))
     }
 }
+
+/// Biblioteca primeiro: quando o texto da Siri é exatamente o nome de um
+/// título que a pessoa tem (watchlist, vistos, séries acompanhadas), só ele
+/// entra na resposta. Sem isso a Siri perguntava "qual Silo?" entre a série
+/// acompanhada e filmes homônimos que a pessoa nunca adicionou.
+enum LibraryTitleMatch {
+    struct Matches: Sendable {
+        let movies: [MovieEntity]
+        let shows: [TVShowEntity]
+    }
+
+    static func matches(for text: String) async -> Matches {
+        let key = normalized(text)
+        guard !key.isEmpty else { return Matches(movies: [], shows: []) }
+        let movies = await MainActor.run { (try? MovieQuery().libraryEntities()) ?? [] }
+        let shows = (try? await TVShowQuery().suggestedEntities()) ?? []
+        return Matches(
+            movies: movies.filter { normalized($0.title) == key },
+            shows: shows.filter { normalized($0.title) == key }
+        )
+    }
+
+    /// Minúsculas, sem acento e sem pontuação: "Dune: Part Two" == "dune part two".
+    static func normalized(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+    }
+}
