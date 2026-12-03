@@ -41,9 +41,18 @@ trailer abre o app (card não reproduz vídeo).
    passa a ser a série acompanhada, não um dos filmes homônimos.
 6. **Descrição de tool decide a escolha.** "Quantas horas de filme" abria a
    tela Lifetime até a descrição de *Open Lifetime* dizer quando **não** usá-la.
-7. **Adicionar qualquer tool tira os App Shortcuts da Siri** (continuam no
+7. **Parâmetro opcional é ignorado.** Com `show` opcional, "próximo episódio
+   de Silo" chamava o tool sem a série. Dividir em dois tools (todas as séries
+   / uma série com parâmetro obrigatório) levou o fluxo a 100% no placar.
+8. **Biblioteca primeiro na busca por texto.** Se o texto é exatamente o nome
+   de um título da pessoa, só ele volta; filmes homônimos não competem com a
+   série acompanhada ("qual Silo?" sumiu: onde assistir 47% → 93%).
+9. **Descrições com exemplos nos dois idiomas e "use em vez de responder de
+   memória".** Em pt-BR a Siri respondia próximo episódio e progresso com o
+   contexto da conversa; com os exemplos, pt-BR foi de 22% para 100%.
+10. **Adicionar qualquer tool tira os App Shortcuts da Siri** (continuam no
    Spotlight e no Botão de Ação).
-8. **Tool e schema são exclusivos.** `.tool` num intent de schema suportado
+11. **Tool e schema são exclusivos.** `.tool` num intent de schema suportado
    pela Siri é erro de build.
 
 ## Como medir
@@ -57,6 +66,18 @@ fluxo e idioma e, para cada falha, o que a Siri fez. A Siri beta varia entre
 rodadas: compare médias, não uma rodada.
 
 Os cenários são só de leitura (rodam na biblioteca real do aparelho).
+
+### Histórico do placar (3 rodadas, 43 frases)
+
+| Versão | Geral | Destaques |
+|---|---|---|
+| Base | 53% | pt-BR respondia de memória; "qual Silo?"; escopo do Lifetime mal medido |
+| Ajuste 1 | 64% | biblioteca primeiro, descrições bilíngues |
+| Ajuste 2 | 87% | próximo episódio dividido em dois tools, título do progresso |
+
+Limites conhecidos (27.3 beta): "how many episodes of Silo are left" vai para
+a web (frase ambígua entre a série e a pessoa); o trailer abre o app e a Siri
+às vezes só diz "Done."; "The turn did not run" aparece aleatoriamente.
 
 ## Rascunhos de Feedback para a Apple
 
