@@ -252,40 +252,42 @@ struct VideoPlaybackQuery {
 struct PlayTrailerVideoIntent {
     var content: TrailerContentValue
 
-    // Busca o trailer em background; só traz o app para frente se houver
-    // algo para tocar — senão responde inline.
+    // Responde dentro da Siri com um card do trailer; o vídeo só abre no
+    // player do app se a pessoa tocar em ▶︎. (Abrindo o app direto, a Siri
+    // muitas vezes só dizia "Done." e a resposta se perdia.)
     static var supportedModes: IntentModes { .foreground(.dynamic) }
 
-    @Dependency
-    private var router: AppRouter
-
-    @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
         let client = IntentSupport.makeTMDBClient()
         let title: String
+        let kind: WhereToWatchKind
+        let id: Int
         let videos: VideosResponse?
         switch content {
         case .movie(let movie):
-            title = movie.title
+            (title, kind, id) = (movie.title, .movie, movie.id)
             videos = try? await client.fetch(.movieVideos(id: movie.id))
         case .tvShow(let show):
-            title = show.title
+            (title, kind, id) = (show.title, .tvShow, show.id)
             videos = try? await client.fetch(.tvShowVideos(id: show.id))
         case .tvSeason(let season):
             // O app não consulta vídeos por temporada: usa os da série.
-            title = "\(season.tvShow.title) · \(season.title)"
+            (title, kind, id) = ("\(season.tvShow.title) · \(season.title)", .tvShow, season.showID)
             videos = try? await client.fetch(.tvShowVideos(id: season.showID))
         }
 
-        guard let trailer = TrailerPicker.best(from: videos) else {
-            return .result(dialog: "I couldn't find a trailer for \(title).")
+        let trailer = TrailerPicker.best(from: videos)
+        let snippet = TrailerSnippetIntent(
+            kind: kind,
+            id: id,
+            title: title,
+            videoKey: trailer?.key,
+            videoName: trailer?.name
+        )
+        guard trailer != nil else {
+            return .result(dialog: "I couldn't find a trailer for \(title).", snippetIntent: snippet)
         }
-        // A fala vai no próprio continueInForeground: depois que o app vem
-        // para frente, o dialog do resultado não chega a ser dito (a Siri só
-        // respondia "Done.").
-        try await continueInForeground("Playing the trailer for \(title).", alwaysConfirm: false)
-        router.presentTrailer(trailer, title: title)
-        return .result(dialog: "Playing the trailer for \(title).")
+        return .result(dialog: "Here's the trailer for \(title).", snippetIntent: snippet)
     }
 }
 
