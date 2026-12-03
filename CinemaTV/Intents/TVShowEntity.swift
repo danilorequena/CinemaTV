@@ -72,7 +72,7 @@ struct TVShowEntity: IndexedEntity {
     }
 
     /// Versão completa: detalhe + créditos + vídeos.
-    init(details: TVShowDetails, credits: CreditsResponse?, videos: VideosResponse?) {
+    init(details: TVShowDetails, credits: CreditsResponse? = nil, videos: VideosResponse? = nil) {
         self.init(item: details.mediaItem)
         self.images = VideoImageEntity.artwork(posterPath: details.posterPath, backdropPath: details.backdropPath)
         self.genres = details.genres?.map(\.name) ?? []
@@ -107,18 +107,22 @@ struct TVShowQuery: IndexedEntityQuery, EntityStringQuery {
 
     private var client: TMDBClient { IntentSupport.makeTMDBClient() }
 
+    /// Resolução rápida (ver MovieQuery): séries acompanhadas saem do banco
+    /// local; as demais buscam só o detalhe do TMDB.
     func entities(for identifiers: [Int]) async throws -> [TVShowEntity] {
-        try await withThrowingTaskGroup(of: TVShowEntity.self) { group in
-            for id in identifiers {
+        let local = (try? await suggestedEntities()) ?? []
+        let localByID = Dictionary(local.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let missing = identifiers.filter { localByID[$0] == nil }
+        let remote = await withTaskGroup(of: TVShowEntity?.self) { group in
+            for id in missing {
                 group.addTask { [client] in
-                    async let credits: CreditsResponse? = try? client.fetch(.tvShowCredits(id: id))
-                    async let videos: VideosResponse? = try? client.fetch(.tvShowVideos(id: id))
-                    let details: TVShowDetails = try await client.fetch(.tvShowDetail(id: id))
-                    return await TVShowEntity(details: details, credits: credits, videos: videos)
+                    guard let details: TVShowDetails = try? await client.fetch(.tvShowDetail(id: id)) else { return nil }
+                    return TVShowEntity(details: details)
                 }
             }
-            return try await group.reduce(into: []) { $0.append($1) }
+            return await group.reduce(into: [Int: TVShowEntity]()) { if let show = $1 { $0[show.id] = show } }
         }
+        return identifiers.compactMap { localByID[$0] ?? remote[$0] }
     }
 
     func entities(matching string: String) async throws -> [TVShowEntity] {

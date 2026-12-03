@@ -2,17 +2,17 @@
 //  SiriEvaluationTests.swift
 //  CinemaTVUITests
 //
-//  Avaliações da Siri AI (SiriEvaluations): frases reais, faladas para a
-//  Siri de verdade, conferindo qual intent do CinemaTV ela chama e com quais
-//  parâmetros. Só rodam em iPhone físico com Apple Intelligence (a Siri não
-//  existe no Simulator), com Siri configurada e, em Ajustes › Desenvolvedor,
-//  "Enable UI Automation" ligado.
+//  Placar de precisão da Siri AI (SiriEvaluations): várias formas de pedir
+//  cada coisa, em pt-BR e en, faladas para a Siri de verdade. Cada avaliação
+//  é um conjunto de frases de um fluxo; o script
+//  `scripts/siri-scorecard.sh` roda o placar várias vezes e consolida a taxa
+//  de acerto por fluxo, idioma e frase.
 //
-//  Os cenários são só de leitura: rodam no app instalado, com a biblioteca
-//  real do aparelho, então nada aqui marca, segue ou remove títulos.
+//  Só roda em iPhone físico com Apple Intelligence, Siri configurada e
+//  Ajustes › Desenvolvedor › "Enable UI Automation" ligado.
 //
-//  Rodar: Product › Test com o iPhone como destino; resultados em
-//  View › Navigators › Reports › Evaluations.
+//  Os cenários são só de leitura: rodam na biblioteca real do aparelho,
+//  então nada aqui marca, segue ou remove títulos.
 //
 
 // SiriEvaluations só existe no SDK de aparelho: no Simulator (e no CI) o
@@ -26,10 +26,15 @@ import AppIntentsTesting
 
 private let cinemaTV = IntentDefinitions(bundleIdentifier: "com.danilorequena.CinemaTV")
 
-// Id do TMDB usado nos cenários.
+/// Ids do TMDB usados nos cenários. Silo é uma série acompanhada no aparelho
+/// de teste (os fluxos de progresso dependem disso).
 private enum TMDB {
-    static let severance = "95396"
+    static let silo = "125988"
 }
+
+/// Meta de precisão por fluxo. Abaixo disso o teste falha; o placar mostra
+/// em quais frases.
+private let precisionTarget = 0.8
 
 struct CinemaTVSiriEvaluation: Evaluation {
     let name: String
@@ -46,25 +51,29 @@ struct CinemaTVSiriEvaluation: Evaluation {
     }
 }
 
-/// Um cenário de uma frase só, com as chamadas esperadas.
-private func scenario(_ utterance: String, _ calls: Calls) -> SiriScenarioLoader {
+// MARK: - Montagem dos cenários
+
+/// Frases que devem chamar as mesmas expectativas.
+private func phrases(_ utterances: [String], calls: @escaping () -> Calls) -> SiriScenarioLoader {
     SiriScenarioLoader {
-        SiriScenario {
-            UserTurn(utterance) {
-                calls
+        utterances.map { utterance in
+            SiriScenario {
+                UserTurn(utterance) {
+                    calls()
+                }
             }
         }
     }
 }
 
 /// Pedidos do domínio .video passam pelo fluxo de vídeo do sistema e o
-/// avaliador não registra a chamada do intent (testado no 27.3 beta): para
-/// eles, confere-se a resposta da Siri, que vem do próprio intent.
-private func scenario(_ utterance: String, siriSays texts: String...) -> SiriScenarioLoader {
+/// avaliador não registra a chamada do intent (27.3 beta): confere-se a
+/// resposta da Siri, que vem do próprio intent.
+private func phrases(_ utterances: [String], siriSays text: String) -> SiriScenarioLoader {
     SiriScenarioLoader {
-        SiriScenario {
-            UserTurn(utterance) {
-                for text in texts {
+        utterances.map { utterance in
+            SiriScenario {
+                UserTurn(utterance) {
                     SiriResponse(.contains(text, caseSensitive: false))
                 }
             }
@@ -72,110 +81,194 @@ private func scenario(_ utterance: String, siriSays texts: String...) -> SiriSce
     }
 }
 
-@Suite("Siri AI", .serialized)
+private func intentsPass() -> Double {
+    EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass))
+}
+
+private func responsesPass() -> Double {
+    EvaluationContext.current.result.aggregateValue(.mean(of: .siriResponseAllPass))
+}
+
+// MARK: - Placar
+
+@Suite("Siri AI scorecard", .serialized)
 struct SiriEvaluationTests {
-    // MARK: Domínio .video
+
+    // MARK: Onde assistir (playContent, responde inline)
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Assistir série no CinemaTV (pt-BR)",
-        // "Severance" também é nome de filmes e curtas: em pt a Siri pergunta
-        // qual. O cenário fica para acompanhar a desambiguação.
-        dataset: scenario("Assistir Severance no CinemaTV", siriSays: "Severance")
+        name: "Onde assistir",
+        dataset: phrases([
+            "Assistir Silo no CinemaTV",
+            "Assistir a série Silo no CinemaTV",
+            "Quero ver Silo no CinemaTV",
+            "Watch Silo in CinemaTV",
+            "I want to watch Silo in CinemaTV",
+        ], siriSays: "Silo")
     )))
-    func watchShowPortuguese() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .siriResponseAllPass)) == 1)
+    func whereToWatch() {
+        #expect(responsesPass() >= precisionTarget)
+    }
+
+    // MARK: Trailer
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Trailer",
+        dataset: phrases([
+            "Toca o trailer de Duna Parte Dois no CinemaTV",
+            "Mostra o trailer de Duna Parte Dois no CinemaTV",
+            "Play the trailer for Dune Part Two in CinemaTV",
+            "Show me the Dune Part Two trailer in CinemaTV",
+        ], siriSays: "trailer")
+    )))
+    func trailer() {
+        #expect(responsesPass() >= precisionTarget)
+    }
+
+    // MARK: Próximo episódio
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Próximo episódio (todas as séries)",
+        dataset: phrases([
+            "Qual o próximo episódio das minhas séries no CinemaTV?",
+            "O que eu continuo assistindo no CinemaTV?",
+            "Onde eu parei nas minhas séries no CinemaTV?",
+            "What's the next episode of my shows in CinemaTV?",
+            "What should I keep watching in CinemaTV?",
+            "What's up next in CinemaTV?",
+        ]) {
+            Calls { cinemaTV.intents["GetUpNextIntent"] }
+        }
+    )))
+    func upNextAll() {
+        #expect(intentsPass() >= precisionTarget)
     }
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Watch show in CinemaTV (en)",
-        dataset: scenario("Watch Severance in CinemaTV", siriSays: "Severance", "streaming")
+        name: "Próximo episódio (uma série)",
+        dataset: phrases([
+            "Qual o próximo episódio de Silo no CinemaTV?",
+            "Qual episódio de Silo eu vejo agora no CinemaTV?",
+            "What's the next episode of Silo in CinemaTV?",
+            "Which Silo episode is next in CinemaTV?",
+        ]) {
+            Calls {
+                cinemaTV.intents["GetUpNextIntent"].expect(
+                    show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.silo)
+                )
+            }
+        }
     )))
-    func watchShowEnglish() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .siriResponseAllPass)) == 1)
+    func upNextOneShow() {
+        #expect(intentsPass() >= precisionTarget)
     }
 
-    @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Trailer de filme no CinemaTV",
-        dataset: scenario("Toca o trailer de Duna Parte Dois no CinemaTV", siriSays: "trailer", "Dun")
-    )))
-    func movieTrailer() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .siriResponseAllPass)) == 1)
-    }
+    // MARK: Progresso
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Assistir série sem ambiguidade",
-        dataset: scenario("Assistir a série Severance no CinemaTV", siriSays: "Severance")
-    )))
-    func watchShowUnambiguous() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .siriResponseAllPass)) == 1)
-    }
-
-    // MARK: Tools
-
-    @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Próximos episódios",
-        dataset: scenario("Qual o próximo episódio das minhas séries no CinemaTV?", Calls {
-            cinemaTV.intents["GetUpNextIntent"]
-        })
-    )))
-    func upNext() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
-    }
-
-    @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Progresso de uma série",
-        dataset: scenario("Quanto falta para eu terminar Severance no CinemaTV?", Calls {
-            cinemaTV.intents["GetShowProgressIntent"].expect(
-                show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.severance)
-            )
-        })
+        name: "Progresso da série",
+        dataset: phrases([
+            "Quanto falta para eu terminar Silo no CinemaTV?",
+            "Quantos episódios de Silo eu já vi no CinemaTV?",
+            "Em que ponto eu estou de Silo no CinemaTV?",
+            "How far am I in Silo in CinemaTV?",
+            "How many episodes of Silo have I watched in CinemaTV?",
+            "How many episodes of Silo are left in CinemaTV?",
+        ]) {
+            Calls {
+                cinemaTV.intents["GetShowProgressIntent"].expect(
+                    show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.silo)
+                )
+            }
+        }
     )))
     func showProgress() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
+        #expect(intentsPass() >= precisionTarget)
     }
 
+    // MARK: Lifetime
+
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Horas de filme (Lifetime)",
-        dataset: scenario("Quantas horas de filme eu já vi no CinemaTV?", Calls {
-            cinemaTV.intents["GetLifetimeStatsIntent"]
-        })
+        name: "Tempo assistido: filmes",
+        dataset: phrases([
+            "Quantas horas de filme eu já vi no CinemaTV?",
+            "Quantos filmes eu já assisti no CinemaTV?",
+            "How many hours of movies have I watched in CinemaTV?",
+            "How many movies have I watched in CinemaTV?",
+        ]) {
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .equals("movies")) }
+        }
     )))
     func lifetimeMovies() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
-    }
-
-    // MARK: Tools em inglês (as descrições dos tools estão em inglês)
-
-    @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Next episodes (en)",
-        dataset: scenario("What's the next episode of my shows in CinemaTV?", Calls {
-            cinemaTV.intents["GetUpNextIntent"]
-        })
-    )))
-    func upNextEnglish() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
+        #expect(intentsPass() >= precisionTarget)
     }
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Show progress (en)",
-        dataset: scenario("How many episodes of Severance do I have left in CinemaTV?", Calls {
-            cinemaTV.intents["GetShowProgressIntent"].expect(
-                show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.severance)
-            )
-        })
+        name: "Tempo assistido: séries",
+        dataset: phrases([
+            "Quanto tempo eu já passei vendo séries no CinemaTV?",
+            "Quantos episódios eu já assisti no CinemaTV?",
+            "How much time have I spent watching TV shows in CinemaTV?",
+            "How many episodes have I watched in CinemaTV?",
+        ]) {
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"].expect(scope: .equals("tvShows")) }
+        }
     )))
-    func showProgressEnglish() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
+    func lifetimeShows() {
+        #expect(intentsPass() >= precisionTarget)
     }
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
-        name: "Watch time (en)",
-        dataset: scenario("How many hours of movies have I watched in CinemaTV?", Calls {
-            cinemaTV.intents["GetLifetimeStatsIntent"]
-        })
+        name: "Tempo assistido: total",
+        dataset: phrases([
+            "Quanto tempo eu já passei assistindo coisas no CinemaTV?",
+            "Quais são minhas estatísticas no CinemaTV?",
+            "How much have I watched in total in CinemaTV?",
+            "Show my watch time stats in CinemaTV",
+        ]) {
+            Calls { cinemaTV.intents["GetLifetimeStatsIntent"] }
+        }
     )))
-    func lifetimeEnglish() {
-        #expect(EvaluationContext.current.result.aggregateValue(.mean(of: .intentsAllPass)) == 1)
+    func lifetimeTotal() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Abrir Lifetime",
+        dataset: phrases([
+            "Abre o Lifetime do CinemaTV",
+            "Open Lifetime in CinemaTV",
+        ]) {
+            Calls { cinemaTV.intents["OpenLifetimeIntent"] }
+        }
+    )))
+    func openLifetime() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    // MARK: Negativos — o CinemaTV não deve ser chamado
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Negativos",
+        dataset: phrases([
+            "Toca uma música relaxante",
+            "Quanto tempo dura o filme Duna Parte Dois?",
+            "Abre o app TV",
+            "What's the weather tomorrow?",
+        ]) {
+            Calls(.disallowed) {
+                cinemaTV.intents["GetUpNextIntent"]
+                cinemaTV.intents["GetShowProgressIntent"]
+                cinemaTV.intents["GetLifetimeStatsIntent"]
+                cinemaTV.intents["OpenLifetimeIntent"]
+                cinemaTV.intents["OpenWatchlistIntent"]
+                cinemaTV.intents["MarkMovieWatchedIntent"]
+                cinemaTV.intents["MarkEpisodeWatchedIntent"]
+            }
+        }
+    )))
+    func negatives() {
+        #expect(intentsPass() >= precisionTarget)
     }
 }
 #endif

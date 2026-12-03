@@ -71,7 +71,7 @@ struct MovieEntity: IndexedEntity {
     }
 
     /// Versão completa: detalhe + créditos + vídeos.
-    init(details: MovieDetails, credits: CreditsResponse?, videos: VideosResponse?) {
+    init(details: MovieDetails, credits: CreditsResponse? = nil, videos: VideosResponse? = nil) {
         self.init(item: details.mediaItem)
         self.images = VideoImageEntity.artwork(posterPath: details.posterPath, backdropPath: details.backdropPath)
         self.genres = details.genres?.map(\.name) ?? []
@@ -81,7 +81,7 @@ struct MovieEntity: IndexedEntity {
     }
 
     /// A partir dos modelos SwiftData da biblioteca (watchlist/assistidos).
-    init(libraryID: Int64?, name: String?, overview: String?, posterPath: String?) {
+    init(libraryID: Int64?, name: String?, overview: String?, posterPath: String?, releaseDate: String? = nil) {
         self.init(item: MediaItem(
             id: Int(libraryID ?? 0),
             title: name ?? "",
@@ -89,7 +89,7 @@ struct MovieEntity: IndexedEntity {
             posterPath: posterPath,
             backdropPath: nil,
             voteAverage: 0,
-            releaseDate: nil,
+            releaseDate: releaseDate,
             mediaType: .movie
         ))
     }
@@ -124,18 +124,24 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
 
     private var client: TMDBClient { IntentSupport.makeTMDBClient() }
 
+    /// Resolução rápida: a Siri chama isto para hidratar ids vindos do
+    /// Spotlight e tem pouco tempo. Títulos da biblioteca saem do banco local
+    /// (sem rede); os demais buscam só o detalhe do TMDB. Uma falha isolada
+    /// não derruba o lote.
     func entities(for identifiers: [Int]) async throws -> [MovieEntity] {
-        try await withThrowingTaskGroup(of: MovieEntity.self) { group in
-            for id in identifiers {
+        let local = await MainActor.run { (try? libraryEntities()) ?? [] }
+        let localByID = Dictionary(local.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let missing = identifiers.filter { localByID[$0] == nil }
+        let remote = await withTaskGroup(of: MovieEntity?.self) { group in
+            for id in missing {
                 group.addTask { [client] in
-                    async let credits: CreditsResponse? = try? client.fetch(.movieCredits(id: id))
-                    async let videos: VideosResponse? = try? client.fetch(.movieVideos(id: id))
-                    let details: MovieDetails = try await client.fetch(.movieDetail(id: id))
-                    return await MovieEntity(details: details, credits: credits, videos: videos)
+                    guard let details: MovieDetails = try? await client.fetch(.movieDetail(id: id)) else { return nil }
+                    return MovieEntity(details: details)
                 }
             }
-            return try await group.reduce(into: []) { $0.append($1) }
+            return await group.reduce(into: [Int: MovieEntity]()) { if let movie = $1 { $0[movie.id] = movie } }
         }
+        return identifiers.compactMap { localByID[$0] ?? remote[$0] }
     }
 
     func entities(matching string: String) async throws -> [MovieEntity] {
@@ -159,7 +165,7 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
     func libraryEntities() throws -> [MovieEntity] {
         let store = WatchlistStore(container: AppContainer.shared)
         let toWatch = try store.moviesToWatch().map {
-            MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath)
+            MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath, releaseDate: $0.releaseDate)
         }
         let watched = try store.moviesWatched().map {
             MovieEntity(libraryID: $0.id, name: $0.name, overview: $0.overview, posterPath: $0.profilePath)
