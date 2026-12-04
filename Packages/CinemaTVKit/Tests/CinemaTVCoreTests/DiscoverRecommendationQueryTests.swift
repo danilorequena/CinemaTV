@@ -16,6 +16,22 @@ import Testing
         #expect(DiscoverRecommendationGenre.id(for: name, kind: kind) == expected)
     }
 
+    @Test func horrorSeriesExcludesCrimeProcedurals() throws {
+        let tv = try #require(DiscoverRecommendationGenre.filter(for: "série de terror", kind: .tv))
+        #expect(tv.include == [9648, 10765])
+        #expect(tv.exclude == [80])
+        let movie = try #require(DiscoverRecommendationGenre.filter(for: "terror", kind: .movie))
+        #expect(movie.include == [27])
+        #expect(movie.exclude.isEmpty)
+
+        let parameters = DiscoverRecommendationQuery(
+            kind: .tv, region: "BR", providerIDs: [8], includeGenres: tv.include, excludeGenres: tv.exclude,
+            maxRuntimeMinutes: nil, releasedAfterYear: nil, today: "2026-12-04"
+        ).parameters
+        #expect(parameters["with_genres"] == "9648,10765")
+        #expect(parameters["without_genres"] == "80")
+    }
+
     @Test func unknownOrEmptyGenreIsIgnored() {
         #expect(DiscoverRecommendationGenre.id(for: "qualquer coisa", kind: .movie) == nil)
         #expect(DiscoverRecommendationGenre.id(for: "", kind: .movie) == nil)
@@ -24,7 +40,7 @@ import Testing
 
     @Test func buildsMovieParametersWithEveryFilter() {
         let query = DiscoverRecommendationQuery(
-            kind: .movie, region: "BR", providerIDs: [8, 337], genreID: 35,
+            kind: .movie, region: "BR", providerIDs: [8, 337], includeGenres: [35],
             maxRuntimeMinutes: 100, releasedAfterYear: 2020, today: "2026-12-04"
         )
         let parameters = query.parameters
@@ -40,11 +56,12 @@ import Testing
 
     @Test func anyServiceAndNoOptionalFiltersOmitThoseParameters() {
         let parameters = DiscoverRecommendationQuery(
-            kind: .tv, region: "US", providerIDs: [], genreID: nil,
+            kind: .tv, region: "US", providerIDs: [],
             maxRuntimeMinutes: nil, releasedAfterYear: nil, today: "2026-12-04"
         ).parameters
         #expect(parameters["with_watch_providers"] == nil)
         #expect(parameters["with_genres"] == nil)
+        #expect(parameters["without_genres"] == nil)
         #expect(parameters["with_runtime.lte"] == nil)
         #expect(parameters["first_air_date.lte"] == "2026-12-04")
         #expect(parameters["first_air_date.gte"] == nil)

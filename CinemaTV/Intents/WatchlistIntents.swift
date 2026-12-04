@@ -42,7 +42,7 @@ struct AddMovieToWatchlistIntent: AppIntent {
 struct MarkMovieWatchedIntent: AppIntent {
     static let title: LocalizedStringResource = "Mark Movie as Watched"
     static let description = IntentDescription(
-        "Marks a movie as watched in CinemaTV, moving it out of the watchlist and into the watched history. Unreleased movies can't be marked."
+        "Marks a movie as watched in CinemaTV, adding it to the person's watched history. Unreleased movies can't be marked. Examples: \"mark Oppenheimer as watched\", \"I watched Oppenheimer\", \"marca Oppenheimer como visto\", \"já assisti Oppenheimer\"."
     )
 
     @Parameter(title: "Movie", description: "The movie that was watched, by title.")

@@ -29,6 +29,8 @@ public struct MediaItem: Identifiable, Hashable, Sendable {
     /// IDs de gênero do TMDB (genre_ids das listas); nil quando o payload
     /// não traz (detalhes usam `genres` expandido).
     public let genreIds: [Int]?
+    /// Popularidade do TMDB (buscas e listas). nil em payloads que não trazem.
+    public let popularity: Double?
 
     public init(
         id: Int,
@@ -40,7 +42,8 @@ public struct MediaItem: Identifiable, Hashable, Sendable {
         releaseDate: String?,
         mediaType: MediaType,
         character: String? = nil,
-        genreIds: [Int]? = nil
+        genreIds: [Int]? = nil,
+        popularity: Double? = nil
     ) {
         self.id = id
         self.title = title
@@ -52,6 +55,7 @@ public struct MediaItem: Identifiable, Hashable, Sendable {
         self.mediaType = mediaType
         self.character = character
         self.genreIds = genreIds
+        self.popularity = popularity
     }
 
     public var releaseYear: String? {
@@ -72,6 +76,7 @@ extension MediaItem: Decodable {
         case mediaType
         case character
         case genreIds
+        case popularity
     }
 
     public init(from decoder: Decoder) throws {
@@ -103,5 +108,16 @@ extension MediaItem: Decodable {
 
         character = try container.decodeIfPresent(String.self, forKey: .character)
         genreIds = try container.decodeIfPresent([Int].self, forKey: .genreIds)
+        popularity = try container.decodeIfPresent(Double.self, forKey: .popularity)
+    }
+}
+
+extension MediaItem {
+    /// Tira da busca títulos muito menos populares que o mais popular — os
+    /// homônimos obscuros (curtas, documentários) que faziam a Siri perguntar
+    /// "qual Interestelar?". Mantém a ordem de relevância do TMDB.
+    public static func droppingObscure(_ items: [MediaItem], ratio: Double = 0.15) -> [MediaItem] {
+        guard let top = items.compactMap(\.popularity).max(), top > 0 else { return items }
+        return items.filter { ($0.popularity ?? 0) >= top * ratio }
     }
 }

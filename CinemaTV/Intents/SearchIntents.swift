@@ -26,24 +26,37 @@ struct ShowSearchResultsIntent {
 
     var criteria: StringSearchCriteria
 
-    func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
+    // Devolve também os títulos encontrados: a Siri usa esta busca para achar
+    // o título antes de agir ("Mark Oppenheimer as watched") e, só com o
+    // card, ficava esperando a pessoa tocar.
+    func perform() async throws -> some IntentResult & ReturnsValue<[VisualMediaResult]> & ProvidesDialog & ShowsSnippetIntent {
         // Rodando do tile de Atalhos o critério chega vazio sem prompt — pede.
         var term = criteria.term.trimmingCharacters(in: .whitespacesAndNewlines)
         if term.isEmpty {
             term = try await $criteria.requestValue("What do you want to search for?").term
         }
-        let client = IntentSupport.makeTMDBClient()
-        // Multi-search cobre filmes e séries; o mapeamento do union filtra
-        // pessoas e preserva a ordem de relevância do TMDB.
-        let page: PagedResponse<MediaItem> = try await client.fetch(.multiSearch, query: term)
-        let results = Array(VisualMediaResult.results(from: page.results).prefix(3))
+        let results = try await Self.results(for: term)
         let dialog: IntentDialog = results.isEmpty
             ? "I couldn't find anything for \(term)."
             : "Here's what I found for \(term)."
         return .result(
+            value: results,
             dialog: dialog,
             snippetIntent: SearchResultsSnippetIntent(query: term)
         )
+    }
+
+    /// Biblioteca primeiro (título exato que a pessoa tem), depois a busca
+    /// do TMDB sem homônimos obscuros. Até 3 resultados.
+    static func results(for term: String) async throws -> [VisualMediaResult] {
+        let library = await LibraryTitleMatch.matches(for: term)
+        let owned = library.shows.map(VisualMediaResult.tvShow) + library.movies.map(VisualMediaResult.movie)
+        if !owned.isEmpty { return Array(owned.prefix(3)) }
+        let client = IntentSupport.makeTMDBClient()
+        // Multi-search cobre filmes e séries; o mapeamento do union filtra
+        // pessoas e preserva a ordem de relevância do TMDB.
+        let page: PagedResponse<MediaItem> = try await client.fetch(.multiSearch, query: term)
+        return Array(VisualMediaResult.results(from: MediaItem.droppingObscure(page.results)).prefix(3))
     }
 }
 

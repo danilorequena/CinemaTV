@@ -132,7 +132,7 @@ struct TVShowQuery: IndexedEntityQuery, EntityStringQuery {
         let page: PagedResponse<MediaItem> = try await client.fetch(.searchTVShows, query: string)
         // Poucos resultados de propósito: a Siri processa cada entity (e suas
         // imagens) dentro de um limite de tempo; com 10+ ela desistia.
-        return page.results.prefix(Self.searchLimit).map(TVShowEntity.init)
+        return MediaItem.droppingObscure(page.results).prefix(Self.searchLimit).map(TVShowEntity.init)
     }
 
     /// Sugestões: as séries que o usuário acompanha.

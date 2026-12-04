@@ -21,6 +21,17 @@ public enum DiscoverRecommendationGenre {
         return table.first(where: { entry in entry.names.contains(where: { key.contains($0) }) })?.id
     }
 
+    /// Filtro de gênero do /discover: `with_genres` (todos obrigatórios) e
+    /// `without_genres`. Terror em séries não existe no TMDB: vira mistério +
+    /// sci-fi/fantasia sem policial (senão "série de terror" trazia
+    /// procedurais como Law & Order).
+    public static func filter(for name: String?, kind: StreamingMediaKind) -> (include: [Int], exclude: [Int])? {
+        if kind == .tv, let name, ["horror", "terror", "scary", "assustador"].contains(where: { normalized(name).contains($0) }) {
+            return ([9648, 10765], [80])
+        }
+        return id(for: name, kind: kind).map { ([$0], []) }
+    }
+
     private struct Entry {
         let id: Int
         let names: [String]
@@ -56,7 +67,7 @@ public enum DiscoverRecommendationGenre {
         Entry(id: 18, names: ["drama"]),
         Entry(id: 10751, names: ["family", "familia"]),
         Entry(id: 10762, names: ["kids", "infantil"]),
-        Entry(id: 9648, names: ["mystery", "misterio", "thriller", "suspense", "horror", "terror"]),
+        Entry(id: 9648, names: ["mystery", "misterio", "thriller", "suspense"]),
         Entry(id: 10764, names: ["reality", "reality show"]),
         Entry(id: 10765, names: ["science fiction", "sci fi", "scifi", "ficcao cientifica", "fantasy", "fantasia"]),
         Entry(id: 10768, names: ["war", "guerra", "politics", "politica"]),
@@ -76,7 +87,8 @@ public struct DiscoverRecommendationQuery: Hashable, Sendable {
     public let region: String
     /// Vazio = qualquer serviço.
     public let providerIDs: [Int]
-    public let genreID: Int?
+    public let includeGenres: [Int]
+    public let excludeGenres: [Int]
     public let maxRuntimeMinutes: Int?
     public let releasedAfterYear: Int?
     public let today: String
@@ -85,7 +97,8 @@ public struct DiscoverRecommendationQuery: Hashable, Sendable {
         kind: StreamingMediaKind,
         region: String,
         providerIDs: [Int],
-        genreID: Int?,
+        includeGenres: [Int] = [],
+        excludeGenres: [Int] = [],
         maxRuntimeMinutes: Int?,
         releasedAfterYear: Int?,
         today: String
@@ -93,7 +106,8 @@ public struct DiscoverRecommendationQuery: Hashable, Sendable {
         self.kind = kind
         self.region = region
         self.providerIDs = providerIDs
-        self.genreID = genreID
+        self.includeGenres = includeGenres
+        self.excludeGenres = excludeGenres
         self.maxRuntimeMinutes = maxRuntimeMinutes
         self.releasedAfterYear = releasedAfterYear
         self.today = today
@@ -120,8 +134,12 @@ public struct DiscoverRecommendationQuery: Hashable, Sendable {
             // "|" = qualquer um dos serviços.
             parameters["with_watch_providers"] = providerIDs.map(String.init).joined(separator: "|")
         }
-        if let genreID {
-            parameters["with_genres"] = String(genreID)
+        if !includeGenres.isEmpty {
+            // "," = todos os gêneros.
+            parameters["with_genres"] = includeGenres.map(String.init).joined(separator: ",")
+        }
+        if !excludeGenres.isEmpty {
+            parameters["without_genres"] = excludeGenres.map(String.init).joined(separator: ",")
         }
         if let maxRuntimeMinutes, maxRuntimeMinutes > 0 {
             parameters["with_runtime.lte"] = String(maxRuntimeMinutes)

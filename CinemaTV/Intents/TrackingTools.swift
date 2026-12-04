@@ -105,43 +105,55 @@ enum UpNextLoader {
 
 // MARK: - Marcar episódio / temporada
 
+// Série + números, não uma entity de episódio: a Siri resolve bem o nome
+// da série e tira os números da frase ("primeiro episódio" = 1), mas não
+// conseguia montar a entity composta "Severance T1E1" a partir do texto.
 @AppIntent(.tool)
 struct MarkEpisodeWatchedIntent {
     static let title: LocalizedStringResource = "Mark Episode as Watched"
     static let description = IntentDescription(
-        "Marks one TV episode as watched in CinemaTV and starts following the show if needed. Episodes that haven't aired yet can't be marked."
+        "Marks one episode of a TV show as watched in CinemaTV and starts following the show if needed. Episodes that haven't aired yet can't be marked. Examples: \"mark Severance season 1 episode 1 as watched\", \"I watched the first episode of Severance\", \"marca o episódio 3 da temporada 2 de Silo como visto\", \"vi o primeiro episódio de Severance\"."
     )
+
+    @Parameter(title: "TV Show", description: "The TV show, by title (for example Severance).")
+    var show: TVShowEntity
 
     @Parameter(
-        title: "Episode",
-        description: "The TV episode that was watched, identified by show, season number and episode number (for example Severance season 2 episode 3)."
+        title: "Season",
+        description: "Season number. Use 1 for \"first season\", and 1 when the person names only an episode of a show with one season or says \"the first episode\"."
     )
-    var episode: TVEpisodeEntity
+    var seasonNumber: Int
+
+    @Parameter(title: "Episode", description: "Episode number within the season. Use 1 for \"first episode\", 2 for \"second\", and so on.")
+    var episodeNumber: Int
 
     init() {}
-    init(episode: TVEpisodeEntity) {
-        self.episode = episode
-    }
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
-        let show = episode.tvShow
         let snippet = ShowProgressSnippetIntent(showID: show.id, title: show.title, posterPath: show.posterPath)
-        guard episode.summary.hasAired else {
+        guard let season = await TVCatalogLoader().season(showID: show.id, seasonNumber: seasonNumber),
+              let episode = season.episodes.first(where: { $0.episodeNumber == episodeNumber }) else {
+            return .result(
+                dialog: "I couldn't find season \(seasonNumber), episode \(episodeNumber) of \(show.title).",
+                snippetIntent: snippet
+            )
+        }
+        guard episode.hasAired else {
             return .result(dialog: "That episode of \(show.title) hasn't aired yet.", snippetIntent: snippet)
         }
         let store = TVShowTrackingStore(container: AppContainer.shared)
         try await TrackingSupport.ensureFollowing(showID: show.id, store: store)
-        try store.markEpisodeWatched(episode.summary, showID: show.id)
+        try store.markEpisodeWatched(episode, showID: show.id)
 
         if let next = store.upNext(showID: show.id) {
             return .result(
-                dialog: "Marked season \(episode.seasonIndex), episode \(episode.episodeIndex) of \(show.title) as watched. Next up: season \(next.seasonNumber), episode \(next.episodeNumber).",
+                dialog: "Marked season \(seasonNumber), episode \(episodeNumber) of \(show.title) as watched. Next up: season \(next.seasonNumber), episode \(next.episodeNumber).",
                 snippetIntent: snippet
             )
         }
         return .result(
-            dialog: "Marked season \(episode.seasonIndex), episode \(episode.episodeIndex) of \(show.title) as watched. You're all caught up.",
+            dialog: "Marked season \(seasonNumber), episode \(episodeNumber) of \(show.title) as watched. You're all caught up.",
             snippetIntent: snippet
         )
     }
@@ -151,30 +163,29 @@ struct MarkEpisodeWatchedIntent {
 struct MarkSeasonWatchedIntent {
     static let title: LocalizedStringResource = "Mark Season as Watched"
     static let description = IntentDescription(
-        "Marks every aired episode of one TV season as watched in CinemaTV and starts following the show if needed."
+        "Marks every aired episode of one season of a TV show as watched in CinemaTV and starts following the show if needed. Examples: \"mark season 1 of Severance as watched\", \"I finished the first season of The Bear\", \"marca a temporada 1 de Severance como vista\", \"terminei a primeira temporada de Silo\"."
     )
 
-    @Parameter(
-        title: "Season",
-        description: "The TV season that was watched, identified by show and season number (for example The Bear season 3)."
-    )
-    var season: TVSeasonEntity
+    @Parameter(title: "TV Show", description: "The TV show, by title (for example Severance).")
+    var show: TVShowEntity
+
+    @Parameter(title: "Season", description: "Season number. Use 1 for \"first season\", 2 for \"second\", and so on.")
+    var seasonNumber: Int
 
     init() {}
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetIntent {
-        let show = season.tvShow
         let snippet = ShowProgressSnippetIntent(showID: show.id, title: show.title, posterPath: show.posterPath)
-        guard let details = await TVCatalogLoader().season(showID: season.showID, seasonNumber: season.seasonIndex) else {
-            return .result(dialog: "I couldn't load season \(season.seasonIndex) of \(show.title). Try again in a moment.", snippetIntent: snippet)
+        guard let details = await TVCatalogLoader().season(showID: show.id, seasonNumber: seasonNumber) else {
+            return .result(dialog: "I couldn't load season \(seasonNumber) of \(show.title). Try again in a moment.", snippetIntent: snippet)
         }
         let store = TVShowTrackingStore(container: AppContainer.shared)
         try await TrackingSupport.ensureFollowing(showID: show.id, store: store)
         try store.markSeasonWatched(details, showID: show.id)
-        let progress = store.seasonProgress(showID: show.id, seasonNumber: season.seasonIndex)
+        let progress = store.seasonProgress(showID: show.id, seasonNumber: seasonNumber)
         return .result(
-            dialog: "Marked season \(season.seasonIndex) of \(show.title) as watched: \(progress.watched) of \(progress.total) episodes.",
+            dialog: "Marked season \(seasonNumber) of \(show.title) as watched: \(progress.watched) of \(progress.total) episodes.",
             snippetIntent: snippet
         )
     }

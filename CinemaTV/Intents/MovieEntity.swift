@@ -153,7 +153,7 @@ struct MovieQuery: IndexedEntityQuery, EntityStringQuery {
         let page: PagedResponse<MediaItem> = try await client.fetch(.searchMovies, query: string)
         // Poucos resultados de propósito: a Siri processa cada entity (e suas
         // imagens) dentro de um limite de tempo; com 10+ ela desistia.
-        return page.results.prefix(Self.searchLimit).map(MovieEntity.init)
+        return MediaItem.droppingObscure(page.results).prefix(Self.searchLimit).map(MovieEntity.init)
     }
 
     /// Sugestões: os filmes da watchlist do usuário.

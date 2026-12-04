@@ -79,3 +79,27 @@ import Testing
         #expect(page.hasMorePages)
     }
 }
+
+@Suite struct MediaItemPopularityTests {
+    private func item(_ id: Int, _ popularity: Double?) -> MediaItem {
+        MediaItem(id: id, title: "T\(id)", overview: "", posterPath: nil, backdropPath: nil,
+                  voteAverage: 0, releaseDate: nil, mediaType: .movie, popularity: popularity)
+    }
+
+    @Test func dropsObscureHomonymsKeepingOrder() {
+        let results = [item(1, 2), item(2, 180), item(3, 40), item(4, 9), item(5, nil)]
+        #expect(MediaItem.droppingObscure(results).map(\.id) == [2, 3])
+    }
+
+    @Test func keepsEverythingWithoutPopularityData() {
+        let results = [item(1, nil), item(2, nil)]
+        #expect(MediaItem.droppingObscure(results).map(\.id) == [1, 2])
+    }
+
+    @Test func decodesPopularity() throws {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let decoded = try decoder.decode(MediaItem.self, from: Data(#"{"id":157336,"title":"Interstellar","popularity":51.2}"#.utf8))
+        #expect(decoded.popularity == 51.2)
+    }
+}

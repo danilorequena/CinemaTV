@@ -10628,6 +10628,86 @@
           }
         }
       }
+    },
+    "Marks one episode of a TV show as watched in CinemaTV and starts following the show if needed. Episodes that haven't aired yet can't be marked. Examples: \"mark Severance season 1 episode 1 as watched\", \"I watched the first episode of Severance\", \"marca o episódio 3 da temporada 2 de Silo como visto\", \"vi o primeiro episódio de Severance\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca um episódio de uma série como visto no CinemaTV e passa a acompanhar a série, se preciso. Episódios que ainda não foram ao ar não podem ser marcados. Exemplos: \"marca o episódio 3 da temporada 2 de Silo como visto\", \"vi o primeiro episódio de Severance\", \"mark Severance season 1 episode 1 as watched\"."
+          }
+        }
+      }
+    },
+    "Marks every aired episode of one season of a TV show as watched in CinemaTV and starts following the show if needed. Examples: \"mark season 1 of Severance as watched\", \"I finished the first season of The Bear\", \"marca a temporada 1 de Severance como vista\", \"terminei a primeira temporada de Silo\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca como vistos todos os episódios já exibidos de uma temporada no CinemaTV e passa a acompanhar a série, se preciso. Exemplos: \"marca a temporada 1 de Severance como vista\", \"terminei a primeira temporada de Silo\", \"mark season 1 of Severance as watched\"."
+          }
+        }
+      }
+    },
+    "The TV show, by title (for example Severance)." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A série, pelo título (por exemplo, Severance)."
+          }
+        }
+      }
+    },
+    "Season number. Use 1 for \"first season\", and 1 when the person names only an episode of a show with one season or says \"the first episode\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número da temporada. Use 1 para \"primeira temporada\" e 1 quando a pessoa cita só um episódio de uma série com uma temporada ou diz \"o primeiro episódio\"."
+          }
+        }
+      }
+    },
+    "Episode number within the season. Use 1 for \"first episode\", 2 for \"second\", and so on." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número do episódio na temporada. Use 1 para \"primeiro episódio\", 2 para \"segundo\" e assim por diante."
+          }
+        }
+      }
+    },
+    "Season number. Use 1 for \"first season\", 2 for \"second\", and so on." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número da temporada. Use 1 para \"primeira temporada\", 2 para \"segunda\" e assim por diante."
+          }
+        }
+      }
+    },
+    "I couldn't find season %lld, episode %lld of %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontrei o episódio %2$lld da temporada %1$lld de %3$@."
+          }
+        }
+      }
+    },
+    "Marks a movie as watched in CinemaTV, adding it to the person's watched history. Unreleased movies can't be marked. Examples: \"mark Oppenheimer as watched\", \"I watched Oppenheimer\", \"marca Oppenheimer como visto\", \"já assisti Oppenheimer\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca um filme como visto no CinemaTV, adicionando-o ao histórico da pessoa. Filmes ainda não lançados não podem ser marcados. Exemplos: \"marca Oppenheimer como visto\", \"já assisti Oppenheimer\", \"mark Oppenheimer as watched\"."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

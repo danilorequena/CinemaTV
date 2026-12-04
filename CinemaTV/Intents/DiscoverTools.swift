@@ -186,11 +186,13 @@ enum DiscoverRecommender {
         let today = Date.now.formatted(.iso8601.year().month().day())
         let pages = await withTaskGroup(of: (StreamingMediaKind, [MediaItem]).self) { group in
             for kind in kinds {
+                let genres = DiscoverRecommendationGenre.filter(for: filter.genre, kind: kind)
                 let query = DiscoverRecommendationQuery(
                     kind: kind,
                     region: region,
                     providerIDs: providerIDs,
-                    genreID: DiscoverRecommendationGenre.id(for: filter.genre, kind: kind),
+                    includeGenres: genres?.include ?? [],
+                    excludeGenres: genres?.exclude ?? [],
                     maxRuntimeMinutes: filter.maxRuntimeMinutes,
                     releasedAfterYear: filter.releasedAfterYear,
                     today: today
