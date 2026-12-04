@@ -75,6 +75,29 @@ Os cenários são só de leitura (rodam na biblioteca real do aparelho).
 | Ajuste 1 | 64% | biblioteca primeiro, descrições bilíngues |
 | Ajuste 2 | 87% | próximo episódio dividido em dois tools, título do progresso |
 
+### Ações que mudam dados (biblioteca de teste) e Discover
+
+Rodam sobre `SiriEvaluationSandbox` (Debug): um store separado, apagado e
+semeado antes de cada frase; a biblioteca real nunca é tocada. Precisão nas
+frases que a Siri chegou a processar:
+
+| Versão | Ações | Marcar episódio | Marcar temporada | Discover |
+|---|---|---|---|---|
+| Entity composta (T1E1) | 72%* | 0/3 | 1/3 | — |
+| Série + números | 79% | 5/8 | 4/6 | 12/12 |
+| + busca devolve títulos | 82% | 7/8 | 5/6 | 12/12 |
+
+\* primeira rodada, com os critérios antigos do teste.
+
+Lição: **parâmetros simples batem entidades compostas.** A Siri resolve bem
+"Severance" + "temporada 1" + "episódio 1"; montar a entity "Severance T1E1"
+a partir do texto ela não conseguia.
+
+Depois de centenas de pedidos seguidos a Siri passa a responder "The turn
+did not run" em boa parte das frases; nessas horas o placar mede a Siri, não
+o app. O relatório conta essas frases como falha — compare rodadas com
+número parecido de frases processadas.
+
 Limites conhecidos (27.3 beta): "how many episodes of Silo are left" vai para
 a web (frase ambígua entre a série e a pessoa); o trailer abre o app e a Siri
 às vezes só diz "Done."; "The turn did not run" aparece aleatoriamente.
