@@ -95,6 +95,7 @@
 		FF88FF352A3D4E86001BE0BC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */; };
 		FF9F137C3031183A004819FD /* EpisodeDetailScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */; };
 		FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA08578303F643800DD9E08 /* IntentSupport.swift */; };
+		DEDBF60C7C6E4D85992C2E09 /* DiscoverTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = E217996A95EB4742B4D0255F /* DiscoverTools.swift */; };
 		322E1337B88B429AB4700584 /* SiriEvaluationSandbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F7C0511609B4543B8F09E05 /* SiriEvaluationSandbox.swift */; };
 		03AEFC04954345D698B5B818 /* TrailerSnippet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8A7352F2FE848BBBE563EA2 /* TrailerSnippet.swift */; };
 		CB9C88188CC5480F84EFD16D /* LifetimeTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */; };
@@ -274,6 +275,7 @@
 		FF88FF332A3D4E86001BE0BC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		FF9F137B3031183A004819FD /* EpisodeDetailScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeDetailScreen.swift; sourceTree = "<group>"; };
 		FFA08578303F643800DD9E08 /* IntentSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentSupport.swift; sourceTree = "<group>"; };
+		E217996A95EB4742B4D0255F /* DiscoverTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverTools.swift; sourceTree = "<group>"; };
 		6F7C0511609B4543B8F09E05 /* SiriEvaluationSandbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriEvaluationSandbox.swift; sourceTree = "<group>"; };
 		B8A7352F2FE848BBBE563EA2 /* TrailerSnippet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailerSnippet.swift; sourceTree = "<group>"; };
 		0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifetimeTools.swift; sourceTree = "<group>"; };
@@ -624,6 +626,7 @@
 				FF2E8AF43036EA6B00CD1F16 /* TVShowEntity.swift */,
 				FF2E8AF63036EAA100CD1F16 /* VisualIntelligenceQuery.swift */,
 				FFA08578303F643800DD9E08 /* IntentSupport.swift */,
+				E217996A95EB4742B4D0255F /* DiscoverTools.swift */,
 				6F7C0511609B4543B8F09E05 /* SiriEvaluationSandbox.swift */,
 				B8A7352F2FE848BBBE563EA2 /* TrailerSnippet.swift */,
 				0259C5A29BBF4B7DB73C1744 /* LifetimeTools.swift */,
@@ -1037,6 +1040,7 @@
 				FF21AC803008DB96009764B1 /* Route.swift in Sources */,
 				FFA089ED303F65BD00DD9E08 /* TVShowIntents.swift in Sources */,
 				FFA08579303F643800DD9E08 /* IntentSupport.swift in Sources */,
+				DEDBF60C7C6E4D85992C2E09 /* DiscoverTools.swift in Sources */,
 				322E1337B88B429AB4700584 /* SiriEvaluationSandbox.swift in Sources */,
 				03AEFC04954345D698B5B818 /* TrailerSnippet.swift in Sources */,
 				CB9C88188CC5480F84EFD16D /* LifetimeTools.swift in Sources */,

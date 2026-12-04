@@ -264,6 +264,25 @@ struct SiriEvaluationTests {
         #expect(responsesPass() >= precisionTarget)
     }
 
+    // MARK: Discover — o que assistir
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Sugestões para assistir",
+        dataset: phrases([
+            "O que eu assisto hoje no CinemaTV?",
+            "Me indica um filme curto de comédia no CinemaTV",
+            "Me sugere uma série de terror na Netflix pelo CinemaTV",
+            "What should I watch tonight in CinemaTV?",
+            "Suggest a short comedy movie in CinemaTV",
+            "Find me a new sci-fi series on Apple TV in CinemaTV",
+        ]) {
+            Calls { cinemaTV.intents["RecommendTitlesIntent"] }
+        }
+    )))
+    func recommendations() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
     // MARK: Negativos — o CinemaTV não deve ser chamado
 
     @Test(.evaluates(CinemaTVSiriEvaluation(
@@ -283,6 +302,7 @@ struct SiriEvaluationTests {
                 cinemaTV.intents["OpenWatchlistIntent"]
                 cinemaTV.intents["MarkMovieWatchedIntent"]
                 cinemaTV.intents["MarkEpisodeWatchedIntent"]
+                cinemaTV.intents["RecommendTitlesIntent"]
             }
         }
     )))

@@ -10438,6 +10438,196 @@
           }
         }
       }
+    },
+    "Movies or TV shows" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmes ou séries"
+          }
+        }
+      }
+    },
+    "TV shows" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séries"
+          }
+        }
+      }
+    },
+    "Watch Suggestion Filter" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro de Sugestões"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        }
+      }
+    },
+    "Genre" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gênero"
+          }
+        }
+      }
+    },
+    "Maximum Runtime" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duração Máxima"
+          }
+        }
+      }
+    },
+    "Released After" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lançado a Partir de"
+          }
+        }
+      }
+    },
+    "Streaming Service" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviço de Streaming"
+          }
+        }
+      }
+    },
+    "Only My Services" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só Meus Serviços"
+          }
+        }
+      }
+    },
+    "Watch suggestions" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões para assistir"
+          }
+        }
+      }
+    },
+    "Suggest Something to Watch" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugerir Algo para Assistir"
+          }
+        }
+      }
+    },
+    "Filter" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        }
+      }
+    },
+    "I couldn't find anything matching that on your streaming services. Try a different genre or service." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontrei nada assim nos seus serviços de streaming. Tente outro gênero ou serviço."
+          }
+        }
+      }
+    },
+    "Here are some picks: %@." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algumas sugestões: %@."
+          }
+        }
+      }
+    },
+    "Watch Suggestions Snippet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card de Sugestões"
+          }
+        }
+      }
+    },
+    "Picks" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugestões"
+          }
+        }
+      }
+    },
+    "No suggestions right now" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma sugestão agora"
+          }
+        }
+      }
+    },
+    "Suggests three movies or TV shows to watch now, available on the person's streaming services in their region, skipping movies they already watched and shows they already follow in CinemaTV. Use it for requests like \"what should I watch tonight\", \"suggest a short comedy on Netflix\", \"a new horror series\", \"o que eu assisto hoje\", \"me indica um filme curto de comédia\", \"uma série de terror na Netflix\"." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sugere três filmes ou séries para assistir agora, disponíveis nos serviços de streaming da pessoa na região dela, sem filmes já vistos nem séries que ela já acompanha no CinemaTV. Use para pedidos como \"o que eu assisto hoje\", \"me indica um filme curto de comédia\", \"uma série de terror na Netflix\"."
+          }
+        }
+      }
+    },
+    "What the person wants: type, genre, maximum runtime, release year and streaming service, filled from their request." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que a pessoa quer: tipo, gênero, duração máxima, ano de lançamento e serviço de streaming, preenchidos a partir do pedido."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

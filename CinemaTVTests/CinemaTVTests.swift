@@ -542,3 +542,20 @@ struct LibraryTitleMatchTests {
         #expect(LibraryTitleMatch.normalized("  :  ").isEmpty)
     }
 }
+
+@Suite("Discover picks")
+struct DiscoverPickTests {
+    @Test func tokenRoundTripsEveryField() throws {
+        let pick = DiscoverPick(id: 693134, isMovie: true, title: "Dune: Part Two", year: "2024", posterPath: "/p.jpg")
+        let decoded = try #require(DiscoverPick(token: pick.token))
+        #expect(decoded == pick)
+    }
+
+    @Test func tokenKeepsMissingOptionalsEmpty() throws {
+        let pick = DiscoverPick(id: 95396, isMovie: false, title: "Severance", year: nil, posterPath: nil)
+        let decoded = try #require(DiscoverPick(token: pick.token))
+        #expect(decoded == pick)
+        #expect(decoded.mediaItem.mediaType == .tvShow)
+        #expect(DiscoverPick(token: "garbage") == nil)
+    }
+}
