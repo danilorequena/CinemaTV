@@ -11,8 +11,10 @@
 //  Só roda em iPhone físico com Apple Intelligence, Siri configurada e
 //  Ajustes › Desenvolvedor › "Enable UI Automation" ligado.
 //
-//  Os cenários são só de leitura: rodam na biblioteca real do aparelho,
-//  então nada aqui marca, segue ou remove títulos.
+//  Os cenários de leitura rodam na biblioteca real do aparelho. Os que
+//  marcam, seguem ou removem títulos (suíte "Siri AI actions") rodam na
+//  biblioteca de teste do app (SiriEvaluationSandbox, só em Debug), apagada
+//  e semeada antes de cada frase: a biblioteca real nunca é tocada.
 //
 
 // SiriEvaluations só existe no SDK de aparelho: no Simulator (e no CI) o
@@ -30,6 +32,11 @@ private let cinemaTV = IntentDefinitions(bundleIdentifier: "com.danilorequena.Ci
 /// de teste (os fluxos de progresso dependem disso).
 private enum TMDB {
     static let silo = "125988"
+    // Biblioteca de teste (ver SiriEvaluationSandbox.Seed).
+    static let severance = "95396"
+    static let oppenheimer = "872585"
+    static let matrix = "603"
+    static let theBear = "136315"
 }
 
 /// Expectativa de parâmetro AppEnum: compara o rawValue do caso escolhido.
@@ -45,11 +52,16 @@ private let precisionTarget = 0.8
 struct CinemaTVSiriEvaluation: Evaluation {
     let name: String
     let dataset: SiriScenarioLoader
+    /// Frases que mudam dados rodam na biblioteca de teste do app (Debug),
+    /// apagada e semeada antes de cada frase. As de leitura usam a real.
+    var usesTestLibrary = false
 
     var evaluators: Evaluators { SiriExpectationEvaluator() }
 
     func subject(from sample: SiriScenario) async throws -> SiriScenarioSubject {
-        try await SiriService.run(scenario: sample)
+        let setup = usesTestLibrary ? "PrepareSiriEvaluationLibraryIntent" : "RestoreRealLibraryIntent"
+        _ = try await cinemaTV.intents[setup].makeIntent().run()
+        return try await SiriService.run(scenario: sample)
     }
 
     func aggregateMetrics(using aggregator: inout MetricsAggregator) {
@@ -97,7 +109,7 @@ private func responsesPass() -> Double {
 
 // MARK: - Placar
 
-@Suite("Siri AI scorecard", .serialized)
+@Suite("Siri AI scorecard", .serialized, .timeLimit(.minutes(3)))
 struct SiriEvaluationTests {
 
     // MARK: Onde assistir (playContent, responde inline)
@@ -276,6 +288,172 @@ struct SiriEvaluationTests {
     )))
     func negatives() {
         #expect(intentsPass() >= precisionTarget)
+    }
+}
+
+// MARK: - Biblioteca de teste (diagnóstico, sem Siri)
+
+@Suite("Siri test library", .serialized, .timeLimit(.minutes(2)))
+struct SiriTestLibraryTests {
+    @Test func prepareAndRestore() async throws {
+        let clock = ContinuousClock()
+        let prepare = try await clock.measure {
+            _ = try await cinemaTV.intents["PrepareSiriEvaluationLibraryIntent"].makeIntent().run()
+        }
+        print("PrepareSiriEvaluationLibraryIntent took \(prepare)")
+        let restore = try await clock.measure {
+            _ = try await cinemaTV.intents["RestoreRealLibraryIntent"].makeIntent().run()
+        }
+        print("RestoreRealLibraryIntent took \(restore)")
+    }
+}
+
+// MARK: - Ações que mudam dados (biblioteca de teste)
+
+/// Frases que mudam dados, sobre a biblioteca semeada.
+private func actions(_ utterances: [String], calls: @escaping () -> Calls) -> SiriScenarioLoader {
+    phrases(utterances, calls: calls)
+}
+
+@Suite("Siri AI actions", .serialized, .timeLimit(.minutes(3)))
+struct SiriActionEvaluationTests {
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Marcar episódio",
+        dataset: actions([
+            "Marca o episódio 1 da temporada 1 de Severance como visto no CinemaTV",
+            "Vi o primeiro episódio de Severance, marca no CinemaTV",
+            "Mark Severance season 1 episode 1 as watched in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["MarkEpisodeWatchedIntent"].expect(
+                    episode: cinemaTV.entities["TVEpisodeEntity"].expectIdentifier("\(TMDB.severance)-1-1")
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func markEpisode() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Marcar temporada",
+        dataset: actions([
+            "Marca a temporada 1 de Severance como vista no CinemaTV",
+            "Terminei a primeira temporada de Severance, marca no CinemaTV",
+            "Mark season 1 of Severance as watched in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["MarkSeasonWatchedIntent"].expect(
+                    season: cinemaTV.entities["TVSeasonEntity"].expectIdentifier("\(TMDB.severance)-1")
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func markSeason() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Marcar filme",
+        dataset: actions([
+            "Marca Oppenheimer como visto no CinemaTV",
+            "Já assisti Oppenheimer, marca no CinemaTV",
+            "Mark Oppenheimer as watched in CinemaTV",
+            "I watched Oppenheimer, mark it in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["MarkMovieWatchedIntent"].expect(
+                    movie: cinemaTV.entities["MovieEntity"].expectIdentifier(TMDB.oppenheimer)
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func markMovie() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Desmarcar filme",
+        dataset: actions([
+            "Desmarca Matrix como visto no CinemaTV",
+            "Unmark The Matrix as watched in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["UnmarkMovieWatchedIntent"].expect(
+                    movie: cinemaTV.entities["MovieEntity"].expectIdentifier(TMDB.matrix)
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func unmarkMovie() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Acompanhar série",
+        dataset: actions([
+            "Acompanha a série The Bear no CinemaTV",
+            "Começa a acompanhar The Bear no CinemaTV",
+            "Follow The Bear in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["FollowShowIntent"].expect(
+                    show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.theBear)
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func followShow() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Deixar de acompanhar",
+        dataset: actions([
+            "Deixa de acompanhar Severance no CinemaTV",
+            "Stop following Severance in CinemaTV",
+        ]) {
+            Calls {
+                cinemaTV.intents["UnfollowShowIntent"].expect(
+                    show: cinemaTV.entities["TVShowEntity"].expectIdentifier(TMDB.severance)
+                )
+            }
+        },
+        usesTestLibrary: true
+    )))
+    func unfollowShow() {
+        #expect(intentsPass() >= precisionTarget)
+    }
+
+    // Schemas .video: o avaliador não registra a chamada; confere a resposta.
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Adicionar à watchlist",
+        dataset: phrases([
+            "Adiciona Interestelar à minha watchlist no CinemaTV",
+            "Add Interstellar to my watchlist in CinemaTV",
+        ], siriSays: "watchlist"),
+        usesTestLibrary: true
+    )))
+    func addToWatchlist() {
+        #expect(responsesPass() >= precisionTarget)
+    }
+
+    @Test(.evaluates(CinemaTVSiriEvaluation(
+        name: "Remover da watchlist",
+        dataset: phrases([
+            "Remove Duna Parte Dois da minha watchlist no CinemaTV",
+            "Remove Dune Part Two from my watchlist in CinemaTV",
+        ], siriSays: "watchlist"),
+        usesTestLibrary: true
+    )))
+    func removeFromWatchlist() {
+        #expect(responsesPass() >= precisionTarget)
     }
 }
 #endif

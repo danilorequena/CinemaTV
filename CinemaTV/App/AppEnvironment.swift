@@ -160,7 +160,18 @@ enum AppDefaults {
 /// Container único do processo — compartilhado entre o app e os App Intents
 /// (o ModelContainer é caro; criar um por intent duplicaria stores).
 enum AppContainer {
-    static let shared: ModelContainer = {
+    /// Container dos App Intents/Siri. Em Debug, durante uma avaliação da
+    /// Siri (SiriEvaluations), aponta para a biblioteca de teste; a interface
+    /// do app usa sempre `real`.
+    static var shared: ModelContainer {
+#if DEBUG
+        if SiriEvaluationSandbox.isActive { return SiriEvaluationSandbox.container }
+#endif
+        return real
+    }
+
+    /// A biblioteca do usuário (app group + CloudKit).
+    static let real: ModelContainer = {
 #if DEBUG
         // The Canvas launches the app before injecting its preview content.
         // Keep that launch independent of the personal CloudKit store as well.

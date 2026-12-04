@@ -2,7 +2,8 @@
 #
 # Placar de precisão da Siri AI.
 #
-# Roda as SiriEvaluations (CinemaTVUITests/SiriEvaluationTests) N vezes no
+# Roda as SiriEvaluations (CinemaTVUITests: SiriEvaluationTests, de leitura,
+# e SiriActionEvaluationTests, na biblioteca de teste do app) N vezes no
 # iPhone conectado e consolida a taxa de acerto por fluxo, idioma e frase.
 # A Siri beta varia entre rodadas, então o número que importa é a média.
 #
@@ -52,6 +53,7 @@ while [ "$i" -le "$ROUNDS" ]; do
         -project CinemaTV.xcodeproj -scheme CinemaTV \
         -destination "id=$UDID" -derivedDataPath "$DERIVED" \
         -only-testing:CinemaTVUITests/SiriEvaluationTests \
+        -only-testing:CinemaTVUITests/SiriActionEvaluationTests \
         -resultBundlePath "$RESULT" -quiet >/dev/null 2>&1 || true
     mkdir -p "$OUT/round-$i"
     xcrun xcresulttool export attachments --path "$RESULT" --output-path "$OUT/round-$i" >/dev/null 2>&1 || true

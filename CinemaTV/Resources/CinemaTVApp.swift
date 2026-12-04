@@ -15,7 +15,7 @@ import CinemaTVDesignSystem
 struct CinemaTVApp: App {
     /// Container compartilhado (app group + CloudKit) do CinemaTVCore —
     /// o mesmo que widget e App Intents usam.
-    private let container = AppContainer.shared
+    private let container = AppContainer.real
     // Sem valor na declaração: atribuído no init (regra da macro @State).
     @State private var router: AppRouter
 
@@ -26,7 +26,7 @@ struct CinemaTVApp: App {
         // funil dos deep links.
         AppDependencyManager.shared.add(dependency: router)
         AppDefaults.migrateToSharedStore()
-        LibraryChangeObserver.start(container: AppContainer.shared)
+        LibraryChangeObserver.start(container: AppContainer.real)
     }
 
     var body: some Scene {
